@@ -2674,6 +2674,480 @@
         0
       ],
       "explanation": "La NBC s’intéresse aux activations au-delà des bornes observées à l’entraînement. La couverture au seuil et la kMNC quantifient d’autres aspects de la sollicitation des neurones."
+    },
+    {
+      "id": 121,
+      "chapter": 4,
+      "objective": "4.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un fournisseur publie chaque mois un nouveau fichier de poids. Entre deux versions, le système ne modifie pas les poids en fonction du trafic. Quelle affirmation guide le mieux les tests ?",
+      "choices": [
+        "Le système apprend en continu puisqu’il reçoit une nouvelle version chaque mois.",
+        "Entre deux mises à jour, le modèle est figé. Chaque nouvelle version doit être vérifiée avec ses propres preuves.",
+        "Les poids étant figés, le score de la première version reste valable quelle que soit la mise à jour.",
+        "La période d’un mois rend inutile le suivi des versions durant les tests."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Une mise à jour explicite se distingue de l’auto-apprentissage en exploitation. La suite de tests doit être relancée sur le nouvel artefact et les résultats doivent rester traçables par version."
+    },
+    {
+      "id": 122,
+      "chapter": 4,
+      "objective": "4.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un agent apprend pendant les tests. L’équipe veut comparer sa réaction à deux séquences différentes d’événements. Quel dispositif est le plus approprié ?",
+      "choices": [
+        "Exécuter les deux séquences l’une après l’autre sur le même état, puis attribuer tout écart à leur ordre.",
+        "Comparer seulement les poids initiaux, sans observer les réactions aux séquences.",
+        "Empêcher tout apprentissage pendant les deux scénarios, puis conclure sur la capacité d’adaptation.",
+        "Repartir du même état de référence pour chaque séquence et consigner les états avant et après l’apprentissage."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le premier scénario peut modifier le modèle et fausser le second. Un point de départ contrôlé isole l’effet des séquences et permet de reproduire les résultats."
+    },
+    {
+      "id": 123,
+      "chapter": 4,
+      "objective": "4.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle est déterministe pour chaque entrée, mais sert plusieurs catégories de produits dont les conditions diffèrent fortement. Pourquoi une approche statistique reste-t-elle pertinente ?",
+      "choices": [
+        "La qualité se mesure sur une population d’entrées, dont il faut représenter la diversité et estimer les performances.",
+        "La répétition d’un seul cas déterministe permet d’estimer l’erreur dans chaque catégorie.",
+        "Le caractère déterministe rend l’exactitude identique pour toutes les catégories.",
+        "Les tests statistiques servent uniquement aux sorties qui varient avec une même entrée."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un même résultat pour un cas donné ne dit rien sur sa fréquence dans la population. Échantillonner les catégories pertinentes permet d’estimer la performance globale et ses écarts par segment."
+    },
+    {
+      "id": 124,
+      "chapter": 4,
+      "objective": "4.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe mesure le taux de réussite d’un assistant à partir de 200 exécutions de la même demande. Elle veut extrapoler le résultat à toutes les demandes du service. Quelle critique est fondée ?",
+      "choices": [
+        "Deux cents exécutions étant nombreuses, le résultat est représentatif indépendamment de la demande initiale.",
+        "Les répétitions démontrent la diversité des entrées, puisque les réponses générées varient.",
+        "Ces essais renseignent sur la variabilité pour cette demande. Un échantillon de demandes différentes est aussi nécessaire pour généraliser.",
+        "Il suffit de retenir l’exécution dont le résultat est le plus proche de la moyenne."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La répétition explore la variabilité de la sortie à entrée fixée. Une conclusion sur l’usage réel exige des exemples issus de la diversité des entrées opérationnelles."
+    },
+    {
+      "id": 125,
+      "chapter": 4,
+      "objective": "4.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour une prévision sans vérité disponible immédiatement, l’équipe compare le candidat à un modèle de référence. Quelle limite doit-elle expliquer aux parties prenantes ?",
+      "choices": [
+        "Une sortie commune à deux modèles constitue une vérité de référence certifiée.",
+        "Le modèle de référence sert de pseudo-oracle. Un accord peut masquer une erreur commune et un désaccord demande une investigation.",
+        "Le pseudo-oracle impose la sortie attendue même lorsqu’il utilise le même composant défectueux.",
+        "La comparaison ne peut être réalisée qu’après le calcul des vraies valeurs futures."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un système de référence rend une comparaison possible sans réponse directe connue. Il peut toutefois se tromper, en particulier si les deux modèles partagent des données ou des composants."
+    },
+    {
+      "id": 126,
+      "chapter": 4,
+      "objective": "4.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle propose une estimation numérique que deux spécialistes évaluent. Les écarts de jugement se concentrent près du seuil d’acceptation. Quelles deux actions améliorent l’oracle ?",
+      "choices": [
+        "Retenir l’avis de la personne la plus favorable au modèle pour les cas proches du seuil.",
+        "Convenir d’une tolérance et préciser comment la mesure est réalisée.",
+        "Élargir le critère après chaque écart afin d’éviter les désaccords.",
+        "Définir une procédure d’arbitrage sur les cas ambigus et consigner ses décisions.",
+        "Exiger une concordance textuelle des justifications de chaque spécialiste."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Une tolérance et des conditions de mesure fixent le cadre de jugement. L’arbitrage rend les exceptions explicites. Modifier les règles après observation fragilise la comparabilité des verdicts."
+    },
+    {
+      "id": 127,
+      "chapter": 4,
+      "objective": "4.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un assistant suit la consigne initiale après deux messages, mais la perd au bout d’une conversation longue. Quel scénario permet de vérifier si la longueur du contexte joue un rôle ?",
+      "choices": [
+        "Tester seulement la dernière demande, sans dialogue préalable.",
+        "Changer ensemble le modèle, la consigne et le nombre de messages.",
+        "Comparer deux conversations de même longueur mais avec des critères d’évaluation différents.",
+        "Comparer des conversations courtes et longues équivalentes sur le fond, en gardant le modèle et les paramètres fixes."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "En contrôlant les autres facteurs et en conservant une consigne comparable, on peut observer l’effet de la longueur de conversation. Tester seulement la requête finale n’exerce pas le contexte accumulé."
+    },
+    {
+      "id": 128,
+      "chapter": 4,
+      "objective": "4.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle génératif dépasse son concurrent sur un benchmark général de dialogue, mais l’application doit résumer des fiches techniques en français. Quelle suite d’évaluation est la plus informative ?",
+      "choices": [
+        "Comparer les deux modèles avec les mêmes fiches représentatives et une grille sur la fidélité au contenu, les omissions et le respect du format.",
+        "Choisir le premier modèle puisque le classement général suffit pour tous les domaines.",
+        "Comparer le nombre de mots des résumés, sans tenir compte des informations sources.",
+        "Attribuer à chaque modèle un jeu de fiches différent et utiliser son meilleur score."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un benchmark facilite les comparaisons dans son périmètre. Des tâches proches du produit et une grille commune apportent des preuves directement utiles au choix du modèle."
+    },
+    {
+      "id": 129,
+      "chapter": 4,
+      "objective": "4.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une équipe prépare un red teaming autorisé pour un assistant d’information publique. Le benchmark nominal est déjà vert. Quel plan couvre le mieux des réponses préjudiciables dans des usages plausibles ?",
+      "choices": [
+        "Rejouer le benchmark nominal et examiner seulement les réponses classées correctes.",
+        "Confier la campagne à des profils variés, examiner des dialogues réalistes dans un environnement isolé et classer les résultats selon les risques prévus.",
+        "Exposer d’abord le système au public et attendre les premiers signalements pour définir la campagne.",
+        "Échantillonner uniquement les conversations dont les utilisateurs sont déjà satisfaits."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le red teaming complète les benchmarks nominaux. Des profils variés, des scénarios plausibles et un cadre isolé améliorent la couverture des défaillances préjudiciables."
+    },
+    {
+      "id": 130,
+      "chapter": 4,
+      "objective": "4.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une session autorisée révèle une réponse contraire à la politique après plusieurs échanges, mais le dernier message isolé ne suffit pas à reproduire l’observation. Que doit enregistrer l’équipe ? Sélectionne deux réponses.",
+      "choices": [
+        "Seulement le dernier message, sans joindre les échanges précédents.",
+        "La version du système et les paramètres de l’exécution.",
+        "Le nom du testeur comme substitut au détail du scénario.",
+        "La séquence des échanges, la sortie observée et le critère violé.",
+        "Le score global de l’application comme unique preuve du défaut."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Avec une IA générative, l’état de conversation et la configuration peuvent influencer la sortie. La trace complète et le critère violé permettent de qualifier l’échec et de refaire l’essai après correction."
+    },
+    {
+      "id": 131,
+      "chapter": 4,
+      "objective": "4.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une campagne manuelle révèle principalement des défauts en anglais. Le service doit fonctionner dans trois langues. Comment adapter la prochaine campagne pour couvrir l’écart ?",
+      "choices": [
+        "Traduire la conclusion de la première campagne et conserver les scénarios uniquement en anglais.",
+        "Mesurer seulement la capacité du système à détecter la langue de chaque demande.",
+        "Faire explorer des scénarios locaux dans chaque langue par des testeurs compétents et appliquer des critères de risque communs.",
+        "Remplacer l’exploration manuelle par une note de qualité calculée sur les réponses acceptées en production."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les usages et effets peuvent varier par langue. Des testeurs capables de juger chaque contexte, avec des critères de risque communs, couvrent mieux les résultats préjudiciables."
+    },
+    {
+      "id": 132,
+      "chapter": 4,
+      "objective": "4.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "La source externe envoie correctement les dossiers en recette, mais le système IA rejette les horodatages fournis par le partenaire en environnement représentatif. Quel niveau de test cible cette interface ?",
+      "choices": [
+        "Le test unitaire de la fonction de perte.",
+        "Le test d’intégration entre le système IA et le service externe.",
+        "Le test du modèle isolé avec un jeu déjà prétraité.",
+        "Le test d’exactitude des étiquettes d’entraînement."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le défaut concerne l’échange entre deux systèmes, dont un service externe. Le modèle isolé ne reçoit pas les valeurs dans les conditions où l’interface échoue."
+    },
+    {
+      "id": 133,
+      "chapter": 4,
+      "objective": "4.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’équipe produit évalue si un service d’IA tiers satisfait les critères de rappel et de latence requis pour son propre usage. Quel niveau décrit cette décision de réception ?",
+      "choices": [
+        "Un test de composant de la bibliothèque d’entraînement.",
+        "Un test d’intégration interne entre pipeline et modèle chez le fournisseur.",
+        "Un test d’acceptation du service dans son contexte d’utilisation prévu.",
+        "Un test d’exactitude des étiquettes du fournisseur."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le verdict porte sur l’adéquation du service aux besoins et critères de son utilisateur. Une interface intégrée correctement n’établit pas à elle seule cette adéquation."
+    },
+    {
+      "id": 134,
+      "chapter": 4,
+      "objective": "4.3.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le budget ne couvre que deux campagnes. Les erreurs sur des dossiers critiques sont rares mais graves. L’équipe n’a encore vérifié ni leur présence dans les données ni les performances du modèle sur ces dossiers. Quel duo est prioritaire ?",
+      "choices": [
+        "Vérifier la représentativité de ces dossiers, puis mesurer la performance du modèle sur un échantillon critique de référence.",
+        "Répéter les essais de latence sur les dossiers courants et reporter la vérification des cas critiques.",
+        "Contrôler seulement le nombre total de dossiers et relancer l’évaluation agrégée.",
+        "Revoir le nom des attributs et comparer la taille des fichiers de deux versions."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Les deux campagnes répondent à des risques complémentaires. L’une vérifie si le jeu couvre les cas critiques, l’autre si les décisions du modèle y sont acceptables."
+    },
+    {
+      "id": 135,
+      "chapter": 5,
+      "objective": "5.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour entraîner un modèle de prévision, une variable indique le statut final d’un dossier, connu seulement après le moment prévu de la prédiction. Quel contrôle traite le risque ?",
+      "choices": [
+        "Vérifier si la variable est corrélée à la cible et la conserver si la corrélation est forte.",
+        "Vérifier la provenance temporelle et la disponibilité en production de chaque caractéristique, puis écarter cette variable.",
+        "Mélanger les horodatages des exemples avant d’effectuer le test.",
+        "Masquer le statut dans les résultats affichés tout en le conservant comme entrée."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un signal indisponible au moment de la prédiction peut rendre la performance de développement trompeuse. La revue des caractéristiques et de leur provenance permet de le repérer."
+    },
+    {
+      "id": 136,
+      "chapter": 5,
+      "objective": "5.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour enrichir le jeu de données, l’équipe génère des variantes d’images à partir de quelques originaux. Quel contrôle cible le risque de biais introduit par cette augmentation ?",
+      "choices": [
+        "Vérifier seulement que toutes les images générées ont la même résolution.",
+        "Répartir librement les variantes d’une même image entre entraînement et test pour équilibrer les classes.",
+        "Contrôler uniquement que le nombre de lignes a augmenté.",
+        "Comparer les distributions et les sous-groupes avant et après augmentation, puis évaluer sur des données réelles indépendantes."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "L’augmentation peut accentuer certains profils ou introduire des artefacts. La comparaison par groupe et un test sur des entrées réelles indépendantes permettent de voir si la couverture a réellement progressé."
+    },
+    {
+      "id": 137,
+      "chapter": 5,
+      "objective": "5.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour détecter un traitement différent lié à un attribut sensible, l’équipe veut comparer des paires d’entrées. Quel choix rend l’analyse la plus interprétable ?",
+      "choices": [
+        "Changer l’attribut visé dans des paires plausibles, garder les autres facteurs pertinents stables et analyser les écarts sur plusieurs paires.",
+        "Changer systématiquement l’attribut sensible et plusieurs variables de risque métier en même temps.",
+        "Créer une seule paire, même incohérente, puis généraliser à l’ensemble de la population.",
+        "Comparer des groupes dont les critères d’éligibilité sont différents sans signaler cette différence."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Des contrefactuels réalistes et comparables aident à isoler l’effet du changement. Plusieurs paires évitent de tirer une conclusion à partir d’un résultat isolé."
+    },
+    {
+      "id": 138,
+      "chapter": 5,
+      "objective": "5.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe retire un attribut sensible du jeu d’entraînement, mais conserve une variable géographique fortement corrélée. Quel contrôle reste justifié ?",
+      "choices": [
+        "Conclure que tout effet lié à l’attribut a disparu du seul fait de son retrait.",
+        "Mesurer seulement l’exactitude globale sur les régions majoritaires.",
+        "Examiner si la variable sert de proxy et comparer les résultats par groupe sur des cas représentatifs.",
+        "Comparer la dimension de la matrice d’entrée avant et après suppression."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Un attribut indirect peut porter de l’information sur un groupe. Une revue des variables et une évaluation ventilée sont nécessaires pour analyser un éventuel biais."
+    },
+    {
+      "id": 139,
+      "chapter": 5,
+      "objective": "5.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un pipeline assemblé valide et transforme correctement les données en laboratoire, mais accumule un retard quand le débit double. Quel test cible directement ce défaut ?",
+      "choices": [
+        "Un test de charge du pipeline complet avec suivi du délai, du débit et des files d’attente.",
+        "Un test unitaire de la conversion d’un seul enregistrement.",
+        "Une revue de la concordance entre annotateurs.",
+        "Un test fonctionnel du modèle sur un fichier exporté à débit constant."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le retard vient du comportement du pipeline complet sous charge. Des essais par composant ou sur le modèle seul ne reproduisent pas le débit responsable du problème."
+    },
+    {
+      "id": 140,
+      "chapter": 5,
+      "objective": "5.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une étape transforme correctement les dates selon son propre contrat. L’étape suivante lit ce résultat en supposant un autre fuseau horaire. Quel type de test révèle le plus directement l’incompatibilité ?",
+      "choices": [
+        "Un test d’exactitude des labels produits par le modèle.",
+        "Un test d’intégration des deux étapes sur des dates et fuseaux représentatifs.",
+        "Un test de robustesse du seul composant de stockage sous saturation.",
+        "Une comparaison des préférences d’utilisateurs sur deux interfaces du produit."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Les composants peuvent réussir séparément avec des hypothèses opposées. Le test d’intégration vérifie le sens et le format des valeurs réellement échangées."
+    },
+    {
+      "id": 141,
+      "chapter": 5,
+      "objective": "5.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le jeu de référence couvre correctement un usage urbain de jour. Le prochain déploiement inclut des routes rurales de nuit. Comment évaluer la représentativité avant cette extension ?",
+      "choices": [
+        "Comparer les seules proportions globales de jour et de nuit, en ignorant le type de route.",
+        "Reprendre le jeu urbain si sa taille est suffisante et ajuster seulement le seuil du modèle.",
+        "Équilibrer les nouvelles mesures par rapport au mélange du premier déploiement.",
+        "Définir la population du nouvel usage et comparer la couverture conjointe du type de route et de l’éclairage."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Les proportions marginales peuvent paraître correctes alors que la combinaison rural et nuit est absente. Le domaine d’usage et les combinaisons importantes doivent guider le contrôle."
+    },
+    {
+      "id": 142,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Chaque répartition par commande doit contenir entre deux et quatre parts, chacune strictement positive, et leur somme doit valoir 100 %. Quels deux lots enfreignent au moins une règle ?",
+      "choices": [
+        "[50 %, 50 %].",
+        "[55 %, 44 %].",
+        "[30 %, 30 %, 20 %, 20 %].",
+        "[25 %, 25 %, 25 %, 25 %, 0 %].",
+        "[40 %, 35 %, 25 %]."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "55 + 44 vaut 99. Le lot à cinq valeurs dépasse le nombre de parts autorisé et contient aussi une valeur nulle. Les trois autres lots respectent les trois règles."
+    },
+    {
+      "id": 143,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Le champ stock est obligatoire et doit être un entier JSON entre 0 et 999 inclus. Importer deux lignes avec le même identifiant est interdit. Quel scénario doit être accepté ?",
+      "choices": [
+        "Deux identifiants distincts avec des stocks 0 et 999.",
+        "Deux identifiants distincts avec les stocks 999 et \"0\".",
+        "Un identifiant répété avec les stocks 1 et 2.",
+        "Deux identifiants distincts avec les stocks 0 et 1000."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Les deux bornes sont incluses et les identifiants du premier scénario sont distincts. \"0\" est une chaîne, l’identifiant répété viole l’unicité et 1000 est hors intervalle."
+    },
+    {
+      "id": 144,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Dans un lot de dossiers, au moins trois courriels de contact doivent être renseignés. Un numéro de secours est obligatoire pour chaque dossier sans courriel. Quel lot enfreint uniquement la contrainte de nombre, en supposant cinq dossiers dans chaque lot ?",
+      "choices": [
+        "Trois courriels. Un des deux dossiers sans courriel n’a pas de numéro de secours.",
+        "Deux courriels. Aucun des trois dossiers sans courriel n’a de numéro de secours.",
+        "Deux courriels. Chacun des trois dossiers sans courriel a un numéro de secours.",
+        "Quatre courriels. Le dossier sans courriel a un numéro de secours."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Avec deux courriels, le nombre minimal n’est pas atteint. La règle conditionnelle reste satisfaite, car tous les dossiers concernés disposent d’un numéro de secours."
+    },
+    {
+      "id": 145,
+      "chapter": 5,
+      "objective": "5.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "En entraînement, certains exemples gardent une perte élevée. Comment exploiter ce signal pour contrôler l’étiquetage ?",
+      "choices": [
+        "Remplacer automatiquement chaque étiquette par la classe prédite par le modèle.",
+        "Prioriser une revue humaine de ces exemples en tenant aussi compte de l’ambiguïté et de la difficulté du cas.",
+        "Exclure tous les exemples du jeu, car la perte élevée prouve que le label est erroné.",
+        "Calculer l’accord entre annotateurs à partir des seules prédictions du réseau."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Une perte élevée signale des cas à examiner. Elle peut venir d’une mauvaise étiquette, d’un cas difficile ou d’une limite du modèle. La révision humaine peut établir lequel."
+    },
+    {
+      "id": 146,
+      "chapter": 5,
+      "objective": "5.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Les consignes indiquent qu’un cadre d’annotation d’objet doit rester dans l’image. L’équipe veut contrôler à la fois cette règle et la classe attribuée. Quelle combinaison est la plus adaptée ?",
+      "choices": [
+        "Un contrôle des dimensions des images suivi d’un test de latence du modèle.",
+        "Un test des coordonnées par rapport aux limites de l’image comme unique contrôle de la classe.",
+        "Une comparaison des effectifs par classe sans examiner les cadres concernés.",
+        "Une vérification automatisée des coordonnées et une revue d’un échantillon d’étiquettes par des annotateurs qualifiés."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La contrainte géométrique est vérifiable automatiquement. La vérification sémantique de la classe nécessite en complément une référence, un jugement qualifié ou une procédure d’annotation."
     }
   ]
 }
