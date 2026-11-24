@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Réviz.</string>
+    <string name="link_unavailable">Aucun navigateur ne peut ouvrir ce lien.</string>
+    <style name="RevizTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101116</item>
+        <item name="android:statusBarColor">#101116</item>
+        <item name="android:navigationBarColor">#101116</item>
+        <item name="android:colorAccent">#ff8a50</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
