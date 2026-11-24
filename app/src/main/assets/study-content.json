@@ -4586,6 +4586,895 @@
         "set": "istqb-a",
         "question": "A6"
       }
+    },
+    {
+      "id": 215,
+      "chapter": 1,
+      "objective": "1.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un réseau profond produit un score à partir d’une image. L’équipe de test fournit des entrées, observe les sorties et ne consulte pas les poids. Quelle affirmation correspond à ce protocole ?",
+      "choices": [
+        "Il s’agit d’un test boîte blanche, car un réseau possède un état interne.",
+        "Il s’agit d’un test boîte noire. Il donne des preuves sur le comportement observé sans expliquer précisément le raisonnement interne.",
+        "Cette approche établit la couverture de tous les neurones.",
+        "Le protocole relève d’un test boîte grise simplement parce qu’un score est visible."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La technique utilisée se définit par les informations exploitées. Ici seules les entrées et sorties sont observées. C’est particulièrement utile avec un modèle opaque, mais les preuves concernent le comportement plutôt que les mécanismes internes.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "1"
+      }
+    },
+    {
+      "id": 216,
+      "chapter": 1,
+      "objective": "1.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système de pointe décrit des images et rédige des notices dans plusieurs langues, mais il reste spécialisé dans ces activités. Quelle conclusion suit la classification des capacités ?",
+      "choices": [
+        "Il relève de l’IA générale parce qu’il accepte plusieurs langues.",
+        "Il relève de la super-IA parce qu’il a plusieurs formes d’entrée.",
+        "Il peut faire partie des IA étroites de pointe, car sa polyvalence intellectuelle reste limitée.",
+        "Il a nécessairement atteint l’IA générale dès que sa qualité dépasse celle d’un humain sur une de ses tâches."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L’IA de pointe peut être très performante dans des domaines spécialisés. La réussite de plusieurs tâches apparentées, ou même la supériorité sur une tâche, ne démontre pas une intelligence générale.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "2"
+      }
+    },
+    {
+      "id": 217,
+      "chapter": 1,
+      "objective": "1.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un agent apprend à répartir de la capacité entre plusieurs files. Il choisit une action et reçoit une récompense liée au délai obtenu. Quelle caractéristique distingue son entraînement ?",
+      "choices": [
+        "Les récompenses issues des actions guident l’apprentissage d’une stratégie.",
+        "Un expert fournit une solution optimale pour chaque situation avant tout essai.",
+        "L’agent regroupe les états uniquement selon leur proximité sans observer l’effet de ses actions.",
+        "L’entraînement suit des étiquettes de classes fournies avec chaque état."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’apprentissage par renforcement exploite le retour de l’environnement après les actions. La stratégie est apprise à partir des conséquences et non d’un catalogue de bonnes réponses pour chaque état.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "3"
+      }
+    },
+    {
+      "id": 218,
+      "chapter": 1,
+      "objective": "1.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un générateur crée des images réalistes d’événements fictifs qui peuvent être prises pour des photos authentiques. Quel risque mérite d’être traité dans l’évaluation du produit ?",
+      "choices": [
+        "Un risque de normalisation si les pixels ont des valeurs comprises entre 0 et 1.",
+        "Un problème de partitionnement puisque les sorties numériques sont reproductibles.",
+        "Une perte d’exactitude de classification parce que la sortie est une image.",
+        "Un risque de désinformation si le contenu synthétique est utilisé ou présenté comme preuve d’un événement réel."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La capacité à produire des contenus convaincants crée des risques sociétaux même si la qualité visuelle est élevée. Les tests doivent considérer leur présentation et leurs effets d’usage.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "4"
+      }
+    },
+    {
+      "id": 219,
+      "chapter": 1,
+      "objective": "1.1.5",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une architecture de calcul s’inspire explicitement de l’organisation des réseaux neuronaux biologiques. À quelle famille de matériel du syllabus se rattache cette approche ?",
+      "choices": [
+        "Aux GPU généralistes conçus initialement pour le rendu graphique.",
+        "Aux processeurs neuromorphiques.",
+        "Aux seuls CPU à usage général.",
+        "Aux accélérateurs identifiés uniquement par le faible nombre de bits de leurs calculs."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le matériel neuromorphique adopte une organisation inspirée des réseaux de neurones biologiques. Le calcul parallèle ou la quantification sont d’autres caractéristiques, qui ne suffisent pas à qualifier cette architecture.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "5"
+      }
+    },
+    {
+      "id": 220,
+      "chapter": 1,
+      "objective": "1.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe loue l’inférence à la demande auprès d’un fournisseur cloud public. Quelle question est prioritaire si les entrées contiennent des informations personnelles ?",
+      "choices": [
+        "La forme du réseau reproduit-elle le cerveau humain ?",
+        "Combien de couches doivent être réentraînées à chaque requête ?",
+        "Quelles données quittent l’organisation et quelles règles encadrent leur conservation, leur accès et leur traitement ?",
+        "Le fournisseur utilise-t-il le même nom pour le jeu de validation que l’organisation ?"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La confidentialité et le contrôle des données sont des enjeux importants de l’hébergement externe. Il faut connaître les transferts et les conditions de traitement avant de retenir cette option.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "6"
+      }
+    },
+    {
+      "id": 221,
+      "chapter": 2,
+      "objective": "2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un comité examine d’un côté la robustesse du produit lorsqu’un capteur est perturbé, de l’autre l’effet du système sur les groupes d’utilisateurs dans son contexte réel. À quelles perspectives correspondent ces deux examens ?",
+      "choices": [
+        "Qualité du produit, puis qualité d’utilisation.",
+        "Qualité d’utilisation, puis qualité du produit.",
+        "Qualité des données d’entraînement dans les deux cas.",
+        "Gestion de projet, puis efficacité de l’entraînement."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le premier examen porte sur le comportement du produit face à une perturbation. Le second évalue des effets en situation d’usage, notamment les risques sociétaux et éthiques.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "7"
+      }
+    },
+    {
+      "id": 222,
+      "chapter": 2,
+      "objective": "2.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un produit associe un modèle d’IA à une fonction de sûreté. Une norme sectorielle décrit précisément les essais du contrôle conventionnel, mais elle traite peu d’apprentissage en exploitation. Quel risque cette situation illustre-t-elle ?",
+      "choices": [
+        "Un défaut de précision qui peut être calculé directement à partir de la norme.",
+        "Une impossibilité générale d’évaluer les exigences de sûreté du produit.",
+        "Une dérive de concept démontrée par l’absence de lignes directrices.",
+        "Un décalage entre les exigences de preuve du projet et les normes disponibles pour les mécanismes propres à l’IA."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Les cadres réglementaires et les normes évoluent. Quand un mécanisme d’IA est peu couvert, l’équipe doit identifier les exigences applicables et compléter les preuves relatives aux risques particuliers du modèle.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "8"
+      }
+    },
+    {
+      "id": 223,
+      "chapter": 2,
+      "objective": "2.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un outil propose des dossiers à un comité qui doit expliquer en audit quelle version du modèle et quelles catégories de données ont influencé la proposition. Quel critère répond le mieux à ce besoin ?",
+      "choices": [
+        "Le seuil de rappel des dossiers urgents doit être atteint pendant les essais.",
+        "Les éléments de provenance et l’identifiant de version doivent être accessibles dans l’audit de chaque proposition.",
+        "L’opérateur doit pouvoir interrompre le traitement avant une décision urgente.",
+        "Le service doit s’adapter automatiquement si le nombre de dossiers augmente."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La transparence porte sur la disponibilité d’informations pertinentes. Le rappel, l’interruption et l’adaptation concernent d’autres caractéristiques de qualité.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "9"
+      }
+    },
+    {
+      "id": 224,
+      "chapter": 3,
+      "objective": "3.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’équipe dispose de parcours dont la durée réelle en secondes est enregistrée. Elle veut prévoir directement cette durée pour de nouveaux parcours. Quelle approche choisit-elle ?",
+      "choices": [
+        "Classification supervisée, car la durée est représentée par un nombre.",
+        "Clustering, car plusieurs parcours peuvent avoir des durées proches.",
+        "Régression supervisée, car la cible observée est numérique et continue.",
+        "Renforcement, car les durées passées peuvent être comparées à un objectif."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Un exemple étiqueté par une durée réelle permet un apprentissage supervisé. Prédire la valeur continue plutôt qu’une tranche de durée est une régression.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "10"
+      }
+    },
+    {
+      "id": 225,
+      "chapter": 3,
+      "objective": "3.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le projet annonce vouloir « mieux aider les utilisateurs », sans définir l’action que doit accomplir le modèle. Que faut-il faire avant de choisir un algorithme ?",
+      "choices": [
+        "Convenir du problème à résoudre, de la sortie attendue et des critères d’acceptation avec les parties prenantes.",
+        "Choisir le réseau le plus profond pour pouvoir définir l’usage à partir de ses sorties.",
+        "Réserver le jeu dont le score est le plus élevé au test indépendant.",
+        "Mettre en production les variantes pour déduire ce qui constitue une décision correcte."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La compréhension des objectifs est le point de départ du workflow. Elle guide la création des données, les critères d’évaluation et le choix des candidats.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "11"
+      }
+    },
+    {
+      "id": 226,
+      "chapter": 3,
+      "objective": "3.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’équipe a collecté des journaux. Elle harmonise les formats, puis dérive une moyenne glissante utilisée par le modèle. Comment classer ces activités ?",
+      "choices": [
+        "Conversion du modèle puis évaluation statistique.",
+        "Étiquetage des sorties puis sélection de paramètres internes.",
+        "Validation du modèle puis test de déploiement.",
+        "Prétraitement des données puis ingénierie des caractéristiques."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Harmoniser les formats transforme les données brutes. Calculer une nouvelle variable utile au modèle relève de l’ingénierie des caractéristiques.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "12"
+      }
+    },
+    {
+      "id": 227,
+      "chapter": 3,
+      "objective": "3.2.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un responsable veut expliquer pourquoi un jeu a été conservé de côté jusqu’à ce que les choix de modèle soient figés. Quel usage justifie cette séparation ?",
+      "choices": [
+        "Régler les hyperparamètres du modèle après chaque campagne.",
+        "Évaluer la généralisation du candidat sur des cas qui n’ont pas guidé sa construction ni son réglage.",
+        "Calculer les paramètres de normalisation à utiliser dans tous les jeux.",
+        "Remplacer progressivement les exemples mal prédits du jeu d’entraînement."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un test indépendant préserve sa valeur quand ses cas et résultats ne servent pas à faire les choix évalués. Il apporte une mesure finale sur des entrées tenues à l’écart.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "13"
+      }
+    },
+    {
+      "id": 228,
+      "chapter": 3,
+      "objective": "3.4.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une documentation annonce que deux couches consécutives sont entièrement connectées. Quelle propriété cette annonce décrit-elle ?",
+      "choices": [
+        "Chaque neurone est connecté à tous ceux de sa propre couche par définition.",
+        "Chaque neurone reçoit une seule connexion de la couche précédente.",
+        "Chaque neurone de la couche précédente peut fournir une entrée à chaque neurone de la couche suivante.",
+        "Chaque neurone de sortie fournit directement ses valeurs à tous les capteurs."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Une connexion dense relie toutes les unités des deux couches consécutives. Elle ne suppose ni des liens internes à chaque couche ni des connexions inverses pendant l’inférence.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "14"
+      }
+    },
+    {
+      "id": 229,
+      "chapter": 3,
+      "objective": "3.4.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un rapport X compte les neurones ayant franchi une borne observée à l’entraînement. Un rapport Y répartit chaque plage d’activation en cinq intervalles et compte ceux visités. Quelles deux correspondances sont justes ?",
+      "choices": [
+        "X correspond à la couverture des limites des neurones.",
+        "X correspond au score F1 du réseau.",
+        "Y correspond à la couverture à k multisections.",
+        "Y correspond à la couverture de détection des classes.",
+        "Les deux rapports utilisent la couverture au-dessus d’un seuil commun."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "La NBC repère les activations observées au-delà des bornes d’entraînement. La kMNC mesure le nombre de sous-intervalles sollicités à l’intérieur d’une plage, ici divisée en cinq sections.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "15"
+      }
+    },
+    {
+      "id": 230,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Pour un détecteur, la matrice indique 36 VP, 4 FP, 24 FN et 36 VN. Quelle paire de résultats est correcte ?",
+      "choices": [
+        "Précision 60 %, rappel 90 %.",
+        "Précision 72 %, rappel 72 %.",
+        "Précision 90 %, rappel 72 %.",
+        "Précision 90 %, rappel 60 %."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Sur 40 prédictions positives, 36 sont justes, soit 90 % de précision. Sur 60 positifs réels, 36 sont identifiés, soit 60 % de rappel.",
+      "calculator": true,
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "16"
+      }
+    },
+    {
+      "id": 231,
+      "chapter": 4,
+      "objective": "4.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Après une semaine d’exploitation, le même scénario obtient une autre réponse d’un assistant qui apprend en continu. Pourquoi le test automatique de maintenance doit-il en tenir compte ?",
+      "choices": [
+        "Chaque changement de réponse indique nécessairement une régression.",
+        "Le résultat attendu peut dépendre de l’état appris. Il faut contrôler cet état ou vérifier des propriétés qui restent valables après adaptation.",
+        "Le test ne peut être automatisé que si tous les utilisateurs choisissent la même réponse.",
+        "Il suffit d’inverser les résultats historiques pour produire le nouvel oracle."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le comportement peut changer lorsque le système apprend. Un point de départ reproductible et des propriétés de qualité stables aident à distinguer évolution attendue et régression.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "17"
+      }
+    },
+    {
+      "id": 232,
+      "chapter": 4,
+      "objective": "4.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Lors de ses essais, un assistant de rédaction échoue sur certaines générations d’une même demande. Quel protocole donne une meilleure estimation de la fréquence de ce défaut ?",
+      "choices": [
+        "Retenir seulement la première sortie pour conserver une observation indépendante.",
+        "Retenir uniquement la réponse la plus convaincante de chaque série.",
+        "Exécuter les demandes de référence plusieurs fois dans des conditions maîtrisées et mesurer le taux d’échec avec son incertitude.",
+        "Écarter les demandes pour lesquelles une seule sortie est incorrecte."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Avec une sortie variable, un seul verdict ne décrit pas la fréquence du défaut. Des répétitions contrôlées et une estimation de l’incertitude améliorent l’interprétation.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "18"
+      }
+    },
+    {
+      "id": 233,
+      "chapter": 4,
+      "objective": "4.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle recommande des ressources de formation et tient compte des choix récents du lecteur. Une équipe utilise comme oracle une liste exacte établie avant le premier usage. Quel est le principal risque ?",
+      "choices": [
+        "Les ressources pertinentes peuvent évoluer avec le profil, ce qui rend la liste initiale insuffisante pour juger l’état courant.",
+        "L’oracle deviendra automatiquement plus juste à chaque recommandation, sans nouvelle donnée de référence.",
+        "Le résultat est correct si la liste a toujours le même nombre de ressources.",
+        "Le modèle ne peut apprendre que si chaque utilisateur reçoit les mêmes ressources."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Quand le contexte et les préférences changent, le résultat attendu peut changer lui aussi. Des critères comme le sujet, le niveau et la pertinence peuvent mieux décrire la qualité attendue.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "19"
+      }
+    },
+    {
+      "id": 234,
+      "chapter": 4,
+      "objective": "4.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une IA résume des devis. Le résumé doit préserver les montants et peut formuler librement le reste. Quel dispositif fournit un verdict adapté ?",
+      "choices": [
+        "Comparer la longueur du résumé à une longueur moyenne et utiliser ce seul indicateur.",
+        "Exiger que chaque mot soit le même que dans un exemple de résumé.",
+        "Demander à un autre modèle de voter sans critères et accepter son verdict comme vérité de référence.",
+        "Vérifier les montants contre le devis et évaluer la fidélité du résumé avec une grille qui tolère les reformulations."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Une vérification directe est possible pour les montants. La grille évalue les autres éléments avec une tolérance aux formulations, ce qui correspond à l’usage d’un générateur.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "20"
+      }
+    },
+    {
+      "id": 235,
+      "chapter": 4,
+      "objective": "4.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Pendant un red teaming autorisé en recette, un assistant d’orientation fictif commence à donner des recommandations hors de son mandat après un échange prolongé. Quelles deux actions alimentent le mieux la correction ?",
+      "choices": [
+        "Conserver la séquence, l’état de départ, la version et le critère dépassé.",
+        "Enregistrer seulement le score total de la campagne.",
+        "Supprimer les échanges qui précèdent la première défaillance.",
+        "Créer des cas de régression qui reprennent le comportement observé et des variantes pertinentes.",
+        "Élargir le périmètre en utilisant des personnes et des dossiers réels sans revoir les autorisations."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Le contexte de conversation et la version sont nécessaires pour reproduire le résultat. Des régressions ciblées vérifient la correction sans perdre les preuves de la défaillance initiale.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "21"
+      }
+    },
+    {
+      "id": 236,
+      "chapter": 4,
+      "objective": "4.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe prépare les tests des entrées d’un service de classification. Le modèle recevra en production des messages dédupliqués par un pipeline. Quelles données faut-il examiner à ce niveau ?",
+      "choices": [
+        "Uniquement les scores calculés par le modèle en fin d’exécution.",
+        "Les données d’entraînement et les données opérationnelles avant et après les transformations qui alimentent le modèle.",
+        "Uniquement les paramètres d’optimisation choisis pendant l’entraînement.",
+        "Uniquement les données produites par le service après le verdict métier."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Les tests de données d’entrée concernent à la fois ce qui sert à entraîner le modèle et ce qui lui est fourni en exploitation. Examiner les transformations aide à repérer une perte ou une modification inattendue.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "22"
+      }
+    },
+    {
+      "id": 237,
+      "chapter": 4,
+      "objective": "4.3.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe révise son registre de risques. Elle veut classer séparément l’adéquation du framework, la qualité des enregistrements et la justesse des décisions apprises. Quelles catégories du workflow correspondent à cet ordre ?",
+      "choices": [
+        "Entraînement, prédiction et déploiement.",
+        "Fonctionnel, sécurité et performance.",
+        "Développement, données d’entrée et modèle.",
+        "Qualité du produit, exploitation et red teaming."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le syllabus propose de distinguer les risques du projet de développement, ceux liés aux données fournies et ceux liés au comportement du modèle. Ce regroupement aide à sélectionner les essais.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "23"
+      }
+    },
+    {
+      "id": 238,
+      "chapter": 5,
+      "objective": "5.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un jeu de données impose un code postal sous forme de texte. Alors que les zéros initiaux sont significatifs, un export livre parfois un entier. Quelle vérification en amont cible ce risque ?",
+      "choices": [
+        "Mesurer la couverture du réseau pour déterminer si le zéro initial a été utilisé.",
+        "Retenir un test A/B signé par les utilisateurs finaux.",
+        "Comparer la hauteur moyenne des lignes dans les fichiers.",
+        "Vérifier la contrainte de type sur les valeurs ingérées et contrôler que les zéros initiaux ont été préservés."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Un contrôle du schéma détecte la confusion entre chaîne et entier. Comparer les valeurs à la source vérifie que la représentation nécessaire a été conservée.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "24"
+      }
+    },
+    {
+      "id": 239,
+      "chapter": 5,
+      "objective": "5.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Les taux d’erreur varient selon le groupe. Des décideurs veulent comprendre les causes possibles avant de retravailler le modèle. Quelles deux pistes sont justifiées ?",
+      "choices": [
+        "Examiner si certaines populations sont sous-représentées ou ont été annotées différemment.",
+        "Écarter les données comme cause dès lors que le modèle emploie les mêmes couches pour tous.",
+        "Vérifier si certaines variables ou règles d’implémentation amplifient un écart entre groupes.",
+        "Attribuer tout écart à la fluctuation du trafic sans mesurer les effectifs.",
+        "Considérer que les écarts ne sont possibles que si une caractéristique sensible est présente sous son nom."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Les données, leurs labels et les choix de modèle ou d’implémentation peuvent introduire un biais. Des caractéristiques indirectes peuvent aussi refléter un attribut sensible.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "25"
+      }
+    },
+    {
+      "id": 240,
+      "chapter": 5,
+      "objective": "5.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le pipeline d’entraînement et celui de production sont maintenus par des équipes différentes. Quelle expérience dos-à-dos vérifie la cohérence de leurs transformations ?",
+      "choices": [
+        "Comparer les deux durées d’exécution sur des ensembles distincts.",
+        "Comparer les résultats métiers des deux équipes sur des périodes différentes.",
+        "Envoyer un lot brut de référence aux deux pipelines et comparer les caractéristiques produites pour chaque identifiant.",
+        "Comparer le nombre de modèles construits au cours de l’année."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le dos-à-dos compare les sorties produites à partir des mêmes entrées. Aligner les enregistrements par identifiant permet de voir des transformations incompatibles ou des lignes perdues.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "26"
+      }
+    },
+    {
+      "id": 241,
+      "chapter": 5,
+      "objective": "5.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe veut vérifier si un corpus de test représente les futurs usages d’un système de traduction. Quel enchaînement est approprié ?",
+      "choices": [
+        "Fixer d’abord le niveau de confiance sans définir les utilisateurs ni la population.",
+        "Définir les usages cibles, analyser les distributions observées, puis évaluer les écarts et la couverture sur une référence pertinente.",
+        "Choisir les langues les plus courantes, supprimer les autres, puis vérifier le nombre total de fichiers.",
+        "Valider la qualité du modèle avant de décider quelles entrées seront représentatives."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Une population cible définie rend la comparaison possible. L’analyse des caractéristiques, puis l’évaluation de leurs écarts, révèlent les segments absents ou insuffisamment échantillonnés.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "27"
+      }
+    },
+    {
+      "id": 242,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Pour chaque dossier, le montant validé doit être inférieur ou égal au montant déclaré. Le jeu contient R1 déclaré 75 et validé 75, R2 déclaré 80 et validé 81, R3 déclaré 90 et validé 78. Que doit indiquer le contrôle de comparaison ?",
+      "choices": [
+        "R1 seulement viole la règle.",
+        "R1 et R2 violent la règle.",
+        "R2 seulement viole la règle.",
+        "R3 seulement viole la règle."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La contrainte relie deux champs de chaque ligne. R1 est valide puisque l’égalité est admise. R2 dépasse le montant déclaré et R3 reste en dessous.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "28"
+      }
+    },
+    {
+      "id": 243,
+      "chapter": 5,
+      "objective": "5.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un corpus est annoté avec des catégories propres à un métier. À qui confier en priorité la revue des labels d’un échantillon ambigu ?",
+      "choices": [
+        "À des spécialistes du domaine ou à des annotateurs formés qui utilisent les mêmes consignes explicites.",
+        "À la personne qui a obtenu le meilleur score de latence sur l’API.",
+        "À un échantillon aléatoire d’utilisateurs sans contexte, avec la consigne de reproduire les labels existants.",
+        "Uniquement au modèle entraîné sur ces mêmes étiquettes."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La revue experte demande de comprendre le domaine et les règles d’annotation. Un modèle entraîné sur le corpus n’est pas une référence indépendante pour vérifier les labels qui l’ont formé.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "29"
+      }
+    },
+    {
+      "id": 244,
+      "chapter": 6,
+      "objective": "6.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système de planification affecte systématiquement les demandes d’un canal à un délai plus long malgré des cas comparables. Quel essai cible cette différence de traitement ?",
+      "choices": [
+        "Un test de l’API qui vérifie uniquement le format des champs.",
+        "Un test de vitesse mesurant la durée maximale de l’inférence.",
+        "Une vérification de la couverture des neurones sur le jeu global.",
+        "Un test de biais qui compare des cas équivalents entre les canaux et analyse les écarts de décisions."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le risque porte sur la différence de décision entre groupes comparables. Une mesure dédiée par groupe et des cas contrôlés apportent une preuve plus pertinente que des scores agrégés.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "30"
+      }
+    },
+    {
+      "id": 245,
+      "chapter": 6,
+      "objective": "6.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le code d’un réseau peut être lu, mais il ne permet pas facilement de comprendre les variations observées entre deux versions entraînées. Quelles informations documentaires aident le mieux à reproduire un résultat ?",
+      "choices": [
+        "La couleur utilisée pour représenter chaque version dans le rapport.",
+        "La version du modèle, l’origine des données, le prétraitement et les conditions de son évaluation.",
+        "Le numéro de version de l’interface seulement.",
+        "Le meilleur score obtenu, sans sa méthode de mesure ni son échantillon."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Les données, paramètres et conditions peuvent changer le comportement d’un modèle. Une documentation traçable permet de reconstruire le contexte d’évaluation et d’identifier les limites connues.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "31"
+      }
+    },
+    {
+      "id": 246,
+      "chapter": 6,
+      "objective": "6.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un classificateur probabiliste donne un verdict correct sur une seule demande de test. Le critère porte sur le rappel dans la population de production. Pourquoi ce test isolé ne suffit-il pas ?",
+      "choices": [
+        "Le rappel est une caractéristique de l’architecture que l’on peut lire dans le code.",
+        "Un verdict correct prouve la stabilité des sorties sur toutes les entrées similaires.",
+        "Le rappel est une mesure agrégée qui demande des cas positifs représentatifs et un effectif adapté à l’incertitude exigée.",
+        "Pour tester une probabilité, il suffit d’exécuter le cas qui donne le score le plus élevé."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le rappel est la proportion de positifs réels correctement détectés. Il doit être estimé sur une population représentative avec un effectif compatible avec le critère, pas à partir d’un seul succès.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "32"
+      }
+    },
+    {
+      "id": 247,
+      "chapter": 6,
+      "objective": "6.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Parmi ces entrées utilisées pour un essai de robustesse autorisé, laquelle répond à la définition d’un exemple adverse réussi ?",
+      "choices": [
+        "Une image volontairement modifiée dont le sens reste clair pour un expert, mais que le modèle classe dans la mauvaise catégorie.",
+        "Une image correctement classée avec une latence inhabituelle.",
+        "Une image dont l’objet a réellement changé de catégorie et que le modèle reclasse correctement.",
+        "Un fichier manquant détecté par le contrôle du schéma avant toute prédiction."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un exemple adverse induit une erreur de prédiction après une perturbation délibérée. Une modification qui change légitimement la classe attendue ne démontre pas ce défaut.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "33"
+      }
+    },
+    {
+      "id": 248,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un estimateur de consommation est utilisé dans une plage où, à configuration constante, augmenter la vitesse d’un ventilateur ne doit pas diminuer la consommation estimée. Le cas à vitesse 3 donne 50 W. Quelles deux observations à vitesse 4 respectent cette relation ?",
+      "choices": [
+        "Un résultat de 48 W.",
+        "Un résultat de 50 W.",
+        "Un résultat de 45 W.",
+        "Un résultat de 60 W.",
+        "Un résultat de 49 W."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "La relation impose une consommation non décroissante à caractéristiques fixes. Une valeur égale reste autorisée et une valeur supérieure respecte aussi la relation.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "34"
+      }
+    },
+    {
+      "id": 249,
+      "chapter": 6,
+      "objective": "6.1.7",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système reçoit les volumes constatés plusieurs jours après chaque prévision. Quel essai devient possible grâce à cette référence ?",
+      "choices": [
+        "Un test statique qui compare uniquement la fréquence de chaque code d’entrée.",
+        "Un test de facilité d’installation sur les machines cibles.",
+        "Un test de couverture qui ignore les sorties du modèle.",
+        "Un test dynamique de dérive qui compare les sorties récentes aux volumes constatés."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Les résultats observés constituent une vérité terrain pour les prévisions récentes. Les tests dynamiques utilisent cette référence, contrairement aux contrôles statiques de distributions.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "35"
+      }
+    },
+    {
+      "id": 250,
+      "chapter": 6,
+      "objective": "6.1.8",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une variante obtient des scores faibles sur l’entraînement et sur la validation, avec des résultats proches. Quelle piste correspond le mieux à ce profil ?",
+      "choices": [
+        "Le modèle pourrait sous-ajuster, par manque de capacité ou de caractéristiques informatives.",
+        "La variante surajuste nécessairement parce que le score de validation n’est pas parfait.",
+        "Une dérive en production est établie même si elle n’a jamais été utilisée en production.",
+        "La qualité du modèle est suffisante dès lors que les scores se ressemblent."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "De faibles scores proches sur les deux jeux suggèrent que le modèle peine à apprendre la structure du problème. Un surajustement se manifeste souvent par un écart important entre le jeu appris et des données nouvelles.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "36"
+      }
+    },
+    {
+      "id": 251,
+      "chapter": 6,
+      "objective": "6.1.9",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Après une mise à jour, une plateforme veut comparer le taux de résolution sans réponse humaine. Elle accepte que les deux versions soient utilisées pendant le test. Quel dispositif fournit la comparaison la plus fiable ?",
+      "choices": [
+        "Servir B à tous les nouveaux utilisateurs, comparer les chiffres avec les plus anciens et attribuer l’écart à la version.",
+        "Choisir des groupes comparables, les affecter aux deux variantes, définir une métrique commune et l’évaluer sur la même période.",
+        "Exécuter les variantes hors ligne et compter les sorties différentes pour mesurer directement la résolution.",
+        "Modifier l’affectation après chaque résultat défavorable pour égaliser le nombre de succès."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un test A/B compare l’effet des variantes sur des groupes soumis à des conditions comparables. La même fenêtre et des critères définis avant le test évitent des biais de comparaison évidents.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "37"
+      }
+    },
+    {
+      "id": 252,
+      "chapter": 6,
+      "objective": "6.1.10",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe remplace un modèle et ne possède pas toutes les réponses attendues. Elle dispose d’un pseudo-oracle indépendant pour localiser les divergences. Comment l’utiliser ?",
+      "choices": [
+        "Calculer une performance globale sur un jeu différent pour chaque version et ne comparer que les taux moyens.",
+        "Appliquer le pseudo-oracle seulement aux entrées supprimées du jeu.",
+        "Soumettre les mêmes cas au candidat et au pseudo-oracle, comparer leurs sorties et examiner les divergences.",
+        "Déclarer automatiquement que le candidat a tort chaque fois que les sorties divergent."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le test dos-à-dos localise les divergences sur des entrées identiques. Un désaccord indique un cas à investiguer, car le pseudo-oracle peut lui aussi se tromper.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "38"
+      }
+    },
+    {
+      "id": 253,
+      "chapter": 7,
+      "objective": "7.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’équipe compare des modèles à l’aide d’une méthode d’évaluation dont le score semble trop optimiste. Quel test aide à vérifier si cette méthode reflète la performance réelle ?",
+      "choices": [
+        "Un smoke test qui vérifie seulement que la bibliothèque se charge.",
+        "Un contrôle de la taille du fichier exporté.",
+        "Une mesure de la latence maximale des prédictions sur le poste du concepteur.",
+        "Un test de performance fonctionnelle sur des données indépendantes, comparé aux résultats de l’évaluation initiale."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Un jeu indépendant permet de confronter le résultat obtenu par la méthode choisie à une autre mesure de la qualité des prédictions. Un écart conduit à examiner la méthode, les partitions et les conditions.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "39"
+      }
+    },
+    {
+      "id": 254,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un déploiement met à jour le modèle et sa configuration de traitement. Quelle vérification démontre que le retour arrière est utilisable ?",
+      "choices": [
+        "Rétablir le modèle et la configuration stables sur une cible représentative, puis exécuter des contrôles essentiels sur le service restauré.",
+        "Archiver uniquement l’empreinte du fichier du nouveau modèle.",
+        "Exécuter les deux variantes en mode fantôme sans effectuer de restauration.",
+        "Reprendre le modèle stable avec toute nouvelle configuration sans vérifier la compatibilité."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un test de retour arrière vérifie la capacité à restaurer un état complet et fonctionnel dans un délai approprié. Les fichiers et configurations doivent être compatibles avec la version restaurée.",
+      "inspiration": {
+        "set": "astqb-v2",
+        "question": "40"
+      }
     }
   ]
 }
