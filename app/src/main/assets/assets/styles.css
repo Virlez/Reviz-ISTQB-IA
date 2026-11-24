@@ -297,9 +297,13 @@ dialog .button-group { justify-content: end; }
 .calculator-previous { min-height: 1.2em; color: var(--muted); font-size: .85rem; }
 .calculator-screen output { display: block; color: var(--text); font-weight: 800; font-size: clamp(1.4rem, 6vw, 1.95rem); line-height: 1.28; border-radius: 4px; }
 .calculator .calculator-error { color: var(--red); margin: 8px 0 0; font-size: .88rem; }
+.calculator-fix { margin-top: 6px; }
 .calculator-keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
 .calculator-keypad button { border: 1px solid #414352; border-radius: 10px; background: #292b35; min-height: 46px; padding: 5px; font-size: 1.19rem; font-weight: 800; }
 .calculator-keypad button.calculator-command { background: #3d2925; color: #ffbe9a; border-color: #624038; }
+.calculator-keypad button.calculator-labeled { display: grid; place-content: center; gap: 2px; line-height: 1; }
+.calculator-labeled small { font-size: .65rem; line-height: 1.15; }
+.calculator-keypad button.calculator-division { background: #23413e; color: #bdf1e3; border-color: #598e81; }
 .calculator-keypad button.calculator-equals { background: var(--accent-bright); border-color: #fcb28a; color: #21100a; }
 .calculator-keypad button:active { filter: brightness(1.22); }
 .toast { position: fixed; bottom: calc(var(--dock) + 12px); left: 16px; right: 16px; max-width: 480px; margin: auto; border: 1px solid #a16060; border-radius: 10px; background: #42292c; color: #ffdad5; padding: 11px; z-index: 9; }

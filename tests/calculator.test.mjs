@@ -14,6 +14,8 @@ test('la calculatrice respecte les priorités, les parenthèses et les nombres n
 });
 
 test('les décimales et les pourcentages permettent de vérifier les métriques', () => {
+  assert.equal(calculate('18 ÷ 30'), 0.6);
+  assert.equal(calculate('18 ÷ 30 × 100'), 60);
   assert.equal(calculate('35 × 80%'), 28);
   assert.ok(Math.abs(calculate('36 ÷ (36 + 12 + 4) × 100') - 69.23076923076923) < 1e-10);
   assert.ok(Math.abs(calculate('1 − 0,2') - 0.8) < 1e-12);
@@ -27,4 +29,5 @@ test('les calculs invalides produisent des erreurs explicites', () => {
   assert.throws(() => calculate('1e308 * 10'), /hors limites/);
   assert.throws(() => calculate('x + 3'), /nombres/);
   assert.throws(() => calculate('1 2'), /nombres/);
+  assert.throws(() => calculate('18%30'), /opérations/);
 });

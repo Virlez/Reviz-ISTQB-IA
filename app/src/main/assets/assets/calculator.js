@@ -60,10 +60,15 @@ function readable(expression) {
   return expression.replace(/\./g, ',').replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
 }
 
+function replaceMisplacedPercent(expression) {
+  return expression.replace(/%(?=[0-9.(])/g, '/');
+}
+
 export function mountCalculator(dialog) {
   const previous = dialog.querySelector('#calculator-previous');
   const display = dialog.querySelector('#calculator-display');
   const feedback = dialog.querySelector('#calculator-feedback');
+  const divisionFix = dialog.querySelector('[data-calc="use-division"]');
   const announcement = dialog.querySelector('#calculator-announcement');
   const timer = dialog.querySelector('#calculator-timer');
   let expression = '';
@@ -75,6 +80,7 @@ export function mountCalculator(dialog) {
     previous.textContent = '';
     display.textContent = '0';
     feedback.hidden = true;
+    divisionFix.hidden = true;
     announcement.textContent = '';
   }
 
@@ -86,10 +92,16 @@ export function mountCalculator(dialog) {
 
   function enter(key) {
     feedback.hidden = true;
+    divisionFix.hidden = true;
     announcement.textContent = '';
     if (key === 'clear') {
       reset();
       return;
+    }
+    if (key === 'use-division') {
+      expression = replaceMisplacedPercent(expression);
+      key = '=';
+      display.focus();
     }
     if (key === '=') {
       if (!expression || evaluated) return;
@@ -100,8 +112,10 @@ export function mountCalculator(dialog) {
         evaluated = true;
         announcement.textContent = 'Résultat ' + readable(expression);
       } catch (error) {
-        feedback.textContent = error.message;
+        const misplacedPercent = replaceMisplacedPercent(expression) !== expression;
+        feedback.textContent = misplacedPercent ? 'Entre deux nombres, utilise ÷ pour diviser.' : error.message;
         feedback.hidden = false;
+        divisionFix.hidden = !misplacedPercent;
       }
     } else {
       if (evaluated) previous.textContent = '';
