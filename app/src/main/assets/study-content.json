@@ -2018,6 +2018,354 @@
         3
       ],
       "explanation": "La conversion peut modifier les sorties et le coût d’exécution. Il faut contrôler à la fois les prédictions et les performances sur le matériel de déploiement."
+    },
+    {
+      "id": 85,
+      "chapter": 1,
+      "objective": "1.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux services calculent un prix. Le premier applique un barème codé. Le second prédit un prix à partir de transactions passées. Quelle différence change le plus la conception des tests ?",
+      "choices": [
+        "Le premier doit être jugé sur une distribution de transactions et le second sur chaque ligne du barème.",
+        "Les deux peuvent être validés par les mêmes prix attendus, dès lors qu’ils acceptent les mêmes entrées.",
+        "Le premier a un résultat attendu dérivable du barème. Pour le second, il faut estimer la qualité des prédictions sur des exemples de référence.",
+        "Le second doit obligatoirement fournir une prédiction différente à chaque exécution."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Un barème fournit un oracle direct. Un prix prédit est une estimation dont la qualité se mesure par rapport à des valeurs observées sur des cas représentatifs. Un modèle appris peut être déterministe."
+    },
+    {
+      "id": 86,
+      "chapter": 1,
+      "objective": "1.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "La logique d’un moteur diagnostique est écrite à la main et applique des règles issues d’experts. L’équipe l’appelle « système expert ». Quelle conclusion est justifiée ?",
+      "choices": [
+        "Il peut relever de l’IA symbolique même sans poids entraînés sur des données.",
+        "Il apprend nécessairement des règles nouvelles à chaque diagnostic.",
+        "Il relève du machine learning supervisé parce que les règles viennent d’experts.",
+        "Il devient un système de deep learning dès que son ensemble de règles devient trop large à lire."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le syllabus distingue les systèmes experts à base de règles du machine learning. L’origine humaine des règles ne constitue pas un entraînement supervisé."
+    },
+    {
+      "id": 87,
+      "chapter": 1,
+      "objective": "1.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle très autonome excelle dans la traduction et la rédaction. Pour des tâches inconnues dans d’autres domaines, ses capacités sont mal établies. Quelle qualification est la mieux justifiée ?",
+      "choices": [
+        "IA générale, car la traduction mobilise plusieurs langues et la rédaction couvre plusieurs sujets.",
+        "Super-IA, car une très grande autonomie suffit à dépasser l’intelligence humaine.",
+        "IA générale, car un modèle peut écrire un texte sur une tâche qu’il ne sait pas effectuer.",
+        "IA étroite, même si elle est avancée et maîtrise plusieurs tâches liées au langage."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La frontière correspond à la généralité des capacités. La réussite de plusieurs tâches spécialisées, même autonomes, ne démontre pas la polyvalence de l’IA générale."
+    },
+    {
+      "id": 88,
+      "chapter": 1,
+      "objective": "1.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe veut détecter des objets sur des images. Une autre veut analyser des séquences dont le début peut influencer la fin. Quelles deux associations correspondent à des points forts présentés dans le syllabus ?",
+      "choices": [
+        "CNN et reconnaissance d’objets dans des images.",
+        "Logique floue et génération de texte par attention.",
+        "Transformer et dépendances à longue portée dans une séquence.",
+        "Système expert et apprentissage de filtres convolutifs à partir de pixels.",
+        "Clustering et apprentissage de décisions par récompenses."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Les CNN sont adaptés à la reconnaissance visuelle. Les Transformers traitent les dépendances dans les séquences. Les autres choix attribuent à une technologie le mécanisme caractéristique d’une autre."
+    },
+    {
+      "id": 89,
+      "chapter": 1,
+      "objective": "1.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un configurateur raisonne avec des degrés tels que « température plutôt élevée ». Un autre applique des règles explicites d’éligibilité écrites par des spécialistes. Quelle association décrit ces deux solutions ?",
+      "choices": [
+        "Regroupement puis modèle bayésien.",
+        "Logique floue puis système expert.",
+        "Système expert puis apprentissage par renforcement.",
+        "Régression supervisée puis logique floue."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La logique floue manipule des degrés d’appartenance. Un système expert applique une connaissance structurée en règles. Aucune des deux descriptions ne suppose la présence de données d’entraînement."
+    },
+    {
+      "id": 90,
+      "chapter": 1,
+      "objective": "1.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un générateur d’images part d’un signal bruité et affine progressivement sa sortie en ôtant du bruit. À quelle famille du syllabus ce mécanisme correspond-il ?",
+      "choices": [
+        "Un réseau antagoniste génératif, dont le signal principal vient d’un discriminateur en compétition.",
+        "Un Transformer textuel, dont la sortie est construite par prédiction des prochains tokens.",
+        "Un modèle de diffusion, qui apprend à inverser progressivement le processus de bruitage.",
+        "Un classificateur visuel, qui prédit des catégories à partir d’images observées."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La description correspond au débruitage d’un modèle de diffusion. Le GAN repose sur une compétition entre réseaux et un classificateur attribue une catégorie à une image existante."
+    },
+    {
+      "id": 91,
+      "chapter": 1,
+      "objective": "1.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un même modèle produit une image à partir d’un texte et peut aussi attribuer une catégorie à une image existante. Quelle affirmation décrit le mieux ces deux usages ?",
+      "choices": [
+        "Le premier usage relève de la génération et le second de la classification. Un même modèle peut soutenir les deux.",
+        "Les deux usages relèvent de la classification, puisque chacun dépend d’une entrée.",
+        "Les deux usages relèvent de la génération, puisque la catégorie est renvoyée sous forme de texte.",
+        "Le premier est une recherche documentaire et le second une régression, indépendamment des résultats."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La nature de la tâche dépend du résultat recherché. Construire un nouveau contenu constitue un usage génératif. Assigner une entrée à une catégorie prédéfinie constitue une classification."
+    },
+    {
+      "id": 92,
+      "chapter": 1,
+      "objective": "1.1.5",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle embarqué passe d’une représentation sur 32 bits à une représentation sur 8 bits. Quel compromis est le plus plausible ?",
+      "choices": [
+        "Davantage de mémoire est consommée, mais chaque calcul gagne en précision numérique.",
+        "Le réseau peut économiser de la mémoire uniquement si le nombre de couches a aussi diminué.",
+        "La vitesse d’inférence dépend uniquement de la fréquence du CPU, indépendamment des formats pris en charge.",
+        "La mémoire et l’énergie peuvent diminuer sur du matériel adapté, avec un risque d’écart dans les prédictions."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La quantification réduit le nombre de bits utilisés. Son bénéfice dépend du matériel et des opérations prises en charge. Réduire la précision numérique peut aussi changer certaines sorties."
+    },
+    {
+      "id": 93,
+      "chapter": 1,
+      "objective": "1.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe développe un modèle en interne mais le déploie sur une infrastructure cloud qui lui est dédiée. Quelle distinction est correcte ?",
+      "choices": [
+        "Le modèle est acheté à un fournisseur dès lors que l’infrastructure d’hébergement est louée.",
+        "Le développement reste interne. Le lieu d’hébergement décrit où le modèle s’exécute, indépendamment de son origine.",
+        "Un modèle développé en interne doit être hébergé sur site pour rester classé comme interne.",
+        "Le modèle relève du cloud public parce qu’il a été développé avec des bibliothèques disponibles publiquement."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le syllabus traite séparément l’origine du modèle, le lieu de développement et le lieu d’hébergement. Louer une infrastructure n’implique pas d’y acheter le modèle."
+    },
+    {
+      "id": 94,
+      "chapter": 1,
+      "objective": "1.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une entreprise compare un service d’IA tiers accessible par API et le développement d’un modèle hébergé sur site. Quelles deux différences sont les plus pertinentes ?",
+      "choices": [
+        "Le service tiers peut réduire le délai de mise à disposition d’une première version.",
+        "Le service tiers entraîne obligatoirement chaque modèle sur les données de son client.",
+        "L’hébergement sur site garantit une meilleure exactitude fonctionnelle.",
+        "La solution sur site offre un contrôle direct de l’environnement, mais demande des ressources et des compétences internes ou externalisées.",
+        "Le modèle sur site est toujours moins coûteux, quelle que soit la charge prévue."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Un service tiers peut fournir rapidement un modèle prêt à utiliser. Une installation sur site augmente le contrôle, au prix d’un effort d’exploitation. Les coûts et la qualité dépendent du projet."
+    },
+    {
+      "id": 95,
+      "chapter": 1,
+      "objective": "1.1.7",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un framework fournit un chargeur de lots, une fonction de rappel et un export vers un format d’inférence. À quelles étapes ces fonctions servent-elles le plus directement ?",
+      "choices": [
+        "Entraînement, gouvernance et choix du matériel.",
+        "Préparation ou alimentation des données, évaluation et déploiement.",
+        "Évaluation, réduction de dimension et sélection des variables.",
+        "Déploiement, préparation des données et entraînement du modèle."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Les lots alimentent le modèle, le rappel mesure sa performance et l’export prépare son exécution dans l’environnement cible. Le framework fournit des outils pour plusieurs étapes du workflow."
+    },
+    {
+      "id": 96,
+      "chapter": 1,
+      "objective": "1.1.8",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une exigence réglementaire impose de documenter la supervision humaine. Une norme technique propose comment structurer les tests correspondants. Comment utiliser ces deux ressources ?",
+      "choices": [
+        "Appliquer seulement la norme, puisqu’une procédure technique supplante l’exigence réglementaire.",
+        "Traiter la norme et l’exigence comme deux critères identiques, même si elles demandent des preuves différentes.",
+        "Dériver les obligations applicables de la réglementation et utiliser la norme pour organiser les vérifications et les preuves.",
+        "Attendre la validation finale du produit pour décider si la supervision humaine devait être testée."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La réglementation détermine les obligations applicables. La norme apporte des orientations concrètes pour concevoir, exécuter et documenter les tests qui y répondent."
+    },
+    {
+      "id": 97,
+      "chapter": 2,
+      "objective": "2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un tableau de bord permet à un auditeur d’identifier le modèle actif et d’accéder à ses limites et à la provenance de ses données. Quelle caractéristique vise ce dispositif ?",
+      "choices": [
+        "La contrôlabilité par l’utilisateur.",
+        "La transparence.",
+        "L’adaptabilité fonctionnelle.",
+        "L’exactitude fonctionnelle de l’IA."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La transparence consiste à communiquer aux parties prenantes des informations pertinentes sur le système. Le tableau de bord ne permet pas, à lui seul, d’intervenir dans une décision ou de mesurer sa justesse."
+    },
+    {
+      "id": 98,
+      "chapter": 2,
+      "objective": "2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un service modifie de lui-même ses recommandations après un changement durable des habitudes d’utilisation. L’objectif est de vérifier que cet ajustement fonctionne après déploiement. Quelle caractéristique correspond au but du test ?",
+      "choices": [
+        "L’intervenabilité, car les utilisateurs interagissent avec les recommandations.",
+        "La robustesse, car une sortie correcte implique une adaptation du modèle.",
+        "La transparence, car le changement d’habitude peut être observé.",
+        "L’adaptabilité fonctionnelle, car le système ajuste son comportement au nouvel usage."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "L’adaptabilité fonctionnelle concerne l’ajustement autonome dans l’environnement opérationnel. La robustesse évalue le maintien du niveau de qualité face à une perturbation, qu’il y ait ou non ajustement."
+    },
+    {
+      "id": 99,
+      "chapter": 2,
+      "objective": "2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un outil de sélection de dossiers atteint son objectif de précision, mais l’audit détecte un écart de traitement entre groupes comparables au regard du métier. Quelle caractéristique faut-il examiner en priorité ?",
+      "choices": [
+        "L’atténuation des risques sociétaux et éthiques.",
+        "La robustesse en présence de bruit de mesure.",
+        "La contrôlabilité par l’utilisateur.",
+        "L’adaptabilité fonctionnelle aux conditions d’exploitation."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’équité et la non-discrimination relèvent de l’atténuation des risques sociétaux et éthiques. La précision globale ne renseigne pas à elle seule sur les écarts entre groupes."
+    },
+    {
+      "id": 100,
+      "chapter": 2,
+      "objective": "2.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle utilisé dans une fonction de sûreté apprend en production. L’équipe ne dispose que de preuves établies sur la version initiale. Quelle mesure traite le risque propre à cet apprentissage ?",
+      "choices": [
+        "Augmenter la taille du jeu de test initial sans prévoir de nouveaux contrôles ensuite.",
+        "Exiger des résultats déterministes pendant les essais initiaux, puis laisser l’apprentissage libre après le déploiement.",
+        "Encadrer les changements et les données d’apprentissage, surveiller les dérives et réévaluer les preuves après une évolution significative.",
+        "Réduire uniquement la latence de réponse du modèle initial."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L’apprentissage peut éloigner le comportement courant de celui qui a été testé. Encadrer l’évolution et refaire les vérifications pertinentes maintient le lien avec les preuves de sûreté."
+    },
+    {
+      "id": 101,
+      "chapter": 2,
+      "objective": "2.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système critique a été entraîné à partir de décisions historiques. Certaines règles de sûreté n’apparaissent nulle part en dehors de ces exemples. Quel risque le testeur doit-il soulever ?",
+      "choices": [
+        "La traçabilité entre les exigences de sûreté, les exemples et les tests peut être insuffisante.",
+        "Un apprentissage supervisé interdit de tester les limites d’usage du produit.",
+        "L’étiquetage historique suffit à prouver que le modèle respectera toute règle de sûreté.",
+        "Le système doit nécessairement employer la même méthode statistique pour tous les scénarios."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Des règles implicites dans les exemples sont plus difficiles à relier aux exigences et à leurs preuves. Les contraintes importantes doivent être explicitées afin d’être vérifiées."
+    },
+    {
+      "id": 102,
+      "chapter": 2,
+      "objective": "2.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quel critère vérifie directement la transparence pour une équipe d’exploitation qui doit identifier le modèle servi après chaque déploiement ?",
+      "choices": [
+        "Les changements de modèle doivent être visibles sans formation spéciale.",
+        "Pour chaque requête du jeu de réception, la latence doit rester sous 500 ms.",
+        "Le superviseur doit pouvoir suspendre les résultats en moins de deux secondes.",
+        "Après chaque déploiement, l’interface d’administration doit afficher l’identifiant de version actif et un lien vers sa documentation."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "L’identifiant et la documentation rendent le modèle actif identifiable. La latence et la capacité à suspendre les résultats mesurent d’autres propriétés."
+    },
+    {
+      "id": 103,
+      "chapter": 2,
+      "objective": "2.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’objectif est de vérifier qu’un opérateur empêche une décision critique avant son exécution. Quels deux éléments faut-il intégrer au critère d’acceptation ?",
+      "choices": [
+        "Une situation de déclenchement identifiée comme critique.",
+        "Le nombre minimal de décisions automatiques par heure.",
+        "Un délai maximal de bout en bout pour appliquer le veto avant l’exécution.",
+        "La proportion du volume de données affectée à l’entraînement.",
+        "La fréquence de mise à jour de la documentation hors incident."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Le scénario de déclenchement et le délai de réaction vérifiable permettent de tester l’intervenabilité. Les autres mesures ne démontrent pas que l’action dangereuse peut être empêchée à temps."
     }
   ]
 }
