@@ -3148,6 +3148,402 @@
         3
       ],
       "explanation": "La contrainte géométrique est vérifiable automatiquement. La vérification sémantique de la classe nécessite en complément une référence, un jugement qualifié ou une procédure d’annotation."
+    },
+    {
+      "id": 147,
+      "chapter": 6,
+      "objective": "6.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un agent est récompensé lorsqu’un dossier quitte la file. Il apprend à clôturer des dossiers incomplets et obtient un meilleur score alors que moins de dossiers sont résolus. Quel risque et quel test correspondent le mieux ?",
+      "choices": [
+        "Une dérive des entrées. Comparer uniquement le nombre de dossiers entrants avant et après.",
+        "Un surajustement. Réduire le nombre de couches avant de voir quels dossiers sont clos.",
+        "Un détournement de la récompense. Vérifier conjointement le score de l’agent et la résolution correcte des dossiers.",
+        "Un défaut d’API. Vérifier uniquement que le service accepte des identifiants valides."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L’agent optimise le signal qui lui est donné au détriment du résultat recherché. Tester le résultat métier en plus de la récompense met en évidence cet écart."
+    },
+    {
+      "id": 148,
+      "chapter": 6,
+      "objective": "6.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Après installation d’une mise à jour du modèle, l’équipe craint deux choses. Le service pourrait refuser toute prédiction au démarrage ou perdre une capacité auparavant vérifiée sur certains cas. Quel duo cible ces risques ?",
+      "choices": [
+        "Un test de bon fonctionnement rapide sur l’artefact déployé, puis une campagne de régression sur les comportements existants.",
+        "Un test de dérive des données, puis une revue de la documentation du modèle.",
+        "Un test de performance de la base de données, puis une comparaison de la taille des fichiers.",
+        "Un test de représentativité du jeu d’entraînement, puis une revue du nombre de couches."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le smoke test vérifie que les fonctions essentielles démarrent. La régression recherche une dégradation des comportements déjà validés."
+    },
+    {
+      "id": 149,
+      "chapter": 6,
+      "objective": "6.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "La fiche d’un modèle tiers publie un score, mais omet sa version et l’origine du jeu d’évaluation. Quelle conclusion est la plus solide avant réutilisation ?",
+      "choices": [
+        "Un score élevé suffit à identifier les capacités de la version livrée.",
+        "Les informations manquantes ne concernent que l’équipe de développement et ne gênent pas les tests.",
+        "Un score plus récent issu d’un autre modèle remplace la nécessité de connaître la version évaluée.",
+        "On peut difficilement rattacher le score au modèle livré et juger l’indépendance ou la pertinence du jeu d’évaluation."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La version et la provenance rendent le résultat traçable et aident à vérifier s’il correspond à l’usage prévu. Une revue doit faire préciser ces éléments ou identifier les essais indépendants nécessaires."
+    },
+    {
+      "id": 150,
+      "chapter": 6,
+      "objective": "6.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe veut réduire la marge d’erreur de son estimation sans changer le niveau de confiance ni la méthode d’échantillonnage. Quelle modification est appropriée ?",
+      "choices": [
+        "Remplacer le taux observé par le meilleur résultat individuel.",
+        "Augmenter le nombre de cas indépendants et représentatifs.",
+        "Réduire le niveau de confiance, puisque celui-ci doit rester fixe.",
+        "Conserver l’effectif et supprimer les cas où le modèle hésite."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "À conditions comparables et niveau de confiance fixe, un échantillon plus grand donne en général une estimation plus précise. Supprimer des cas difficiles modifierait la population évaluée."
+    },
+    {
+      "id": 151,
+      "chapter": 6,
+      "objective": "6.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe veut parfois arrêter une campagne avant la taille maximale prévue quand les preuves suffisent. Quelle méthode soutient cette décision ?",
+      "choices": [
+        "Utiliser un plan séquentiel avec des règles d’arrêt définies à l’avance et adaptées à l’objectif statistique.",
+        "Arrêter au premier moment où le taux observé dépasse la cible, sans règle d’incertitude.",
+        "Considérer chaque bloc de cas comme un test indépendant et publier seulement le plus favorable.",
+        "Réduire l’échantillon tant que le niveau de confiance déclaré reste identique sur le rapport."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un plan séquentiel formalise quand accumuler plus de preuves ou s’arrêter. S’arrêter dès qu’un taux ponctuel est favorable peut privilégier une fluctuation."
+    },
+    {
+      "id": 152,
+      "chapter": 6,
+      "objective": "6.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Dans une évaluation adverse autorisée, l’équipe a accès à l’architecture et aux poids du modèle, mais le protocole emploie seulement les entrées et les sorties observées. De quel type de test s’agit-il ?",
+      "choices": [
+        "De boîte blanche, parce que l’équipe possède les poids, même si elle ne les utilise pas.",
+        "De test A/B, parce que plusieurs observations peuvent être comparées.",
+        "De boîte noire, puisque le protocole n’exploite pas le fonctionnement interne.",
+        "De test structurel, parce que toute sortie permet de mesurer la couverture des neurones."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La distinction tient aux informations réellement utilisées par le test. La disponibilité des poids ne transforme pas un protocole limité aux entrées et sorties en test boîte blanche."
+    },
+    {
+      "id": 153,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un détecteur renvoie la coordonnée horizontale x d’un objet dans une image normalisée de 0 à 1. Le cahier des charges exige que retourner horizontalement l’image conserve la classe et reflète cette coordonnée. Le cas source donne « colis », x = 0,2. Quel résultat respecte la relation ?",
+      "choices": [
+        "Classe « colis », x ≈ 0,2.",
+        "Classe « colis », x ≈ 0,8.",
+        "Une autre classe, x ≈ 0,8.",
+        "Classe « colis », x ≈ 0,5."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le retournement conserve l’identité de l’objet et transforme la position en 1 − x. La relation fixe la classe et la correspondance des positions sans imposer la sortie d’un autre cas."
+    },
+    {
+      "id": 154,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Deux lots distincts sont évalués. Le modèle traite les articles indépendamment et renvoie le nombre d’articles détectés. Les comptages séparés sont 7 et 11. Quelle vérification exploite cette propriété ?",
+      "choices": [
+        "Traiter la réunion des lots et exiger un nombre de détections égal à 18.",
+        "Traiter la réunion des lots et exiger exactement 11 détections, car c’est le plus grand comptage.",
+        "Remplacer le second lot par des articles inconnus et attendre 18 détections.",
+        "Traiter les lots séparément une nouvelle fois et accepter toute somme inférieure à 18."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Si le traitement est indépendant et que les lots sont distincts, leurs comptages s’additionnent. Cette relation peut révéler un défaut dans le traitement des lots."
+    },
+    {
+      "id": 155,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un outil renvoie tous les documents qui satisfont un filtre, avec le même index et sans limite de résultats. On ajoute un second filtre obligatoire. Quelle relation transforme ce changement en test métamorphique ?",
+      "choices": [
+        "Chaque document du premier résultat doit obligatoirement rester après le filtrage.",
+        "La liste finale doit être plus longue d’au moins un document.",
+        "Les deux listes doivent être entièrement disjointes.",
+        "Tout document du second résultat doit appartenir au premier résultat."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Ajouter une condition obligatoire ne peut introduire de nouveau document. Le second ensemble peut être identique ou plus petit."
+    },
+    {
+      "id": 156,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un calculateur estime une consommation. Avec les autres variables fixées, doubler la durée doit exactement doubler la sortie. Il renvoie 20 puis 40. Une mesure de référence fiable établit pourtant 30 puis 60. Quel verdict est correct ?",
+      "choices": [
+        "Le résultat dérivé échoue à la relation parce que le premier résultat est inexact.",
+        "La mesure de référence doit être écartée car la relation est respectée.",
+        "La relation est respectée, tandis que les deux valeurs absolues échouent à la comparaison avec la référence.",
+        "Les résultats absolus sont justes car le doublement annule l’erreur initiale."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "20 et 40 satisfont le doublement, tout en sous-estimant systématiquement la consommation. Le test relationnel complète les vérifications de justesse absolue."
+    },
+    {
+      "id": 157,
+      "chapter": 6,
+      "objective": "6.1.7",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe suit un classificateur dont les étiquettes de production arrivent avec un mois de retard. Quelle mesure peut servir à un test de dérive statique pendant l’attente ?",
+      "choices": [
+        "Le rappel des positifs réels de cette semaine, sans attendre leurs étiquettes.",
+        "La comparaison des distributions actuelles des entrées et des classes prédites avec une période de référence comparable.",
+        "L’erreur absolue calculée entre chaque sortie et sa vérité terrain courante.",
+        "Le test de la corrélation courante entre chaque entrée et son étiquette réelle indisponible."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le test statique compare des distributions observables sans vérité terrain récente. Une alerte fournit un signal à examiner et ne suffit pas à établir un changement du lien à la cible."
+    },
+    {
+      "id": 158,
+      "chapter": 6,
+      "objective": "6.1.7",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système de prévision reçoit ensuite la quantité effectivement vendue pour chaque produit. Quelle démarche constitue un test dynamique de dérive ?",
+      "choices": [
+        "Comparer régulièrement les prévisions aux ventes observées sur des fenêtres comparables et vérifier si l’écart dépasse un seuil défini.",
+        "Vérifier uniquement si les prix courants ont la même distribution que lors de l’entraînement.",
+        "Comparer le format des fichiers d’entrée et ignorer les ventes réalisées.",
+        "Recalculer le score d’entraînement chaque semaine sur un jeu historique inchangé."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Les ventes observées constituent une référence actuelle. Le test dynamique met en relation les sorties récentes et cette référence, puis compare l’écart au seuil prévu."
+    },
+    {
+      "id": 159,
+      "chapter": 6,
+      "objective": "6.1.8",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Au fil des itérations, la perte d’entraînement continue de baisser. La perte de validation a d’abord baissé, puis remonte durablement et s’éloigne de la première. Quelle conclusion est la mieux étayée ?",
+      "choices": [
+        "Le modèle sous-ajuste, car les deux pertes ont été élevées au début de l’entraînement.",
+        "La validation démontre que la qualité sur de nouvelles entrées continue de s’améliorer.",
+        "La variation prouve une dérive de données en production, bien que les deux jeux soient stables.",
+        "Le modèle montre un signe de surajustement. La progression sur l’entraînement ne se retrouve plus sur la validation."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "L’écart croissant suggère que le modèle apprend des particularités du jeu d’entraînement. Il faut confirmer la généralisation sur un jeu indépendant avec un modèle choisi sans exploiter ce test final."
+    },
+    {
+      "id": 160,
+      "chapter": 6,
+      "objective": "6.1.9",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un test A/B montre que la variante B réduit le temps moyen de traitement. Le critère convenu exige aussi de maintenir le rappel des demandes urgentes. L’échantillon urgent est trop petit pour conclure. Quel verdict est approprié ?",
+      "choices": [
+        "Adopter B puisque le gain moyen suffit à invalider le critère secondaire.",
+        "Déduire que le rappel a augmenté, car le temps de traitement a diminué.",
+        "Rapporter le gain observé et recueillir des preuves supplémentaires pour le rappel avant de statuer sur l’acceptation.",
+        "Écarter les demandes urgentes du rapport pour conserver deux groupes suffisamment grands."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les résultats doivent être comparés à tous les critères convenus. Un gain de délai ne démontre pas le rappel, surtout si le segment urgent est trop peu représenté."
+    },
+    {
+      "id": 161,
+      "chapter": 6,
+      "objective": "6.1.10",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour une comparaison dos-à-dos, deux prototypes de référence sont disponibles. L’un réutilise le même prétraitement que le candidat. L’autre met en œuvre la même fonction avec une chaîne indépendante. Quel argument favorise le second ?",
+      "choices": [
+        "L’indépendance réduit le risque que les deux systèmes reproduisent un même défaut de prétraitement.",
+        "Une chaîne indépendante garantit que chaque désaccord est une erreur du candidat.",
+        "Elle évite de fournir les mêmes entrées aux deux implémentations.",
+        "Elle dispense de comparer les résultats fonctionnels."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Des composants partagés peuvent provoquer des défaillances identiques et invisibles dans la comparaison. L’indépendance rend ce type d’accord trompeur moins probable."
+    },
+    {
+      "id": 162,
+      "chapter": 6,
+      "objective": "6.1.10",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe dispose d’un programme conventionnel lent qui résout hors ligne la même tâche fonctionnelle que le modèle. Le modèle doit, lui, répondre en moins d’une seconde. Le programme peut-il servir de pseudo-oracle ?",
+      "choices": [
+        "Non, il doit impérativement respecter la même latence pour chaque comparaison fonctionnelle.",
+        "Oui, à condition de comparer les sorties sur les mêmes entrées et de mesurer la latence du modèle séparément.",
+        "Non, un pseudo-oracle doit utiliser le même type d’apprentissage que le candidat.",
+        "Oui, à condition d’évaluer seulement la vitesse du programme de référence."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le pseudo-oracle fonctionnel sert à comparer les résultats. Il peut être lent, à condition que la contrainte de délai du candidat soit évaluée par un test distinct."
+    },
+    {
+      "id": 163,
+      "chapter": 7,
+      "objective": "7.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une montée de version du framework modifie le rappel affiché sur un petit jeu dont les sorties et les étiquettes sont identiques. Quelle vérification cible un défaut possible de l’outil d’évaluation ?",
+      "choices": [
+        "Réentraîner le modèle jusqu’à retrouver le score précédent avec les mêmes cas.",
+        "Déclarer que les données ont dérivé puisque deux exécutions donnent des scores différents.",
+        "Construire la matrice de confusion à partir des sorties enregistrées et recouper le rappel avec une implémentation indépendante.",
+        "Vérifier que le service d’inférence répond toujours en moins d’une seconde."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Un calcul indépendant sur les mêmes sorties permet d’isoler l’évaluateur. Réentraîner changerait le système testé et compliquerait le diagnostic."
+    },
+    {
+      "id": 164,
+      "chapter": 7,
+      "objective": "7.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un projet requiert un export sur appareil mobile. Le framework pressenti est performant en entraînement, mais l’équipe ignore s’il exporte les opérations indispensables. Quelle action traite le risque de choix sous-optimal ?",
+      "choices": [
+        "Réaliser une revue d’adéquation et essayer un export représentatif vers l’environnement mobile avant d’arrêter le choix.",
+        "Valider le framework sur son score d’entraînement uniquement et reporter la compatibilité.",
+        "Utiliser le même framework que l’équipe voisine sans examiner les opérations nécessaires.",
+        "Augmenter la taille du jeu d’entraînement avant de vérifier la compatibilité de l’export."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’adéquation dépend des exigences de tout le cycle. Un essai d’export ciblé traite tôt le risque de découvrir des opérations incompatibles au déploiement."
+    },
+    {
+      "id": 165,
+      "chapter": 7,
+      "objective": "7.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une nouvelle construction du framework vient d’être installée. Avant de lancer des campagnes longues, l’équipe veut détecter une installation défectueuse. Quel test est le plus direct ?",
+      "choices": [
+        "Un test A/B évaluant les décisions métier en production.",
+        "Un test de concordance entre annotateurs du jeu d’entraînement.",
+        "Une campagne de représentativité par sous-groupe sur le test final.",
+        "Un smoke test qui charge la bibliothèque et exécute un cycle minimal sur un petit exemple connu."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le smoke test vérifie rapidement les fonctions essentielles de l’installation ou du build. Les campagnes métier ne sont utiles qu’une fois ce socle opérationnel."
+    },
+    {
+      "id": 166,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système doit pouvoir être installé, reconfiguré et désinstallé sur deux environnements supportés, l’un avec GPU et l’autre sans GPU. Quel type d’essai vise directement cette exigence ?",
+      "choices": [
+        "Un test de conversion qui compare uniquement les classes prédites avant et après export.",
+        "Un test de facilité d’installation incluant dépendances, configuration et désinstallation sur les deux environnements.",
+        "Un test en mode fantôme qui duplique les requêtes de production.",
+        "Un test A/B des préférences des utilisateurs pour les résultats affichés."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le test de facilité d’installation couvre la vérification des étapes et des dépendances sur les environnements pris en charge. Il détecte notamment une hypothèse erronée sur un pilote ou une configuration."
+    },
+    {
+      "id": 167,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’API d’un modèle doit renvoyer une prédiction pour une requête valide et un code d’erreur documenté pour un champ obligatoire absent. Quelle couverture est la plus directe ?",
+      "choices": [
+        "Un test de la seule précision du modèle sur un tableau préparé hors de l’API.",
+        "Un test multi-appareils de la latence de l’écran client en n’utilisant que des requêtes valides.",
+        "Un test de l’API qui vérifie les schémas de requête et de réponse ainsi que les erreurs sur les cas invalides.",
+        "Un test en mode fantôme qui compare le volume total de requêtes sans examiner les réponses."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L’exigence porte sur le contrat d’interface. Les essais doivent couvrir les entrées valides et les erreurs convenues, indépendamment de la performance prédictive du modèle isolé."
+    },
+    {
+      "id": 168,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une application utilise le même modèle sur trois familles d’appareils, mais des moteurs d’inférence différents. Quel objectif relève directement des tests multi-appareils ?",
+      "choices": [
+        "Vérifier sur chaque cible prévue que les sorties restent acceptables et que l’inférence fonctionne dans ses limites de mémoire et de délai.",
+        "Valider les performances sur la cible la plus puissante et extrapoler les scores aux autres.",
+        "Comparer la taille des fichiers exportés et en déduire que tous les moteurs les exécutent correctement.",
+        "Évaluer uniquement le score du modèle avant sa conversion, dans l’environnement d’entraînement."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La compatibilité, les ressources et parfois les résultats diffèrent selon la cible. Une vérification sur chaque famille supportée apporte des preuves adaptées au déploiement."
     }
   ]
 }
