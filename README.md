@@ -33,5 +33,5 @@ L’APK contient l’interface, ses ressources et les données initiales. Androi
 
 Les fiches synthétisent le syllabus français **ISTQB® CT-AI v2.0**. Réviz. est un support indépendant. L’ISTQB® publie le syllabus et le barème sur la [page de la certification CT-AI](https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/).
 
-- 46 exercices originaux suivent les objectifs du jeu A v2.2 et de son annexe. [Jeu A de l’ISTQB®](https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/)
+- 46 exercices originaux suivent les objectifs du jeu A v2.2 et de son annexe. GASQ et l’ISTQB® publient le même sujet et le même corrigé en anglais. [Jeu A de l’ISTQB®](https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/) · [Documents GASQ](https://www.gasq.org/en/exam-modules/istqb/istqb-certified-tester-ai-testing#downloads)
 - 40 exercices originaux suivent les objectifs du sujet d’entraînement américain. [Jeu ASTQB et AT*SQA](https://astqb.org/istqb-ai-testing-sample-exam/)
