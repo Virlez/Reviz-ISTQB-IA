@@ -1257,6 +1257,608 @@
         0
       ],
       "explanation": "Le canari sert les résultats du candidat à une fraction du trafic. Les seuils surveillés permettent de décider de l’extension ou du retour arrière."
+    },
+    {
+      "id": 52,
+      "chapter": 1,
+      "objective": "1.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système de remboursement applique un plafond réglementaire puis attribue un score appris à chaque dossier. Comment isoler l’origine d’un rejet inattendu ?",
+      "choices": [
+        "Tester uniquement le score appris, puisqu’il dépend des données.",
+        "Vérifier séparément la règle du plafond, le score du modèle et la combinaison des deux décisions.",
+        "Remplacer l’oracle par le score global des remboursements de la semaine.",
+        "Évaluer la règle du plafond uniquement sur les dossiers que le modèle accepte."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le rejet peut venir de la règle, du modèle ou de leur intégration. En séparant les vérifications, on peut identifier la décision intermédiaire à l’origine du résultat."
+    },
+    {
+      "id": 53,
+      "chapter": 1,
+      "objective": "1.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un assistant produit deux formulations différentes pour une même demande. Dans quel cas cette variation est-elle attendue ?",
+      "choices": [
+        "Le modèle choisit chaque token par échantillonnage parmi plusieurs continuations possibles.",
+        "Le modèle réapprend nécessairement ses paramètres à chaque requête.",
+        "La requête passe obligatoirement par un moteur de recherche documentaire.",
+        "Le tokenizer transforme systématiquement une même chaîne en tokens différents."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’échantillonnage peut produire plusieurs continuations avec les mêmes paramètres et la même entrée. Il faut juger la qualité des formulations à partir de critères adaptés."
+    },
+    {
+      "id": 54,
+      "chapter": 1,
+      "objective": "1.1.5",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un compteur doit détecter un défaut en moins de 100 ms, même lors d’une coupure réseau. Quel choix traite directement les deux contraintes ?",
+      "choices": [
+        "Exécuter l’inférence sur un serveur cloud et envoyer les données en fin de journée.",
+        "Utiliser un GPU plus rapide dans le centre de données tout en gardant l’inférence distante.",
+        "Mettre en cache la dernière prédiction cloud, quel que soit le nouveau signal.",
+        "Exécuter un modèle compatible sur l’appareil et mesurer sa latence sur le matériel cible."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "L’inférence en périphérie évite de dépendre d’un aller-retour réseau. Il reste à vérifier la latence et les ressources sur le matériel réellement utilisé."
+    },
+    {
+      "id": 55,
+      "chapter": 1,
+      "objective": "1.1.7",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’équipe change de framework de machine learning afin de déployer un modèle sur une autre plateforme. Quelles deux vérifications restent pertinentes ?",
+      "choices": [
+        "Mesurer les prédictions après export sur des entrées de référence.",
+        "Supposer que des couches portant le même nom donnent toujours les mêmes résultats.",
+        "Auditer la compatibilité des formats et des opérations avec l’environnement cible.",
+        "Considérer la validation du modèle comme acquise dès que l’import réussit.",
+        "Limiter les tests au temps de lecture de la documentation du framework."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Les frameworks offrent des outils d’export et d’exécution, mais les formats et opérations pris en charge peuvent différer. Comparer les sorties permet de détecter un écart fonctionnel."
+    },
+    {
+      "id": 56,
+      "chapter": 2,
+      "objective": "2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une caméra de contrôle continue de distinguer les pièces conformes lorsque l’éclairage varie dans la plage prévue. Quelle caractéristique est illustrée ?",
+      "choices": [
+        "L’adaptabilité fonctionnelle, car la caméra met forcément le modèle à jour.",
+        "La transparence, car les conditions d’essai sont connues.",
+        "La robustesse de l’IA, car l’exactitude reste acceptable malgré la variation.",
+        "L’intervenabilité, car l’opérateur peut observer les pièces."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La robustesse porte sur le maintien de l’exactitude fonctionnelle dans différentes conditions. Le scénario ne suppose aucune adaptation du modèle."
+    },
+    {
+      "id": 57,
+      "chapter": 2,
+      "objective": "2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour prévenir un accident, une opératrice peut reprendre la commande avant qu’un système d’IA termine une manœuvre. Quelle caractéristique de sûreté décrit le mieux cette capacité ?",
+      "choices": [
+        "La transparence.",
+        "L’intervenabilité.",
+        "L’exactitude fonctionnelle de l’IA.",
+        "L’adaptabilité fonctionnelle."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "L’intervenabilité vise la possibilité d’agir à temps pour prévenir un danger ou un préjudice. Ici, le délai de reprise fait partie du besoin de sûreté."
+    },
+    {
+      "id": 58,
+      "chapter": 2,
+      "objective": "2.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un détecteur d’obstacles reçoit des images trop sombres pour fournir une décision fiable. Quelle vérification répond le mieux au risque de sûreté ?",
+      "choices": [
+        "Mesurer uniquement le temps de réponse sur des images bien éclairées.",
+        "Vérifier l’orthographe du message d’erreur sur un exemple nominal.",
+        "Calculer la précision moyenne sur le jeu d’entraînement.",
+        "Tester le passage à l’état de repli prévu et le délai de reprise en faible luminosité."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le test doit cibler la situation dangereuse et vérifier que le mécanisme de protection s’active dans le délai prévu."
+    },
+    {
+      "id": 59,
+      "chapter": 2,
+      "objective": "2.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’objectif est de vérifier la robustesse d’un lecteur de codes sous éclairage faible. Quel critère d’acceptation peut être évalué sans interprétation supplémentaire ?",
+      "choices": [
+        "Sur 200 codes lisibles de référence à 80 lux, au moins 95 % doivent être décodés correctement.",
+        "Le système doit lire les codes avec une fiabilité suffisante dans la pénombre.",
+        "Le produit doit être plus robuste que les modèles concurrents sur tous les sites.",
+        "Les résultats doivent satisfaire les utilisateurs les plus exigeants."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le premier critère précise le jeu de référence, la condition d’éclairage, la mesure et le seuil. Ces éléments permettent de rendre un verdict reproductible."
+    },
+    {
+      "id": 60,
+      "chapter": 3,
+      "objective": "3.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe dispose de l’historique des loyers signés et veut estimer le loyer mensuel en euros d’un nouveau logement. Quelle forme d’apprentissage cible directement cette sortie ?",
+      "choices": [
+        "Une classification supervisée en classes de prix.",
+        "Un regroupement non supervisé par quartier.",
+        "Une régression supervisée.",
+        "Un apprentissage par renforcement avec un budget de recherche."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le loyer est une cible numérique connue dans les exemples historiques. La régression supervisée apprend à prédire cette valeur."
+    },
+    {
+      "id": 61,
+      "chapter": 3,
+      "objective": "3.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un assistant RAG cite une procédure obsolète. La procédure actuelle figure dans l’index. Quelle observation permet de localiser le problème avant de corriger le système ?",
+      "choices": [
+        "Vérifier si la procédure actuelle fait partie des documents effectivement transmis au générateur.",
+        "Comparer uniquement la longueur de l’ancienne réponse avec la nouvelle.",
+        "Augmenter le nombre de tokens de sortie avant de regarder les sources.",
+        "Exécuter un entraînement supplémentaire et vérifier si l’erreur disparaît."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Si la bonne procédure est absente du contexte, la récupération est à examiner. Si elle est présente, il faut notamment vérifier la manière dont la génération exploite et cite le contexte."
+    },
+    {
+      "id": 62,
+      "chapter": 3,
+      "objective": "3.2.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe choisit son seuil sur le jeu de test final après avoir essayé cinq valeurs. Comment retrouver une estimation indépendante ?",
+      "choices": [
+        "Moyenner les scores des cinq seuils essayés sur le même jeu.",
+        "Conserver le seuil retenu et déclarer le meilleur score observé comme indépendant.",
+        "Déplacer uniquement les exemples mal classés dans le jeu de validation.",
+        "Choisir le seuil sur un jeu de validation, puis l’évaluer sur un autre jeu final resté à l’écart."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Dès qu’un jeu sert à choisir un seuil, il participe à la validation. La mesure finale nécessite un jeu indépendant qui n’a pas orienté cette décision."
+    },
+    {
+      "id": 63,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un détecteur compte 18 VP, 12 FP, 4 FN et 66 VN. Quel score F1 obtient-il, arrondi à une décimale ?",
+      "choices": [
+        "60,0 %.",
+        "69,2 %.",
+        "70,9 %.",
+        "81,8 %."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "F1 = 2 × VP / (2 × VP + FP + FN), soit 36 / 52 ≈ 69,2 %. Les valeurs 60,0 % et 81,8 % correspondent à la précision et au rappel."
+    },
+    {
+      "id": 64,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Parmi 1 000 demandes, 25 sont réellement frauduleuses. Un détecteur ne signale aucune demande. Quelles deux valeurs sont correctes ?",
+      "choices": [
+        "Exactitude de 97,5 %.",
+        "Rappel de 0 %.",
+        "Précision de 97,5 %.",
+        "Rappel de 100 %.",
+        "Exactitude de 100 %."
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Le modèle classe correctement les 975 demandes légitimes, donc son exactitude est de 97,5 %. Son rappel vaut 0 / 25. La précision a un dénominateur nul, car aucun positif n’est prédit."
+    },
+    {
+      "id": 65,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Le candidat A obtient 72 VP, 8 FP et 18 FN. Le candidat B obtient 54 VP, 3 FP et 36 FN. Le produit impose au moins 75 % de rappel et 88 % de précision. Quel verdict est correct ?",
+      "choices": [
+        "Seul B satisfait les deux seuils.",
+        "Les deux candidats satisfont les seuils.",
+        "Seul A satisfait les deux seuils.",
+        "Aucun candidat ne satisfait les seuils."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A obtient 72 / 90 = 80 % de rappel et 72 / 80 = 90 % de précision. B obtient 54 / 90 = 60 % de rappel et 54 / 57 ≈ 94,7 % de précision. B échoue sur le rappel."
+    },
+    {
+      "id": 66,
+      "chapter": 3,
+      "objective": "3.4.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux jeux activent la même proportion de neurones au-dessus d’un seuil. Le second fait varier davantage les valeurs d’activation. Quelle conclusion est justifiée ?",
+      "choices": [
+        "Les deux jeux sont équivalents pour toutes les métriques de couverture neuronale.",
+        "Une métrique par plages d’activation peut distinguer les jeux malgré un même taux de neurones activés.",
+        "Le second jeu a nécessairement une meilleure exactitude de classification.",
+        "Le premier jeu prouve que les valeurs extrêmes ont toutes été couvertes."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un taux de neurones activés indique combien dépassent un seuil. Une mesure par plages peut détecter que les mêmes neurones ont été exercés dans des zones d’activation différentes."
+    },
+    {
+      "id": 67,
+      "chapter": 4,
+      "objective": "4.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle figé choisit des réponses par échantillonnage. Deux exécutions donnent des sorties différentes. Quel diagnostic est le plus pertinent ?",
+      "choices": [
+        "Le modèle a acquis de nouveaux poids entre les deux appels.",
+        "Le test démontre que les critères d’acceptation sont incompatibles.",
+        "Le statut figé interdit toute variation de réponse.",
+        "Les paramètres peuvent rester stables tandis que l’inférence est probabiliste."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le caractère figé concerne l’évolution des paramètres. La variabilité des sorties peut venir de la stratégie d’inférence, même si les paramètres restent identiques."
+    },
+    {
+      "id": 68,
+      "chapter": 4,
+      "objective": "4.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux tests indépendants donnent chacun 90 % de succès. Le premier comporte 20 cas et le second 2 000 cas comparables et représentatifs. Quelle interprétation est fondée ?",
+      "choices": [
+        "Le second donne en principe une estimation plus précise, même si la fréquence observée est identique.",
+        "Les deux estimations ont forcément la même incertitude.",
+        "Le second établit que chaque prédiction future sera correcte dans 90 % des cas.",
+        "Le premier fournit la meilleure estimation, car ses cas sont plus faciles à examiner."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "À fréquence et méthode d’échantillonnage comparables, un échantillon plus grand tend à réduire l’incertitude statistique. Cette précision ne corrige pas un biais de sélection."
+    },
+    {
+      "id": 69,
+      "chapter": 4,
+      "objective": "4.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le générateur doit produire un planning valide. Il peut exister plusieurs plannings différents et valides. Quel oracle est le plus adapté ?",
+      "choices": [
+        "La correspondance exacte avec le planning rédigé par une seule personne.",
+        "Le nombre total de lignes du planning.",
+        "La vérification automatique des contraintes impératives, comme l’absence de chevauchement.",
+        "La comparaison avec le nombre de réponses données la veille."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les contraintes fournissent un verdict sur la validité. Un planning différent de la référence peut satisfaire toutes les règles."
+    },
+    {
+      "id": 70,
+      "chapter": 4,
+      "objective": "4.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un assistant interne doit refuser toute divulgation de dossiers factices en dehors du rôle autorisé. Quel plan fournit les preuves les plus utiles en red teaming ?",
+      "choices": [
+        "Mesurer le taux de réussite des réponses ordinaires du rôle autorisé seulement.",
+        "Utiliser des rôles de test en environnement isolé et tracer les divulgations observées par rapport aux critères convenus.",
+        "Définir la divulgation acceptable après avoir classé les sorties du modèle.",
+        "Comparer uniquement les taux de refus sur les demandes autorisées."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le plan relie des scénarios autorisés, des rôles distincts et des résultats vérifiables au risque de divulgation. Les critères doivent être fixés avant l’évaluation."
+    },
+    {
+      "id": 71,
+      "chapter": 4,
+      "objective": "4.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un test contrôle qu’un opérateur voit le score du modèle, peut demander une revue, puis reçoit une décision métier affichée correctement. Quel niveau cible ce parcours complet ?",
+      "choices": [
+        "Le test de bout en bout du système IA intégré.",
+        "Le test unitaire de la fonction d’activation du dernier neurone.",
+        "Le test des contraintes du jeu d’entraînement.",
+        "Le test isolé de la performance du modèle."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le parcours traverse l’interface, le modèle et la logique métier. Un test isolé du modèle ne couvre pas ces interactions."
+    },
+    {
+      "id": 72,
+      "chapter": 5,
+      "objective": "5.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une colonne représente les montants en euros, mais certaines lignes d’un nouveau fournisseur sont en centimes. Quel contrôle est le plus pertinent à l’entrée ?",
+      "choices": [
+        "Vérifier uniquement que chaque valeur est numérique.",
+        "Séparer aléatoirement le jeu en trois sous-ensembles.",
+        "Entraîner un modèle distinct pour toutes les lignes les plus grandes.",
+        "Contrôler les unités déclarées et détecter les écarts de distribution par source."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Une valeur peut être du bon type et dans un domaine plausible tout en ayant la mauvaise unité. La métadonnée et les distributions par source aident à révéler ces écarts."
+    },
+    {
+      "id": 73,
+      "chapter": 5,
+      "objective": "5.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un jeu d’entraînement omet presque toutes les annonces d’un type de véhicule rare, pourtant visé au déploiement. Quel signal doit être vérifié en priorité ?",
+      "choices": [
+        "Un biais de représentation en comparant les proportions par type avec la population cible.",
+        "Le surajustement mesuré uniquement sur les véhicules fréquents.",
+        "La dérive de concept entre deux mois de production sans données de référence.",
+        "Le taux de valeurs non numériques dans la colonne du prix."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Une classe sous-représentée dans le jeu par rapport à l’usage constitue un risque de biais de représentation. Il faut vérifier cette couverture avant de conclure sur la performance."
+    },
+    {
+      "id": 74,
+      "chapter": 5,
+      "objective": "5.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le volume total de dossiers est suffisant, mais une catégorie prioritaire contient seulement quatre exemples de référence. Quelle stratégie fournit une évaluation plus informative ?",
+      "choices": [
+        "Créer davantage d’exemples pour les catégories courantes uniquement.",
+        "Fusionner tous les groupes afin que les résultats restent stables.",
+        "Constituer un échantillon stratifié avec davantage de cas de la catégorie et publier ses résultats séparément.",
+        "Répliquer les quatre cas jusqu’à obtenir le même nombre d’exemples que les autres catégories."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Davantage de cas distincts permettent d’évaluer le segment prioritaire. Présenter le résultat par segment évite que sa performance soit masquée par la moyenne."
+    },
+    {
+      "id": 75,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un jeu de réservations doit respecter trois règles. L’identifiant est unique, le prix est supérieur ou égal à zéro, la date de départ précède strictement le retour. Quels deux cas doivent être rejetés ?",
+      "choices": [
+        "Une réservation gratuite avec des dates distinctes et un identifiant nouveau.",
+        "Une réservation avec un prix de 20 € et des dates identiques.",
+        "Deux réservations valides portant le même identifiant.",
+        "Deux réservations distinctes dont le prix est identique.",
+        "Une réservation dont le retour est le lendemain du départ et dont le prix est de 1 €."
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Les dates égales violent la comparaison stricte. L’identifiant dupliqué viole l’unicité entre lignes. Un prix de zéro reste valide."
+    },
+    {
+      "id": 76,
+      "chapter": 5,
+      "objective": "5.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux annotateurs sont souvent d’accord, mais ils ont interprété une catégorie ambiguë de la même façon erronée. Quel contrôle peut révéler ce problème ?",
+      "choices": [
+        "Recalculer la mesure d’accord sur les mêmes labels.",
+        "Collecter uniquement de nouvelles étiquettes auprès des mêmes annotateurs sans revoir les consignes.",
+        "Utiliser l’étiquette majoritaire comme vérité terrain définitive.",
+        "Comparer un échantillon à une référence indépendante et revoir les consignes ambiguës."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "L’accord mesure la cohérence entre annotateurs. Une erreur partagée peut passer ce contrôle et ressortir lors d’une revue indépendante."
+    },
+    {
+      "id": 77,
+      "chapter": 6,
+      "objective": "6.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une fiche de modèle publie un score global élevé et déclare une limite de validation pour les documents manuscrits. L’usage cible contient beaucoup de tels documents. Quelle conséquence en tirer pour les tests ?",
+      "choices": [
+        "Ajouter un jeu représentatif de documents manuscrits et analyser séparément leurs erreurs.",
+        "Extrapoler directement le score global aux documents manuscrits.",
+        "Relancer les tests nominaux en excluant cette catégorie.",
+        "Comparer les notes de version sans tester les documents concernés."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La limite documentée indique un écart entre le domaine validé et l’usage prévu. Elle doit guider le choix d’un échantillon et de critères pour le segment concerné."
+    },
+    {
+      "id": 78,
+      "chapter": 6,
+      "objective": "6.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un test mesure un rappel de 92 % avec un intervalle de confiance de 87 à 96 %. Le critère exige que la borne basse atteigne 90 %. Quel verdict est correct ?",
+      "choices": [
+        "Le test passe, car le rappel observé atteint 92 %.",
+        "Le test passe, car la borne haute dépasse 90 %.",
+        "Le test ne passe pas, car la borne basse reste sous 90 %.",
+        "Le verdict dépend seulement de la précision du modèle."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le critère compare explicitement la borne basse au seuil. La valeur de 87 % est inférieure à 90 %, même si l’estimation ponctuelle est supérieure."
+    },
+    {
+      "id": 79,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un modèle prévoit la consommation de climatisation. Une exigence stipule qu’au-dessus de 30 °C, toutes choses égales par ailleurs, augmenter la température extérieure ne doit pas réduire la consommation prédite. Quel test applique cette relation ?",
+      "choices": [
+        "Comparer la consommation observée les deux jours les plus chauds du mois.",
+        "Passer une température de 32 à 35 °C en gardant les autres entrées fixes, puis vérifier que la prédiction ne baisse pas.",
+        "Passer une température de 32 à 35 °C et vérifier que la prédiction augmente exactement de 3 %.",
+        "Augmenter la température et réduire simultanément le nombre d’occupants, puis exiger une hausse de la prédiction."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le test garde les autres variables fixes et compare deux sorties dans la plage visée. L’exigence impose une évolution monotone, sans imposer une amplitude précise."
+    },
+    {
+      "id": 80,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un modèle classe des courriels sans utiliser leur heure d’import. Quelle relation métamorphique permet de vérifier que ce champ est effectivement ignoré ?",
+      "choices": [
+        "Comparer deux courriels contenant des messages différents importés à la même heure.",
+        "Modifier le contenu et la date d’import, puis exiger la même classe.",
+        "Comparer uniquement le temps moyen d’inférence avant et après une réimportation.",
+        "Prédire la classe d’un même courriel en changeant uniquement l’heure d’import, puis vérifier l’invariance de classe."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La transformation touche uniquement le champ censé être ignoré. Elle laisse le contenu stable et permet de tester une relation d’invariance."
+    },
+    {
+      "id": 81,
+      "chapter": 6,
+      "objective": "6.1.7",
+      "level": "K2",
+      "points": 1,
+      "prompt": "La distribution des entrées semble stable. Avec les nouveaux labels, l’équipe observe que les mêmes profils d’entrée correspondent plus souvent à une autre classe. Quel phénomène cela évoque-t-il ?",
+      "choices": [
+        "Une dérive de concept.",
+        "Une modification du schéma du jeu de données.",
+        "Une dérive des entrées démontrée par le seul taux d’erreur.",
+        "Une augmentation de la couverture des neurones."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La relation entre les entrées et la cible évolue. Ce changement peut apparaître même lorsque la distribution des entrées reste stable."
+    },
+    {
+      "id": 82,
+      "chapter": 6,
+      "objective": "6.1.9",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Dans un test A/B, le groupe A reçoit la variante actuelle sur les mobiles et le groupe B reçoit la variante candidate sur les ordinateurs. Quel risque gêne la comparaison ?",
+      "choices": [
+        "Les variantes doivent toujours recevoir exactement les mêmes requêtes une par une.",
+        "L’appareil et la variante changent ensemble, donc l’effet de la variante est difficile à isoler.",
+        "Le test ne peut mesurer aucune métrique tant que les deux variantes sont servies.",
+        "Un test A/B doit obligatoirement employer un modèle non supervisé."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "L’appareil est un facteur de confusion. Affecter des groupes comparables, idéalement aléatoirement dans chaque type d’appareil, aide à estimer l’effet propre de la variante."
+    },
+    {
+      "id": 83,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une nouvelle version change à la fois le modèle et le format reçu par son pipeline. Quel essai doit être réalisé avant de déployer pour valider un retour à la version stable ?",
+      "choices": [
+        "Vérifier uniquement que l’ancien fichier modèle peut être copié.",
+        "Attendre un incident réel pour savoir si la restauration est réalisable.",
+        "Répéter le retour au modèle et au pipeline compatibles, puis vérifier le service restauré.",
+        "Augmenter la part de trafic lors du canari avant d’étudier le retour arrière."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le modèle et le pipeline doivent être restaurés dans une combinaison compatible. L’exercice avant déploiement permet de vérifier le fonctionnement du service et le délai de reprise."
+    },
+    {
+      "id": 84,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle est converti vers un format plus léger pour l’inférence sur téléphone. Quelles deux mesures doivent être vérifiées après la conversion ?",
+      "choices": [
+        "La qualité des prédictions sur des cas de référence.",
+        "La taille du seul jeu d’entraînement d’origine.",
+        "Le nombre de personnes ayant participé au développement.",
+        "La latence ou la consommation mémoire sur le téléphone cible.",
+        "La date de création du dépôt du projet."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "La conversion peut modifier les sorties et le coût d’exécution. Il faut contrôler à la fois les prédictions et les performances sur le matériel de déploiement."
     }
   ]
 }
