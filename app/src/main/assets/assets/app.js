@@ -1,5 +1,6 @@
 import { icon } from './icons.js';
 import { mountCalculator } from './calculator.js';
+import { selectConfusionMetric } from './study-visuals.js';
 import { shuffle, mockQuestions, makeSession, isCorrect, scoreSession } from './engine.js';
 import {
   navigation, dashboard, fiches, fiche, filterChapters, fichesResults, countOptions, practiceSetup,
@@ -327,6 +328,11 @@ function run(data, state) {
         break;
       }
     }
+  });
+
+  screen.addEventListener('click', event => {
+    const metric = event.target.closest('button[data-matrix-metric]');
+    if (metric) selectConfusionMetric(metric.closest('[data-confusion-matrix]'), metric.dataset.matrixMetric);
   });
 
   screen.addEventListener('input', event => {

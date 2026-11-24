@@ -1,5 +1,6 @@
 import { icon } from './icons.js';
 import { isCorrect, scoreSession } from './engine.js';
+import { studyVisual } from './study-visuals.js';
 
 export const navigation = [
   ['accueil', 'home', 'Accueil'],
@@ -126,6 +127,7 @@ function revisionCard(card, chapter, expanded) {
         <h3>${icon('check', 18)} L’essentiel</h3>
         <ul>${card.points.map(point => `<li>${escape(point)}</li>`).join('')}</ul>
       </div>
+      ${studyVisual(card.visual)}
       <div class="revision-note revision-example">
         <h3>${icon('flask', 17)} En pratique</h3><p>${escape(card.example)}</p>
       </div>
