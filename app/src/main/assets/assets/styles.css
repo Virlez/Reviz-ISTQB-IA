@@ -140,8 +140,27 @@ button.text-link { background: none; border: 0; padding: 0; }
 .page-title p:not(.eyebrow) { color: var(--muted); margin-top: 8px; }
 .chapter-intro { padding: 16px; }
 .chapter-intro .badge { display: inline-block; margin-bottom: 9px; }
+.chapter-section { margin-bottom: 7px; }
+.chapter-section > h2 { font-size: 1.18rem; }
+.revision-card { background: linear-gradient(145deg, #20222c, var(--surface) 70%); }
+.revision-card[open] { border-color: #484050; }
+.revision-card summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 68px; padding: 12px 14px; border-radius: 17px; cursor: pointer; list-style: none; }
+.revision-card summary::-webkit-details-marker { display: none; }
+.revision-card summary strong { display: block; margin-top: 2px; font-weight: 800; font-size: 1rem; letter-spacing: -.02em; }
+.revision-reference { display: block; color: var(--subtle); font-size: .75rem; font-weight: 750; }
+.revision-chevron { color: var(--subtle); }
+.revision-card[open] .revision-chevron { transform: rotate(90deg); color: var(--accent); }
+.revision-content { display: grid; gap: 11px; padding: 13px 0 0; margin: 0 14px 14px; border-top: 1px solid var(--border); }
+.revision-content h3 { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: .93rem; color: var(--accent); }
+.revision-content ul { display: grid; gap: 6px; margin: 0; padding-left: 20px; }
+.revision-content li, .revision-content p { color: #dedde5; line-height: 1.62; }
+.revision-content li::marker { color: var(--accent); }
+.revision-note { padding: 11px 12px; border-radius: 11px; border-left: 2px solid; background: #1d2b2b; border-color: #5fac9a; }
+.revision-example h3 { color: #a5dfcf; }
+.revision-pitfall { background: #322621; border-color: #d6845d; }
+.revision-pitfall h3 { color: #ffbd99; }
 .topic { padding: 17px; }
-.topic h2 { font-size: 1.13rem; margin: 3px 0 9px; }
+.topic h3 { font-size: 1.13rem; margin: 3px 0 9px; }
 .topic p { color: #d9d8e1; }
 .topic p + p { margin-top: 9px; }
 .takeaway { padding: 16px; border-color: #684035; background: #2d211f; }

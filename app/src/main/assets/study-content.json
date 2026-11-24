@@ -79,7 +79,29 @@
           ]
         ]
       ],
-      "takeaway": "Un système figé peut utiliser du ML. La façon dont un modèle a été créé et sa capacité à apprendre en production sont deux propriétés distinctes."
+      "takeaway": "Un système figé peut utiliser du ML. La façon dont un modèle a été créé et sa capacité à apprendre en production sont deux propriétés distinctes.",
+      "revisionCards": [
+        {
+          "section": "1.1.1–1.1.3",
+          "title": "Règles écrites et modèles appris",
+          "points": [
+            "Une règle explicite se vérifie à partir de sa spécification. Cherche les seuils, les exceptions et les combinaisons de conditions.",
+            "Un modèle appris se vérifie sur des données de référence représentatives. Étudie les erreurs par type d’entrée et par population."
+          ],
+          "example": "Pour autoriser un remboursement, une application combine un plafond réglementaire et un score de fraude. Teste le plafond, le modèle et la décision qui combine leurs sorties.",
+          "pitfall": "Attribuer tout rejet inattendu au modèle. Une règle métier ou son interface avec le modèle peut produire le même symptôme."
+        },
+        {
+          "section": "1.1.5–1.1.6",
+          "title": "Cloud, local ou en périphérie ?",
+          "points": [
+            "Le cloud facilite l’accès à des ressources de calcul. L’exécution locale donne un contrôle direct sur l’environnement et les données.",
+            "En périphérie, l’inférence tourne près de la source des données. Vérifie la latence, la mémoire et le comportement sans réseau sur le matériel cible."
+          ],
+          "example": "Une caméra inspecte des colis même pendant une coupure réseau. L’équipe entraîne le modèle sur des ressources distantes, puis exécute la prédiction sur la caméra.",
+          "pitfall": "Valider la latence sur un serveur équipé d’un GPU et l’extrapoler à un appareil aux ressources limitées."
+        }
+      ]
     },
     {
       "id": 2,
@@ -116,7 +138,30 @@
           ]
         ]
       ],
-      "takeaway": "« Le système est fiable » est trop vague. Une métrique, un seuil et des conditions de mesure rendent le critère vérifiable."
+      "takeaway": "« Le système est fiable » est trop vague. Une métrique, un seuil et des conditions de mesure rendent le critère vérifiable.",
+      "revisionCards": [
+        {
+          "section": "2.1.1",
+          "title": "Robustesse, adaptation et intervention",
+          "points": [
+            "La robustesse concerne le maintien de l’exactitude fonctionnelle quand les conditions changent.",
+            "L’adaptabilité fonctionnelle concerne l’ajustement autonome aux changements après le déploiement.",
+            "L’intervenabilité concerne la capacité à agir à temps pour prévenir un danger."
+          ],
+          "example": "Si un système classe correctement des images malgré un éclairage plus faible, il démontre sa robustesse sur cette variation. Une reprise en main avant un incident illustre l’intervenabilité.",
+          "pitfall": "Déduire qu’un système s’adapte chaque fois qu’il réussit sous des conditions différentes. Ses paramètres peuvent rester figés pendant le test."
+        },
+        {
+          "section": "2.1.2–2.2.1",
+          "title": "Écrire un critère que l’on peut tester",
+          "points": [
+            "Indique le jeu ou la population, les conditions, la métrique et le seuil.",
+            "En contexte critique, rends visibles les cas graves et vérifie le comportement de repli prévu."
+          ],
+          "example": "Sur 200 images de codes lisibles à 80 lux, le lecteur doit décoder correctement au moins 95 % des codes. Une autre exigence peut fixer le délai maximal pour déclencher l’alerte de repli.",
+          "pitfall": "Mélanger tous les niveaux d’éclairage dans un seul score. Les cas les plus faciles peuvent masquer les erreurs de la condition visée."
+        }
+      ]
     },
     {
       "id": 3,
@@ -170,7 +215,32 @@
           ]
         ]
       ],
-      "takeaway": "La précision regarde les positifs prédits, le rappel les positifs réels. Identifie le dénominateur avant de calculer."
+      "takeaway": "La précision regarde les positifs prédits, le rappel les positifs réels. Identifie le dénominateur avant de calculer.",
+      "revisionCards": [
+        {
+          "section": "3.2.1–3.2.3",
+          "title": "Entraînement, validation et test",
+          "points": [
+            "Entraînement · ajuste les paramètres du modèle. Calcule aussi les paramètres de prétraitement sur ce jeu.",
+            "Validation · compare les modèles et règle les hyperparamètres ou le seuil.",
+            "Test · estime la performance finale sur des cas gardés à l’écart des décisions précédentes."
+          ],
+          "example": "Sépare les images par appareil avant la mise à l’échelle. Toutes les images d’un même appareil restent dans le même jeu, même si elles ont des identifiants distincts.",
+          "pitfall": "Choisir le seuil sur le jeu de test, puis présenter son score comme une mesure indépendante."
+        },
+        {
+          "section": "3.3.1",
+          "title": "Matrice de confusion et quatre formules",
+          "points": [
+            "Exactitude = (VP + VN) ÷ total. Tous les cas sont au dénominateur.",
+            "Précision = VP ÷ (VP + FP). On part des positifs prédits.",
+            "Rappel = VP ÷ (VP + FN). On part des positifs réels.",
+            "F1 = 2 × VP ÷ (2 × VP + FP + FN). C’est la moyenne harmonique de la précision et du rappel."
+          ],
+          "example": "Pour 18 VP, 12 FP, 4 FN et 66 VN, l’exactitude vaut 84 %, la précision 60 %, le rappel environ 81,8 % et F1 environ 69,2 %.",
+          "pitfall": "Conclure à partir de l’exactitude seule quand la classe positive est rare. Un modèle qui rejette tout peut sembler performant et manquer tous les positifs."
+        }
+      ]
     },
     {
       "id": 4,
@@ -209,7 +279,29 @@
           ]
         ]
       ],
-      "takeaway": "L’oracle répond à « comment juger la sortie ? ». L’analyse statistique répond à « dans quelle mesure les résultats se généralisent-ils ? »."
+      "takeaway": "L’oracle répond à « comment juger la sortie ? ». L’analyse statistique répond à « dans quelle mesure les résultats se généralisent-ils ? ».",
+      "revisionCards": [
+        {
+          "section": "4.1.2–4.1.3",
+          "title": "Juger plusieurs réponses valides",
+          "points": [
+            "L’oracle donne des critères de verdict. Une grille ou un ensemble de contraintes permet d’accepter plusieurs sorties plausibles.",
+            "L’évaluation statistique estime la fréquence des succès et des erreurs. La taille de l’échantillon compte, tout comme sa représentativité."
+          ],
+          "example": "Un générateur de planning peut proposer plusieurs horaires valides. L’oracle vérifie les chevauchements et les disponibilités, puis tu mesures le taux de plannings conformes sur plusieurs jeux de demandes.",
+          "pitfall": "Exiger une correspondance textuelle avec un seul exemple lorsque le système peut produire plusieurs solutions correctes."
+        },
+        {
+          "section": "4.2.1–4.2.2",
+          "title": "Évaluer les réponses d’un LLM",
+          "points": [
+            "Évalue séparément la fidélité aux sources, la pertinence et le respect des consignes. Utilise une grille identique d’un essai à l’autre.",
+            "Pour un red teaming autorisé, définis les risques, les critères d’échec et le périmètre de test avant la campagne."
+          ],
+          "example": "Un assistant fournit la bonne règle avec une citation hors sujet. La réponse peut obtenir un bon score d’exactitude et échouer sur la fidélité de la citation.",
+          "pitfall": "Qualifier une réponse de fiable parce qu’elle cite un document. Il faut vérifier que ce document appuie l’affirmation."
+        }
+      ]
     },
     {
       "id": 5,
@@ -254,7 +346,29 @@
           ]
         ]
       ],
-      "takeaway": "Conformité au schéma, représentativité et exactitude des labels répondent à trois questions différentes."
+      "takeaway": "Conformité au schéma, représentativité et exactitude des labels répondent à trois questions différentes.",
+      "revisionCards": [
+        {
+          "section": "5.1.2–5.1.4",
+          "title": "Représentativité, biais et échantillons",
+          "points": [
+            "Pars de la population réelle et des conditions d’usage. Compare les proportions et les distributions, puis vérifie les sous-groupes importants.",
+            "Un échantillonnage stratifié aide à couvrir des groupes rares. Présente les résultats par groupe et indique leurs effectifs."
+          ],
+          "example": "Un lecteur traite des formulaires imprimés et manuscrits. Si l’usage cible comprend beaucoup de formulaires manuscrits, mesure leur performance séparément sur un échantillon assez large.",
+          "pitfall": "Dupliquer les rares exemples existants pour augmenter l’effectif. Les copies ne couvrent aucune variation supplémentaire."
+        },
+        {
+          "section": "5.1.5–5.1.6",
+          "title": "Tester les contraintes et les étiquettes",
+          "points": [
+            "Teste les types et les bornes, puis les conditions qui relient plusieurs champs ou plusieurs lignes.",
+            "Pour les étiquettes, compare l’accord entre annotateurs et fais vérifier un échantillon par une source indépendante."
+          ],
+          "example": "Une réservation gratuite est valide si le prix minimal est zéro. Une fin identique au départ est invalide si elle doit lui succéder strictement. Deux lignes portant le même identifiant violent l’unicité.",
+          "pitfall": "Confondre conformité des champs et exactitude des étiquettes. Une valeur peut respecter le schéma et représenter le mauvais cas."
+        }
+      ]
     },
     {
       "id": 6,
@@ -299,7 +413,30 @@
           ]
         ]
       ],
-      "takeaway": "Même entrée sur deux implémentations : dos-à-dos. Groupes d’utilisateurs exposés à des variantes : A/B. Transformation avec relation attendue : métamorphique."
+      "takeaway": "Même entrée sur deux implémentations : dos-à-dos. Groupes d’utilisateurs exposés à des variantes : A/B. Transformation avec relation attendue : métamorphique.",
+      "revisionCards": [
+        {
+          "section": "6.1.7",
+          "title": "Dérive des données ou du concept ?",
+          "points": [
+            "La dérive des données touche la distribution des entrées. Compare les variables récentes à la période de référence, même en l’absence de labels.",
+            "La dérive de concept touche la relation entre les entrées et la cible. Des résultats observés ou des labels permettent d’étudier cette relation."
+          ],
+          "example": "Un nouveau canal apporte davantage de dossiers courts. C’est un changement d’entrée. Si les dossiers aux mêmes caractéristiques se soldent désormais plus souvent par un abandon, la relation à la cible a changé.",
+          "pitfall": "Déduire l’existence d’une dérive de concept d’un seul histogramme d’entrées. Cet histogramme ne renseigne pas sur la cible."
+        },
+        {
+          "section": "6.1.5, 6.1.9–6.1.10",
+          "title": "Métamorphique, dos-à-dos et A/B",
+          "points": [
+            "Métamorphique · transforme une entrée et vérifie une relation attendue entre les sorties.",
+            "Dos-à-dos · soumets les mêmes entrées à plusieurs implémentations et analyse leurs divergences.",
+            "A/B · expose des groupes comparables à des variantes et compare une métrique choisie avant le test."
+          ],
+          "example": "Un classement devrait être invariant à l’ordre d’un lot de demandes indépendantes. Fais deux prédictions avec le même modèle, puis compare les classes par identifiant.",
+          "pitfall": "Considérer deux modèles en accord comme un oracle certain. Ils peuvent avoir appris une même erreur ou partager un biais de données."
+        }
+      ]
     },
     {
       "id": 7,
@@ -328,7 +465,29 @@
           ]
         ]
       ],
-      "takeaway": "La question du canari est « que se passe-t-il pour les utilisateurs exposés ? ». Le mode fantôme observe le comportement sans changer la réponse qui leur est servie."
+      "takeaway": "La question du canari est « que se passe-t-il pour les utilisateurs exposés ? ». Le mode fantôme observe le comportement sans changer la réponse qui leur est servie.",
+      "revisionCards": [
+        {
+          "section": "7.1.2",
+          "title": "Mode fantôme et déploiement canari",
+          "points": [
+            "En mode fantôme, les deux modèles traitent le trafic réel, mais seul le modèle en service répond aux utilisateurs.",
+            "En canari, le candidat répond à une petite fraction du trafic. Surveille les métriques et applique les seuils définis pour poursuivre ou revenir en arrière."
+          ],
+          "example": "Observe d’abord les prédictions du candidat en mode fantôme, puis expose 3 % du trafic si les résultats le justifient. Le passage au canari change la réponse reçue par cette fraction.",
+          "pitfall": "Confondre une réponse calculée en parallèle avec une réponse effectivement servie. Le risque pour l’utilisateur change entre les deux modes."
+        },
+        {
+          "section": "7.1.1–7.1.2",
+          "title": "Conversion et retour arrière",
+          "points": [
+            "Après conversion, compare les prédictions de référence. Mesure aussi la latence et la mémoire sur le matériel de production.",
+            "Répète le retour à une version stable avant le déploiement. Le modèle, le pipeline et leurs formats doivent rester compatibles."
+          ],
+          "example": "Une quantification réduit la taille d’un modèle destiné au mobile. Vérifie la performance sur des cas de référence, puis restaure la version connue pour valider la procédure de retour.",
+          "pitfall": "Limiter le test de restauration à la copie d’un fichier modèle. Le service restauré doit pouvoir traiter correctement les entrées réelles."
+        }
+      ]
     }
   ],
   "questions": [

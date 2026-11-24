@@ -20,10 +20,11 @@ import java.nio.charset.StandardCharsets;
 
 public final class StudyDatabase extends SQLiteOpenHelper {
     private static final String TAG = "RevizDatabase";
+    private static final int DATABASE_VERSION = 2;
     private final Context context;
 
     StudyDatabase(Context context) {
-        super(context, "reviz.db", null, 1);
+        super(context, "reviz.db", null, DATABASE_VERSION);
         this.context = context.getApplicationContext();
     }
 
@@ -39,6 +40,19 @@ public final class StudyDatabase extends SQLiteOpenHelper {
                 + "REFERENCES chapters(id), level TEXT NOT NULL CHECK (level IN ('K2', 'K3')), content TEXT NOT NULL)");
         database.execSQL("CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
         database.execSQL("CREATE TABLE study_state (id INTEGER PRIMARY KEY CHECK (id = 1), snapshot TEXT NOT NULL)");
+        installStudyContent(database);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
+        if (oldVersion == 1 && newVersion == 2) {
+            installStudyContent(database);
+            return;
+        }
+        throw new IllegalStateException("Migration SQLite indisponible pour la version " + newVersion);
+    }
+
+    private void installStudyContent(SQLiteDatabase database) {
         try {
             JSONObject seed = readSeed();
             JSONArray chapters = seed.getJSONArray("chapters");
@@ -47,7 +61,7 @@ public final class StudyDatabase extends SQLiteOpenHelper {
                 ContentValues row = new ContentValues();
                 row.put("id", chapter.getInt("id"));
                 row.put("content", chapter.toString());
-                database.insertOrThrow("chapters", null, row);
+                writeContentRow(database, "chapters", row);
             }
 
             JSONArray questions = seed.getJSONArray("questions");
@@ -58,19 +72,14 @@ public final class StudyDatabase extends SQLiteOpenHelper {
                 row.put("chapter_id", question.getInt("chapter"));
                 row.put("level", question.getString("level"));
                 row.put("content", question.toString());
-                database.insertOrThrow("questions", null, row);
+                writeContentRow(database, "questions", row);
             }
 
-            insertSetting(database, "officialUrl", seed.getString("officialUrl"));
-            insertSetting(database, "exam", seed.getJSONObject("exam").toString());
+            writeSetting(database, "officialUrl", seed.getString("officialUrl"));
+            writeSetting(database, "exam", seed.getJSONObject("exam").toString());
         } catch (IOException | JSONException exception) {
             throw new IllegalStateException("Impossible d’initialiser le contenu de Réviz.", exception);
         }
-    }
-
-    @Override
-    public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
-        throw new IllegalStateException("Migration SQLite indisponible pour la version " + newVersion);
     }
 
     @JavascriptInterface
@@ -120,11 +129,17 @@ public final class StudyDatabase extends SQLiteOpenHelper {
         }
     }
 
-    private static void insertSetting(SQLiteDatabase database, String key, String value) {
+    private static void writeContentRow(SQLiteDatabase database, String table, ContentValues row) {
+        if (database.update(table, row, "id = ?", new String[]{row.getAsString("id")}) == 0) {
+            database.insertOrThrow(table, null, row);
+        }
+    }
+
+    private static void writeSetting(SQLiteDatabase database, String key, String value) {
         ContentValues row = new ContentValues();
         row.put("key", key);
         row.put("value", value);
-        database.insertOrThrow("settings", null, row);
+        database.replaceOrThrow("settings", null, row);
     }
 
     private static String readSetting(SQLiteDatabase database, String key) {

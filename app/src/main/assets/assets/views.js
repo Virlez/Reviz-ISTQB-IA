@@ -12,6 +12,7 @@ const characters = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": 
 const escape = value => String(value).replace(/[&<>"']/g, character => characters[character]);
 const plural = (number, singular, multiple = singular + 's') => number === 1 ? singular : multiple;
 const tile = (symbol, tone) => `<span class="tile ${tone}">${icon(symbol)}</span>`;
+const revisionCount = chapters => chapters.reduce((total, chapter) => total + chapter.revisionCards.length, 0);
 
 function page(eyebrow, title, description, content) {
   return `<div class="page"><div class="page-title">
@@ -49,7 +50,7 @@ export function dashboard(data, state) {
   const target = next ? `#fiche/${next.id}` : '#fiches';
   const action = state.read.length === 0 ? 'Commencer à réviser' : next ? 'Reprendre les fiches' : 'Revoir les fiches';
   const modes = [
-    ['fiches', 'book', 'teal', 'Fiches de révision', 'Les 7 chapitres en synthèse'],
+    ['fiches', 'book', 'teal', 'Fiches de révision', `${revisionCount(data.chapters)} fiches express et 7 synthèses`],
     ['entrainement', 'bolt', 'orange', 'Quiz d’entraînement', `${data.questions.length} questions avec corrigés`],
     ['examen', 'timer', 'purple', 'Examen blanc', '40 questions en temps limité'],
   ];
@@ -87,7 +88,7 @@ export function dashboard(data, state) {
 export function fiches(data, state, search = '') {
   const visible = filterChapters(data.chapters, search);
   return page('Syllabus 2.0', 'Fiches de révision',
-    `${state.read.length} / ${data.chapters.length} chapitres lus`, `
+    `${state.read.length} / ${data.chapters.length} chapitres lus · ${revisionCount(data.chapters)} fiches express`, `
     <label class="search"><span class="visually-hidden">Rechercher dans les fiches</span>${icon('search', 20)}
       <input id="chapter-search" type="search" placeholder="Rechercher dans les fiches" value="${escape(search)}">
     </label>
@@ -101,7 +102,9 @@ function fold(text) {
 export function filterChapters(chapters, search) {
   const words = fold(search.trim()).split(/\s+/).filter(Boolean);
   return chapters.filter(chapter => {
-    const text = fold([chapter.title, chapter.description, ...chapter.topics.flat(2)].join(' '));
+    const revisionText = chapter.revisionCards.flatMap(({section, title, points, example, pitfall}) =>
+      [section, title, ...points, example, pitfall]);
+    const text = fold([chapter.title, chapter.description, ...chapter.topics.flat(2), ...revisionText].join(' '));
     return words.every(word => text.includes(word));
   });
 }
@@ -111,13 +114,42 @@ export function fichesResults(chapters, read) {
     '<p class="card empty-card muted">Aucune fiche ne correspond à cette recherche.</p>';
 }
 
+function revisionCard(card, chapter, expanded) {
+  return `<details class="card revision-card"${expanded ? ' open' : ''}>
+    <summary>
+      ${tile('file', chapter.tone)}
+      <span><span class="revision-reference">§ ${escape(card.section)}</span><strong>${escape(card.title)}</strong></span>
+      <span class="revision-chevron">${icon('chevron', 18)}</span>
+    </summary>
+    <div class="revision-content">
+      <div>
+        <h3>${icon('check', 18)} L’essentiel</h3>
+        <ul>${card.points.map(point => `<li>${escape(point)}</li>`).join('')}</ul>
+      </div>
+      <div class="revision-note revision-example">
+        <h3>${icon('flask', 17)} En pratique</h3><p>${escape(card.example)}</p>
+      </div>
+      <div class="revision-note revision-pitfall">
+        <h3>${icon('info', 17)} Piège fréquent</h3><p>${escape(card.pitfall)}</p>
+      </div>
+    </div>
+  </details>`;
+}
+
 export function fiche(chapter, state, officialUrl) {
   const read = state.read.includes(chapter.id);
   return page(`Chapitre ${chapter.id} · Syllabus v2.0`, chapter.title, chapter.introduction, `<div class="stack">
-    ${chapter.topics.map(([section, title, paragraphs]) => `<section class="card topic">
-      <p class="eyebrow">§ ${section}</p><h2>${escape(title)}</h2>
-      ${paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}
-    </section>`).join('')}
+    <section class="stack chapter-section" aria-labelledby="express-title">
+      <h2 id="express-title">Fiches express</h2>
+      ${chapter.revisionCards.map((card, index) => revisionCard(card, chapter, index === 0)).join('')}
+    </section>
+    <section class="stack chapter-section" aria-labelledby="summary-title">
+      <h2 id="summary-title">Synthèse du chapitre</h2>
+      ${chapter.topics.map(([section, title, paragraphs]) => `<section class="card topic">
+        <p class="eyebrow">§ ${section}</p><h3>${escape(title)}</h3>
+        ${paragraphs.map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}
+      </section>`).join('')}
+    </section>
     <aside class="card takeaway"><h2>${icon('sparkles', 17)} À retenir</h2><p>${escape(chapter.takeaway)}</p></aside>
     <div class="chapter-footer">
       <button class="button ${read ? 'secondary' : 'primary'}" data-action="read" aria-pressed="${read}">
