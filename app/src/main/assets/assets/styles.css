@@ -237,6 +237,21 @@ dialog::backdrop { background: #0b0b12c7; }
 dialog h2 { font-size: 1.2rem; }
 dialog p { margin: 7px 0 15px; color: var(--muted); }
 dialog .button-group { justify-content: end; }
+.question-tools { margin-top: 9px; }
+.calculator-trigger svg { color: var(--accent); }
+.calculator { width: min(calc(100% - 24px), 370px); max-height: calc(100% - 24px); padding: 14px; }
+.calculator-controls { display: flex; gap: 7px; align-items: center; }
+.calculator-controls .icon-button, .calculator-screen .icon-button { font-size: 1.3rem; }
+.calculator-screen { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; border: 1px solid var(--border); background: #15161d; border-radius: 13px; padding: 9px; margin-top: 12px; }
+.calculator-readout { padding-left: 4px; overflow-wrap: anywhere; text-align: right; font-variant-numeric: tabular-nums; }
+.calculator-previous { min-height: 1.2em; color: var(--muted); font-size: .85rem; }
+.calculator-screen output { display: block; color: var(--text); font-weight: 800; font-size: clamp(1.4rem, 6vw, 1.95rem); line-height: 1.28; border-radius: 4px; }
+.calculator .calculator-error { color: var(--red); margin: 8px 0 0; font-size: .88rem; }
+.calculator-keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
+.calculator-keypad button { border: 1px solid #414352; border-radius: 10px; background: #292b35; min-height: 46px; padding: 5px; font-size: 1.19rem; font-weight: 800; }
+.calculator-keypad button.calculator-command { background: #3d2925; color: #ffbe9a; border-color: #624038; }
+.calculator-keypad button.calculator-equals { background: var(--accent-bright); border-color: #fcb28a; color: #21100a; }
+.calculator-keypad button:active { filter: brightness(1.22); }
 .toast { position: fixed; bottom: calc(var(--dock) + 12px); left: 16px; right: 16px; max-width: 480px; margin: auto; border: 1px solid #a16060; border-radius: 10px; background: #42292c; color: #ffdad5; padding: 11px; z-index: 9; }
 
 @media (hover: hover) {

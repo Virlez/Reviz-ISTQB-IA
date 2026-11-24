@@ -36,5 +36,45 @@
       <button class="button primary" id="confirmation-submit" type="button" data-dialog="confirm"></button>
     </div>
   </dialog>
+  <dialog id="calculator" class="calculator" aria-labelledby="calculator-title">
+    <div class="flex-between calculator-heading">
+      <h2 id="calculator-title">Calculatrice</h2>
+      <div class="calculator-controls">
+        <span class="session-timer" id="calculator-timer" hidden><span id="calculator-clock" role="timer" aria-label="Temps restant"></span></span>
+        <button class="icon-button" type="button" data-calc="close" aria-label="Fermer la calculatrice" autofocus>×</button>
+      </div>
+    </div>
+    <div class="calculator-screen">
+      <div class="calculator-readout">
+        <div id="calculator-previous" class="calculator-previous"></div>
+        <output id="calculator-display" tabindex="0" aria-label="Calcul en cours" aria-live="off">0</output>
+      </div>
+      <button class="icon-button" type="button" data-calc="delete" aria-label="Effacer le dernier caractère">⌫</button>
+    </div>
+    <p id="calculator-feedback" class="calculator-error" role="alert" hidden></p>
+    <span id="calculator-announcement" class="visually-hidden" role="status"></span>
+    <div class="calculator-keypad" role="group" aria-label="Clavier de calcul">
+      <button class="calculator-command" type="button" data-calc="clear" aria-label="Tout effacer">C</button>
+      <button class="calculator-command" type="button" data-calc="(" aria-label="Ouvrir la parenthèse">(</button>
+      <button class="calculator-command" type="button" data-calc=")" aria-label="Fermer la parenthèse">)</button>
+      <button class="calculator-command" type="button" data-calc="/" aria-label="Diviser">÷</button>
+      <button type="button" data-calc="7">7</button>
+      <button type="button" data-calc="8">8</button>
+      <button type="button" data-calc="9">9</button>
+      <button class="calculator-command" type="button" data-calc="*" aria-label="Multiplier">×</button>
+      <button type="button" data-calc="4">4</button>
+      <button type="button" data-calc="5">5</button>
+      <button type="button" data-calc="6">6</button>
+      <button class="calculator-command" type="button" data-calc="-" aria-label="Soustraire">−</button>
+      <button type="button" data-calc="1">1</button>
+      <button type="button" data-calc="2">2</button>
+      <button type="button" data-calc="3">3</button>
+      <button class="calculator-command" type="button" data-calc="+" aria-label="Ajouter">+</button>
+      <button type="button" data-calc="0">0</button>
+      <button type="button" data-calc="." aria-label="Virgule décimale">,</button>
+      <button class="calculator-command" type="button" data-calc="%" aria-label="Pourcentage, diviser par cent">%</button>
+      <button class="calculator-equals" type="button" data-calc="=" aria-label="Calculer le résultat">=</button>
+    </div>
+  </dialog>
 </body>
 </html>

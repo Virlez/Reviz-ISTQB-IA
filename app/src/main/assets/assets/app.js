@@ -1,4 +1,5 @@
 import { icon } from './icons.js';
+import { mountCalculator } from './calculator.js';
 import { shuffle, mockQuestions, makeSession, isCorrect, scoreSession } from './engine.js';
 import {
   navigation, dashboard, fiches, fiche, filterChapters, fichesResults, countOptions, practiceSetup,
@@ -31,6 +32,8 @@ function boot() {
 function run(data, state) {
   const questionsById = new Map(data.questions.map(question => [question.id, question]));
   const chaptersById = new Map(data.chapters.map(chapter => [chapter.id, chapter]));
+  const calculator = mountCalculator(document.querySelector('#calculator'));
+  const calculatorClock = document.querySelector('#calculator-clock');
   let search = '';
   let mapOpen = false;
   let onlyMistakes = false;
@@ -63,6 +66,7 @@ function run(data, state) {
   }
 
   function back() {
+    if (calculator.close()) return true;
     if (dialog.open) {
       dialog.close('cancel');
       return true;
@@ -173,6 +177,7 @@ function run(data, state) {
     save();
     const route = currentRoute();
     if (route.view === 'session' && activeMode(route) === mode) {
+      calculator.close();
       if (dialog.open) dialog.close('cancel');
       go('bilan', mode);
     } else if (mode === route.view || route.view === 'progression') {
@@ -194,8 +199,10 @@ function run(data, state) {
     if (!clock) return;
     const seconds = Math.max(0, Math.ceil((state.examen.deadline - Date.now()) / 1000));
     const text = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
-    if (clock.textContent !== text) clock.textContent = text;
-    clock.parentElement.classList.toggle('urgent', seconds <= 300);
+    for (const output of [clock, calculatorClock]) {
+      if (output.textContent !== text) output.textContent = text;
+      output.parentElement.classList.toggle('urgent', seconds <= 300);
+    }
   }
 
   function tick() {
@@ -234,6 +241,7 @@ function run(data, state) {
 
   function moveTo(session, position) {
     if (position < 0 || position >= session.entries.length) return;
+    calculator.reset();
     mapOpen = Boolean(screen.querySelector('.jump-panel')?.open);
     session.position = position;
     save();
@@ -250,6 +258,11 @@ function run(data, state) {
 
     switch (action) {
       case 'back': back(); break;
+      case 'open-calculator':
+        if (mode === 'examen' && expireExam()) break;
+        calculator.open(mode === 'examen');
+        updateTimer();
+        break;
       case 'read': {
         const id = Number(route.argument);
         const read = state.read.includes(id);
@@ -350,6 +363,8 @@ function run(data, state) {
   backButton.innerHTML = icon('back', 23);
   window.revizBack = back;
   window.addEventListener('hashchange', () => {
+    calculator.close();
+    calculator.reset();
     mapOpen = false;
     onlyMistakes = false;
     expireExam();

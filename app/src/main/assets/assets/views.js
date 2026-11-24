@@ -242,6 +242,7 @@ export function sessionView(session, mode, questionsById, mapOpen) {
     <section class="card question">
       <div class="question-labels"><span class="badge">${question.level}</span><span class="badge">${question.points} ${plural(question.points, 'point')}</span>${mock ? '' : `<span class="badge">Chapitre ${question.chapter}</span>`}</div>
       <h1>${escape(question.prompt)}</h1>
+      ${question.calculator ? `<div class="question-tools"><button class="button quiet compact calculator-trigger" type="button" data-action="open-calculator" aria-haspopup="dialog" aria-controls="calculator">${icon('calculator', 18)} Calculatrice</button></div>` : ''}
       <fieldset>
         <legend>${question.correct.length === 1 ? 'Sélectionne une réponse.' : 'Sélectionne deux réponses.'}</legend>
         <div class="choices">${entry.order.map((index, position) => choice(question, index, position, selected, checked)).join('')}</div>

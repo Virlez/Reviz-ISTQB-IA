@@ -4,6 +4,7 @@ const paths = {
   bolt: '<path d="M13 2 3 14h8l-1 8 11-12h-8l1-8z"/>',
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6m3 4 2-2"/>',
   chart: '<path d="M3 3v18h18M8 16v-3m5 3V9m5 7V5"/>',
+  calculator: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h1m5 0h1m-6.5 4h1m5 0h1m-6.5 3.5h1m5 0h1"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
   circleCheck: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
   cross: '<path d="m6 6 12 12M18 6 6 18"/>',
