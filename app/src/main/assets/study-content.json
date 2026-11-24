@@ -2437,7 +2437,7 @@
       "correct": [
         2
       ],
-      "explanation": "La conversion et le pipeline peuvent changer les entrées, les résultats ou la latence. Le workflow prévoit des vérifications sur l’artefact déployé qui complète le test du modèle initial."
+      "explanation": "La conversion et le pipeline peuvent changer les entrées, les résultats ou la latence. Le workflow prévoit des vérifications sur l’artefact déployé, en complément du test du modèle initial."
     },
     {
       "id": 108,

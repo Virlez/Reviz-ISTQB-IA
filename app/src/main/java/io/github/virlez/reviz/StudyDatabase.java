@@ -20,7 +20,7 @@ import java.nio.charset.StandardCharsets;
 
 public final class StudyDatabase extends SQLiteOpenHelper {
     private static final String TAG = "RevizDatabase";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
     private final Context context;
 
     StudyDatabase(Context context) {
@@ -45,7 +45,7 @@ public final class StudyDatabase extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
-        if (oldVersion == 1 && newVersion == 2) {
+        if ((oldVersion == 1 || oldVersion == 2) && newVersion == 3) {
             installStudyContent(database);
             return;
         }

@@ -8,6 +8,18 @@ const source = readFileSync(new URL('assets/engine.js', assets), 'utf8');
 const { isCorrect, makeSession, mockQuestions, scoreSession } = await import('data:text/javascript,' + encodeURIComponent(source));
 const byId = new Map(questions.map(question => [question.id, question]));
 
+// Objectifs examinables du syllabus CT-AI v2.0, hors exercices pratiques.
+const syllabusObjectives = [
+  '1.1.1', '1.1.2', '1.1.3', '1.1.4', '1.1.5', '1.1.6', '1.1.7', '1.1.8',
+  '2.1.1', '2.1.2', '2.2.1',
+  '3.1.1', '3.1.2', '3.1.4', '3.2.1', '3.2.3', '3.3.1', '3.4.1', '3.4.3',
+  '4.1.1', '4.1.2', '4.1.3', '4.2.1', '4.2.2', '4.3.1', '4.3.2',
+  '5.1.1', '5.1.2', '5.1.3', '5.1.4', '5.1.5', '5.1.6',
+  '6.1.1', '6.1.2', '6.1.3', '6.1.4', '6.1.5', '6.1.7', '6.1.8', '6.1.9', '6.1.10',
+  '7.1.1', '7.1.2',
+];
+const applicationObjectives = new Set(['3.3.1', '4.2.2', '5.1.5', '6.1.5']);
+
 test('chaque question est rattachée à une fiche et a un corrigé valide', () => {
   assert.equal(chapters.length, 7);
   assert.equal(byId.size, questions.length);
@@ -16,10 +28,20 @@ test('chaque question est rattachée à une fiche et a un corrigé valide', () =
     assert.ok(chapters.some(chapter => chapter.id === question.chapter));
     assert.equal(question.objective.split('.')[0], String(question.chapter));
     assert.ok(question.explanation.trim());
-    assert.ok(question.choices.length >= 4);
     assert.ok([1, 2].includes(question.correct.length));
+    assert.equal(question.choices.length, question.correct.length === 1 ? 4 : 5);
+    assert.equal(new Set(question.choices).size, question.choices.length);
     assert.equal(new Set(question.correct).size, question.correct.length);
     assert.ok(question.correct.every(index => Number.isInteger(index) && index >= 0 && index < question.choices.length));
+  }
+});
+
+test('la banque couvre tous les objectifs examinables avec leur niveau cognitif', () => {
+  assert.deepEqual(new Set(questions.map(question => question.objective)), new Set(syllabusObjectives));
+  for (const {id, objective, level, points} of questions) {
+    const application = applicationObjectives.has(objective);
+    assert.equal(level, application ? 'K3' : 'K2', `Niveau de la question ${id}`);
+    assert.equal(points, application ? 2 : 1, `Barème de la question ${id}`);
   }
 });
 
