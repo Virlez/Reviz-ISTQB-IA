@@ -297,7 +297,6 @@ dialog .button-group { justify-content: end; }
 .calculator-previous { min-height: 1.2em; color: var(--muted); font-size: .85rem; }
 .calculator-screen output { display: block; color: var(--text); font-weight: 800; font-size: clamp(1.4rem, 6vw, 1.95rem); line-height: 1.28; border-radius: 4px; }
 .calculator .calculator-error { color: var(--red); margin: 8px 0 0; font-size: .88rem; }
-.calculator-fix { margin-top: 6px; }
 .calculator-keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 11px; }
 .calculator-keypad button { border: 1px solid #414352; border-radius: 10px; background: #292b35; min-height: 46px; padding: 5px; font-size: 1.19rem; font-weight: 800; }
 .calculator-keypad button.calculator-command { background: #3d2925; color: #ffbe9a; border-color: #624038; }
