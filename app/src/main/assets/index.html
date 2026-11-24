@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101116">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Réviz. · ISTQB® CT-AI V2</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="masthead-left">
+          <button class="icon-button back-button" type="button" data-action="back" aria-label="Retour" hidden></button>
+          <a class="wordmark" href="#accueil" aria-label="Réviz. Accueil">
+            <span class="brand-icon" aria-hidden="true">ϟ</span>
+            <span>Réviz<span class="accent">.</span></span>
+          </a>
+        </div>
+        <a class="progress-link" href="#progression" aria-label="Ma progression"></a>
+      </div>
+    </header>
+    <nav class="navigation" aria-label="Navigation principale"></nav>
+    <main id="screen" tabindex="-1"></main>
+  </div>
+  <div id="storage-status" class="toast" role="status" hidden></div>
+  <dialog id="confirmation" aria-labelledby="confirmation-title">
+    <form method="dialog">
+      <h2 id="confirmation-title"></h2>
+      <p id="confirmation-message"></p>
+      <div class="button-group">
+        <button class="button secondary" type="submit" value="cancel">Annuler</button>
+        <button class="button primary" id="confirmation-submit" type="submit" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
