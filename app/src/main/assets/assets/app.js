@@ -1,0 +1,359 @@
+import { icon } from './icons.js';
+import { shuffle, mockQuestions, makeSession, isCorrect, scoreSession } from './engine.js';
+import {
+  navigation, dashboard, fiches, fiche, filterChapters, fichesResults, countOptions, practiceSetup,
+  mockSetup, examMetrics, sessionView, resultView, correctionList, progressView,
+} from './views.js';
+
+const screen = document.querySelector('#screen');
+const nav = document.querySelector('.navigation');
+const progressLink = document.querySelector('.progress-link');
+const backButton = document.querySelector('.back-button');
+const storageStatus = document.querySelector('#storage-status');
+const dialog = document.querySelector('#confirmation');
+const database = window.RevizDatabase;
+
+function boot() {
+  try {
+    const data = JSON.parse(database.content());
+    const state = {
+      read: [], answers: {}, history: [], entrainement: null, examen: null,
+      ...JSON.parse(database.load()),
+    };
+    run(data, state);
+  } catch (error) {
+    console.error(error);
+    screen.innerHTML = `<div class="page card empty-card"><h1>Réviz. est indisponible</h1>
+      <p class="muted">Le contenu de révision n’a pas pu être chargé. Ferme et rouvre l’application pour réessayer.</p></div>`;
+  }
+}
+
+function run(data, state) {
+  const questionsById = new Map(data.questions.map(question => [question.id, question]));
+  const chaptersById = new Map(data.chapters.map(chapter => [chapter.id, chapter]));
+  let search = '';
+  let mapOpen = false;
+  let onlyMistakes = false;
+  let onConfirm;
+
+  function save() {
+    let saved = false;
+    try {
+      saved = database.save(JSON.stringify(state));
+    } catch (error) {
+      console.error(error);
+    }
+    storageStatus.hidden = saved;
+    storageStatus.textContent = saved ? '' : 'La progression n’a pas pu être enregistrée sur cet appareil.';
+  }
+
+  function currentRoute() {
+    const [view = '', argument = ''] = location.hash.slice(1).split('/');
+    return {view: view || 'accueil', argument};
+  }
+
+  function go(view, argument) {
+    const href = '#' + view + (argument ? '/' + argument : '');
+    if (location.hash !== href) location.hash = href;
+  }
+
+  function activeMode({view, argument} = currentRoute()) {
+    if (view !== 'session' && view !== 'bilan') return '';
+    return argument === 'entrainement' || argument === 'examen' ? argument : '';
+  }
+
+  function back() {
+    if (dialog.open) {
+      dialog.close('cancel');
+      return true;
+    }
+    const route = currentRoute();
+    if (route.view === 'accueil') return false;
+    go(activeMode(route) || (route.view === 'fiche' ? 'fiches' : 'accueil'));
+    return true;
+  }
+
+  function drawNavigation(route) {
+    const section = activeMode(route) || (route.view === 'fiche' ? 'fiches' : route.view);
+    nav.innerHTML = `<span class="nav-caption">Révision CT-AI</span>${navigation.map(([id, pictogram, label]) =>
+      `<a class="nav-link" href="#${id}"${section === id ? ' aria-current="page"' : ''}>
+      <span class="nav-icon">${icon(pictogram, 20)}</span><span>${label}</span></a>`).join('')}`;
+    progressLink.innerHTML = `${icon('chart', 19)}<span>Ma progression</span>`;
+    progressLink.toggleAttribute('aria-current', route.view === 'progression');
+    if (route.view === 'progression') progressLink.setAttribute('aria-current', 'page');
+    backButton.hidden = route.view === 'accueil';
+  }
+
+  function render({resetScroll = false, focus = null} = {}) {
+    const route = currentRoute();
+    const mode = activeMode(route);
+    const session = state[mode];
+    const chapter = chaptersById.get(Number(route.argument));
+    let html;
+    switch (route.view) {
+      case 'accueil': html = dashboard(data, state); break;
+      case 'fiches': html = fiches(data, state, search); break;
+      case 'fiche': html = chapter ? fiche(chapter, state, data.officialUrl) : fiches(data, state, search); break;
+      case 'entrainement': html = practiceSetup(data, state, chapter?.id); break;
+      case 'examen': html = mockSetup(data, state); break;
+      case 'progression': html = progressView(data, state); break;
+      case 'session':
+        if (!session || session.finished) {
+          go(session?.finished ? 'bilan' : mode || 'accueil', session?.finished ? mode : '');
+          return;
+        }
+        html = sessionView(session, mode, questionsById, mapOpen);
+        break;
+      case 'bilan':
+        if (!session?.finished) {
+          go(mode || 'accueil');
+          return;
+        }
+        html = resultView(session, mode, data, questionsById, onlyMistakes);
+        break;
+      default: html = dashboard(data, state);
+    }
+    drawNavigation(route);
+    screen.innerHTML = html;
+    if (route.view === 'session') syncChoices();
+    updateTimer();
+    if (resetScroll) window.scrollTo(0, 0);
+    if (focus) {
+      const target = focus === 'screen' ? screen : screen.querySelector(focus);
+      if (target) target.focus({preventScroll: focus !== '#feedback'});
+    }
+  }
+
+  function confirm(title, message, label, callback) {
+    document.querySelector('#confirmation-title').textContent = title;
+    document.querySelector('#confirmation-message').textContent = message;
+    document.querySelector('#confirmation-submit').textContent = label;
+    dialog.returnValue = 'cancel';
+    onConfirm = callback;
+    dialog.showModal();
+  }
+
+  dialog.addEventListener('close', () => {
+    const callback = onConfirm;
+    onConfirm = null;
+    if (dialog.returnValue === 'confirm') callback?.();
+  });
+
+  function start(mode, questions, minutes = null) {
+    const begin = () => {
+      state[mode] = makeSession(questions, minutes);
+      save();
+      go('session', mode);
+    };
+    if (state[mode] && !state[mode].finished) {
+      confirm('Remplacer la session en cours ?', 'Les réponses de la session en cours seront effacées de cette session.', 'Remplacer', begin);
+    } else {
+      begin();
+    }
+  }
+
+  function finish(mode, expired = false) {
+    const session = state[mode];
+    if (!session || session.finished) return;
+    const score = scoreSession(session, questionsById);
+    for (const {id} of session.entries) {
+      const selected = session.responses[id] || [];
+      const question = questionsById.get(id);
+      if (selected.length === question.correct.length) state.answers[id] = isCorrect(question, selected);
+    }
+    session.finished = true;
+    session.expired = expired;
+    state.history.unshift({mode, date: Date.now(), count: session.entries.length, ...score});
+    state.history = state.history.slice(0, 30);
+    save();
+    const route = currentRoute();
+    if (route.view === 'session' && activeMode(route) === mode) {
+      if (dialog.open) dialog.close('cancel');
+      go('bilan', mode);
+    } else if (mode === route.view || route.view === 'progression') {
+      render();
+    }
+  }
+
+  function expireExam() {
+    const session = state.examen;
+    if (session && !session.finished && session.deadline <= Date.now()) {
+      finish('examen', true);
+      return true;
+    }
+    return false;
+  }
+
+  function updateTimer() {
+    const clock = screen.querySelector('#clock');
+    if (!clock) return;
+    const seconds = Math.max(0, Math.ceil((state.examen.deadline - Date.now()) / 1000));
+    const text = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    if (clock.textContent !== text) clock.textContent = text;
+    clock.parentElement.classList.toggle('urgent', seconds <= 300);
+  }
+
+  function tick() {
+    if (!expireExam()) updateTimer();
+  }
+
+  function syncChoices() {
+    const route = currentRoute();
+    if (route.view !== 'session') return;
+    const mode = activeMode(route);
+    const session = state[mode];
+    if (!session || session.finished) return;
+    const {id} = session.entries[session.position];
+    const question = questionsById.get(id);
+    if (session.checked[id]) return;
+    const selected = session.responses[id] || [];
+    for (const input of screen.querySelectorAll('[name="answer"]')) {
+      input.checked = selected.includes(Number(input.value));
+      input.closest('label').classList.toggle('selected', input.checked);
+      input.disabled = question.correct.length > 1 && !input.checked && selected.length === question.correct.length;
+    }
+    const validate = screen.querySelector('[data-action="check-answer"]');
+    if (validate) validate.disabled = selected.length !== question.correct.length;
+    if (mode !== 'examen') return;
+
+    const {answered} = scoreSession(session, questionsById);
+    screen.querySelector('progress').value = answered;
+    screen.querySelector('#question-map-summary').textContent =
+      `Questions · ${answered}/${session.entries.length} complétées`;
+    const mapButton = screen.querySelector('[aria-current="step"]');
+    const full = selected.length === question.correct.length;
+    mapButton.classList.toggle('answered', full);
+    mapButton.setAttribute('aria-label',
+      `Question ${session.position + 1}${full ? ', réponse enregistrée' : ''}`);
+  }
+
+  function moveTo(session, position) {
+    if (position < 0 || position >= session.entries.length) return;
+    mapOpen = Boolean(screen.querySelector('.jump-panel')?.open);
+    session.position = position;
+    save();
+    render({resetScroll: true, focus: 'screen'});
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button || button.disabled) return;
+    const action = button.dataset.action;
+    const route = currentRoute();
+    const mode = activeMode(route);
+    const session = state[mode];
+
+    switch (action) {
+      case 'back': back(); break;
+      case 'read': {
+        const id = Number(route.argument);
+        const read = state.read.includes(id);
+        state.read = read ? state.read.filter(item => item !== id) : [...state.read, id];
+        save();
+        render({focus: '[data-action="read"]'});
+        break;
+      }
+      case 'start-practice': {
+        const chapter = Number(document.querySelector('#practice-chapter').value);
+        const count = Number(document.querySelector('#practice-count').value);
+        const pool = data.questions.filter(question => !chapter || question.chapter === chapter);
+        start('entrainement', shuffle(pool).slice(0, count));
+        break;
+      }
+      case 'start-mock': {
+        const minutes = document.querySelector('#extra-time').checked ? data.exam.extendedMinutes : data.exam.minutes;
+        start('examen', mockQuestions(data.questions, data.exam.distribution), minutes);
+        break;
+      }
+      case 'check-answer': {
+        if (mode !== 'entrainement' || !session || session.finished) break;
+        const {id} = session.entries[session.position];
+        const selected = session.responses[id] || [];
+        const question = questionsById.get(id);
+        if (session.checked[id] || selected.length !== question.correct.length) break;
+        session.checked[id] = true;
+        state.answers[id] = isCorrect(question, selected);
+        save();
+        render({focus: '#feedback'});
+        break;
+      }
+      case 'next-question':
+      case 'previous-question':
+      case 'jump':
+        if (!session || session.finished || (mode === 'examen' && expireExam())) break;
+        if (mode === 'entrainement' && !session.checked[session.entries[session.position].id]) break;
+        if (action === 'next-question' && session.position === session.entries.length - 1) {
+          if (mode === 'entrainement') finish(mode);
+          break;
+        }
+        moveTo(session, action === 'jump' ? Number(button.dataset.index) :
+          session.position + (action === 'next-question' ? 1 : -1));
+        break;
+      case 'finish-mock': {
+        if (mode !== 'examen' || !session || session.finished || expireExam()) break;
+        const {answered} = scoreSession(session, questionsById);
+        const remaining = session.entries.length - answered;
+        const message = remaining === 0 ? 'Tu as répondu à toutes les questions.' : remaining === 1
+          ? 'Il reste une question incomplète.'
+          : `Il reste ${remaining} questions incomplètes.`;
+        confirm('Rendre l’examen ?', message, 'Rendre', () => {
+          if (!expireExam()) finish('examen');
+        });
+        break;
+      }
+      case 'retry-missed': {
+        if (!session?.finished) break;
+        const missed = session.entries.map(({id}) => questionsById.get(id))
+          .filter(question => !isCorrect(question, session.responses[question.id] || []));
+        if (missed.length) start('entrainement', shuffle(missed));
+        break;
+      }
+    }
+  });
+
+  screen.addEventListener('input', event => {
+    if (event.target.id !== 'chapter-search') return;
+    search = event.target.value;
+    const filtered = filterChapters(data.chapters, search);
+    screen.querySelector('#chapter-search-results').innerHTML = fichesResults(filtered, state.read);
+  });
+
+  screen.addEventListener('change', event => {
+    const input = event.target;
+    if (input.id === 'practice-chapter') {
+      const count = data.questions.filter(question => !Number(input.value) || question.chapter === Number(input.value)).length;
+      const lengthControl = screen.querySelector('#practice-count');
+      lengthControl.innerHTML = countOptions(count, Number(lengthControl.value));
+    } else if (input.id === 'extra-time') {
+      screen.querySelector('#mock-metrics').innerHTML =
+        examMetrics(data.exam, input.checked ? data.exam.extendedMinutes : data.exam.minutes);
+    } else if (input.id === 'only-mistakes') {
+      onlyMistakes = input.checked;
+      const session = state[activeMode()];
+      screen.querySelector('#correction-list').innerHTML = correctionList(session, questionsById, onlyMistakes);
+    } else if (input.name === 'answer') {
+      const mode = activeMode();
+      const session = state[mode];
+      if (!session || session.finished || (mode === 'examen' && expireExam())) return;
+      const {id} = session.entries[session.position];
+      session.responses[id] = [...screen.querySelectorAll('[name="answer"]:checked')].map(item => Number(item.value));
+      save();
+      syncChoices();
+    }
+  });
+
+  backButton.innerHTML = icon('back', 23);
+  window.revizBack = back;
+  window.addEventListener('hashchange', () => {
+    mapOpen = false;
+    onlyMistakes = false;
+    expireExam();
+    render({resetScroll: true, focus: 'screen'});
+  });
+  document.addEventListener('visibilitychange', tick);
+  window.setInterval(tick, 500);
+  expireExam();
+  render();
+}
+
+boot();
