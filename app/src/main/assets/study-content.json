@@ -1,0 +1,1262 @@
+{
+  "officialUrl": "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/",
+  "exam": {
+    "minutes": 60,
+    "extendedMinutes": 75,
+    "passing": 29,
+    "distribution": [
+      [
+        6,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Introduction à l’intelligence artificielle",
+      "short": "Introduction à l’IA",
+      "description": "Fondamentaux, IA générative et environnement technique",
+      "icon": "sparkles",
+      "tone": "orange",
+      "pages": "14–21",
+      "introduction": "Situer les principales familles d’IA, comprendre ce qui change pour le test et comparer les choix techniques de développement et d’hébergement.",
+      "topics": [
+        [
+          "1.1.1–1.1.3",
+          "Systèmes conventionnels et familles d’IA",
+          [
+            "Un programme conventionnel applique des règles explicites. Un modèle de machine learning (ML) apprend des régularités à partir de données. Un système peut combiner règles métier et prédictions. L’IA comprend aussi des approches symboliques, comme les systèmes à base de règles.",
+            "L’IA étroite se spécialise dans une tâche ou un ensemble limité de tâches. L’IA générale vise une capacité intellectuelle polyvalente comparable à celle de l’humain. La super-IA désigne un niveau hypothétique supérieur aux capacités humaines.",
+            "Le deep learning est une branche du ML qui utilise des réseaux neuronaux à plusieurs couches. Un système de vision peut apprendre à classer des images, alors qu’un moteur de règles déduit un résultat à partir de règles établies."
+          ]
+        ],
+        [
+          "1.1.4",
+          "IA générative",
+          [
+            "L’IA générative produit de nouveaux contenus, par exemple du texte, de l’image ou du son. Un grand modèle de langage (LLM) travaille avec des unités appelées tokens. Le choix du prochain token peut être probabiliste et dépend du contexte."
+          ]
+        ],
+        [
+          "1.1.5–1.1.7",
+          "Matériel, hébergement et frameworks",
+          [
+            "Les CPU sont polyvalents. Les GPU exécutent en parallèle les opérations matricielles courantes en ML. Les accélérateurs spécialisés et l’inférence en périphérie répondent à des contraintes de coût, de latence, d’énergie ou de connectivité.",
+            "L’hébergement local facilite le contrôle direct des données et de l’infrastructure. Le cloud facilite l’accès à la capacité de calcul. Une approche hybride combine les deux, par exemple préparation locale des données sensibles et entraînement cloud sur des données autorisées.",
+            "Les frameworks ML fournissent des composants réutilisables pour construire, entraîner, évaluer ou déployer les modèles. TensorFlow, PyTorch et scikit-learn répondent à des besoins différents."
+          ]
+        ],
+        [
+          "1.1.8",
+          "Réglementations et normes",
+          [
+            "Les réglementations applicables peuvent imposer des obligations en fonction du contexte et du risque. Les normes proposent des cadres de qualité, de gestion des risques ou de documentation. Pour le test, ces références aident à définir les preuves à produire."
+          ]
+        ]
+      ],
+      "takeaway": "Un système figé peut utiliser du ML. La façon dont un modèle a été créé et sa capacité à apprendre en production sont deux propriétés distinctes."
+    },
+    {
+      "id": 2,
+      "title": "Caractéristiques de qualité des systèmes IA",
+      "short": "Caractéristiques de qualité",
+      "description": "Robustesse, explicabilité, sûreté et critères d’acceptation",
+      "icon": "shield",
+      "tone": "teal",
+      "pages": "22–27",
+      "introduction": "Associer un comportement à une caractéristique de qualité et traduire les risques du système en critères d’acceptation observables.",
+      "topics": [
+        [
+          "2.1.1",
+          "Caractéristiques spécifiques à l’IA",
+          [
+            "La robustesse de l’IA concerne le maintien du niveau de performance face à des variations d’entrée pertinentes. L’adaptabilité concerne l’ajustement à des contextes différents ou changeants. La flexibilité désigne la capacité à fonctionner dans des contextes différents de ceux des exigences initiales. L’autonomie concerne le degré de fonctionnement sans intervention humaine.",
+            "La transparence rend accessibles des informations sur le système et son fonctionnement. L’explicabilité apporte des raisons compréhensibles pour une sortie ou une décision. La contrôlabilité permet à un agent externe de reprendre le contrôle ou de modifier le comportement."
+          ]
+        ],
+        [
+          "2.1.2",
+          "Sûreté",
+          [
+            "En contexte critique, une performance agrégée élevée peut masquer un scénario rare aux conséquences graves. Borner les conditions d’usage, tester les cas limites et prévoir une supervision, une reprise humaine ou un état de repli en fonction du risque.",
+            "Des changements de données ou de modèle peuvent remettre en cause les preuves de sûreté. La surveillance et la réévaluation font partie du cycle de vie."
+          ]
+        ],
+        [
+          "2.2.1",
+          "Critères d’acceptation mesurables",
+          [
+            "Un critère indique la population, les conditions, la métrique et le seuil. Exemple pour un détecteur de défauts : sur un jeu représentatif de la ligne de production, le rappel des défauts critiques doit atteindre au moins 98 %.",
+            "Pour une supervision humaine, le critère peut fixer un délai maximal de prise en main, la procédure de déclenchement et le comportement pendant la transition."
+          ]
+        ]
+      ],
+      "takeaway": "« Le système est fiable » est trop vague. Une métrique, un seuil et des conditions de mesure rendent le critère vérifiable."
+    },
+    {
+      "id": 3,
+      "title": "Machine learning",
+      "short": "Machine learning",
+      "description": "Apprentissage, données, métriques et réseaux neuronaux",
+      "icon": "layers",
+      "tone": "blue",
+      "pages": "28–42",
+      "introduction": "Relier chaque choix de données, de modèle ou de métrique à sa place dans le workflow de machine learning.",
+      "topics": [
+        [
+          "3.1.1–3.1.3",
+          "Formes d’apprentissage et workflow",
+          [
+            "Le supervisé exploite des exemples étiquetés. La classification prédit une catégorie, la régression une valeur numérique. Le non supervisé cherche une structure sans étiquette cible, notamment par regroupement ou recherche d’associations. Le renforcement apprend à agir à partir de récompenses.",
+            "Le workflow est itératif : définir l’objectif et les métriques, acquérir et préparer les données, entraîner et ajuster le modèle, l’évaluer, le déployer et le surveiller. Un résultat faible peut conduire à revoir le problème, les données ou le modèle."
+          ]
+        ],
+        [
+          "3.1.4",
+          "Modèles pré-entraînés, ajustement fin et RAG",
+          [
+            "Un modèle pré-entraîné réutilise des connaissances apprises en amont. L’ajustement fin poursuit l’apprentissage sur des données ciblées et modifie des paramètres. Le RAG récupère des documents et les fournit comme contexte au moment de répondre.",
+            "Tester la récupération et la génération séparément aide à distinguer un document manquant d’une réponse mal ancrée dans les sources."
+          ]
+        ],
+        [
+          "3.2.1–3.2.3",
+          "Préparation et partitionnement des données",
+          [
+            "La préparation peut inclure le nettoyage, la gestion des valeurs manquantes, l’étiquetage, l’encodage et la mise à l’échelle. Apprendre les paramètres d’un prétraitement sur le jeu d’entraînement évite de faire fuiter l’information du test.",
+            "L’entraînement ajuste les paramètres. La validation aide à choisir le modèle et ses hyperparamètres. Le test indépendant estime la performance finale. Préserver l’indépendance entre ensembles, par exemple en séparant les patients plutôt que leurs visites."
+          ]
+        ],
+        [
+          "3.3.1–3.3.3",
+          "Matrice de confusion et métriques",
+          [
+            "VP : positif réel prédit positif. FP : négatif réel prédit positif. FN : positif réel prédit négatif. VN : négatif réel prédit négatif.",
+            "Exactitude (accuracy) = (VP + VN) / total. Précision = VP / (VP + FP). Rappel = VP / (VP + FN). F1 = 2 × précision × rappel / (précision + rappel).",
+            "Exemple avec 40 VP, 10 FP, 20 FN et 130 VN : exactitude 85 %, précision 80 %, rappel ≈ 66,7 %, F1 ≈ 72,7 %. Les faux négatifs sont particulièrement importants dans une tâche de dépistage."
+          ]
+        ],
+        [
+          "3.4.1–3.4.3",
+          "Réseaux neuronaux et couverture",
+          [
+            "Un réseau profond a des couches d’entrée, cachées et de sortie. Un neurone combine des entrées pondérées et applique une fonction d’activation. La rétropropagation calcule les gradients de l’erreur utilisés pour ajuster les poids.",
+            "Le perceptron illustre la séparation linéaire de classes. Les mesures de couverture neuronale peuvent porter sur les neurones activés, des plages d’activation ou des changements d’activation entre entrées. Une couverture élevée reste un indicateur indirect."
+          ]
+        ]
+      ],
+      "takeaway": "La précision regarde les positifs prédits, le rappel les positifs réels. Identifie le dénominateur avant de calculer."
+    },
+    {
+      "id": 4,
+      "title": "Test des systèmes basés sur l’IA",
+      "short": "Test des systèmes IA",
+      "description": "Oracles, tests statistiques, IA générative et risques",
+      "icon": "flask",
+      "tone": "purple",
+      "pages": "43–51",
+      "introduction": "Choisir une stratégie de test quand les réponses varient, quand l’oracle est incomplet ou quand le système évolue après sa mise en production.",
+      "topics": [
+        [
+          "4.1.1–4.1.3",
+          "Testabilité, statistiques et oracles",
+          [
+            "Un modèle figé conserve ses paramètres entre deux versions. Un système adaptatif peut évoluer après son déploiement. Suivre les versions, les données et la configuration, puis réévaluer les critères après les changements pertinents.",
+            "Des sorties variables ou une performance définie sur une population demandent un échantillonnage, des répétitions et des métriques agrégées. La taille de l’échantillon et les intervalles de confiance aident à interpréter les résultats.",
+            "Un oracle fournit une base pour juger une sortie. Quand plusieurs résultats sont acceptables ou qu’une référence manque, on peut utiliser une grille humaine, un pseudo-oracle, des propriétés mesurables ou des relations métamorphiques."
+          ]
+        ],
+        [
+          "4.2.1–4.2.3",
+          "Tester un système génératif",
+          [
+            "Évaluer des dimensions distinctes comme l’exactitude, la pertinence, l’ancrage dans les documents, la cohérence et le respect des règles. Utiliser une grille d’évaluation et comparer les résultats sur un ensemble représentatif de requêtes.",
+            "Le red teaming est une évaluation adversariale autorisée, orientée par les risques. Définir le périmètre, les scénarios, l’environnement isolé et les critères d’échec. Documenter les observations, corriger et vérifier les contre-mesures.",
+            "Pour un test exploratoire, partir d’une charte, varier les entrées à partir des observations et consigner le contexte, les versions et les sorties qui justifient les conclusions."
+          ]
+        ],
+        [
+          "4.3.1–4.3.2",
+          "Niveaux et priorisation des tests",
+          [
+            "Vérifier la qualité des données et des transformations, la performance du modèle, l’intégration de ses composants et le comportement du système de bout en bout. L’acceptation se fonde sur l’usage et les critères des parties prenantes.",
+            "Prioriser selon la probabilité et l’impact, en tenant compte des utilisateurs exposés et des sous-groupes. Mettre à jour cette analyse à mesure que les preuves changent."
+          ]
+        ]
+      ],
+      "takeaway": "L’oracle répond à « comment juger la sortie ? ». L’analyse statistique répond à « dans quelle mesure les résultats se généralisent-ils ? »."
+    },
+    {
+      "id": 5,
+      "title": "Test des données d’entrée",
+      "short": "Test des données d’entrée",
+      "description": "Biais, pipelines, représentativité, contraintes et étiquettes",
+      "icon": "database",
+      "tone": "teal",
+      "pages": "52–60",
+      "introduction": "Détecter les défauts dans les données avant qu’ils dégradent l’apprentissage ou les prédictions en production.",
+      "topics": [
+        [
+          "5.1.1–5.1.2",
+          "Risques des données et biais",
+          [
+            "Contrôler la provenance, l’intégrité, les droits d’usage, les valeurs manquantes, les doublons et les déséquilibres. Une donnée peut passer les contrôles de format tout en portant un biais historique.",
+            "Comparer la représentation des groupes et, lorsque des références sont disponibles, les taux d’erreur par groupe. Une moyenne globale peut masquer des écarts importants. Un attribut indirect peut servir de proxy à un attribut sensible."
+          ]
+        ],
+        [
+          "5.1.3–5.1.4",
+          "Pipeline et représentativité",
+          [
+            "Tester chaque transformation et les interfaces entre étapes. Comparer les transformations utilisées à l’entraînement et en production, et surveiller entre autres les rejets, les valeurs manquantes et les retards.",
+            "Définir la population et les conditions d’usage. Utiliser une référence pertinente, comparer les distributions et vérifier les segments rares ou à haut risque, au besoin par échantillonnage stratifié."
+          ]
+        ],
+        [
+          "5.1.5",
+          "Contraintes des jeux de données",
+          [
+            "Les contraintes portent par exemple sur les types, les domaines de valeurs, l’unicité, la complétude et les relations entre champs. Tester les valeurs juste avant, à et juste après les bornes.",
+            "Un contrôle intra-enregistrement peut exiger une date de fin après une date de début. Un contrôle inter-enregistrements peut détecter deux lignes avec le même identifiant."
+          ]
+        ],
+        [
+          "5.1.6–5.1.7",
+          "Exactitude des étiquettes",
+          [
+            "Utiliser des consignes partagées et un échantillon vérifié. Faire annoter certains cas indépendamment par plusieurs personnes, mesurer leur accord et prévoir une adjudication des divergences.",
+            "Un fort accord entre annotateurs peut coexister avec un biais commun. Contrôler aussi les étiquettes contre une source de référence quand elle existe."
+          ]
+        ]
+      ],
+      "takeaway": "Conformité au schéma, représentativité et exactitude des labels répondent à trois questions différentes."
+    },
+    {
+      "id": 6,
+      "title": "Test des modèles de machine learning",
+      "short": "Test des modèles ML",
+      "description": "Performance, dérive et techniques de test du modèle",
+      "icon": "scan",
+      "tone": "orange",
+      "pages": "61–70",
+      "introduction": "Identifier ce que chaque méthode permet de vérifier, sur quelles données et avec quel degré de confiance.",
+      "topics": [
+        [
+          "6.1.1–6.1.3",
+          "Risques, documentation et performance",
+          [
+            "Une fiche de modèle peut décrire son usage prévu, les données, les métriques, les résultats par groupe, les limites et la version. La revue aide à sélectionner des tests et à repérer les hypothèses indispensables au déploiement.",
+            "Pour un modèle probabiliste, utiliser des exemples représentatifs, des répétitions si nécessaire et des intervalles d’incertitude. Interpréter le score avec le seuil attendu, la variabilité et les performances par segment."
+          ]
+        ],
+        [
+          "6.1.4–6.1.6",
+          "Tests adverses et métamorphiques",
+          [
+            "Un test adverse évalue la sensibilité à des entrées délibérément modifiées. En contexte autorisé, on contrôle si des modifications plausibles dégradent la prédiction et on mesure l’effet sur la robustesse.",
+            "Un test métamorphique transforme une entrée source et vérifie une relation attendue entre les sorties. Exemple : pour un modèle qui classe des enregistrements indépendants, réordonner un lot doit laisser inchangée la classe de chaque enregistrement."
+          ]
+        ],
+        [
+          "6.1.7–6.1.8",
+          "Dérive et généralisation",
+          [
+            "La dérive des données modifie la distribution des entrées. La dérive de concept modifie la relation entre entrées et cible. Comparer les distributions peut alerter sans label. Mesurer l’évolution du lien avec la cible demande des observations de référence ou un retour terrain.",
+            "Un bon score sur l’entraînement et un score faible sur des données indépendantes suggèrent un surajustement, à distinguer d’un changement de distribution. Des scores faibles sur les deux ensembles peuvent signaler un sous-ajustement."
+          ]
+        ],
+        [
+          "6.1.9–6.1.10",
+          "A/B et dos-à-dos",
+          [
+            "Le test A/B compare des variantes sur des groupes en conditions opérationnelles selon une métrique décidée à l’avance. Le dos-à-dos soumet les mêmes entrées à plusieurs implémentations et étudie leurs divergences.",
+            "Un modèle de référence peut servir de pseudo-oracle. Une divergence invite à enquêter, et l’accord entre deux modèles peut masquer une erreur commune."
+          ]
+        ]
+      ],
+      "takeaway": "Même entrée sur deux implémentations : dos-à-dos. Groupes d’utilisateurs exposés à des variantes : A/B. Transformation avec relation attendue : métamorphique."
+    },
+    {
+      "id": 7,
+      "title": "Test du développement de machine learning",
+      "short": "Test du développement ML",
+      "description": "Risques de développement et stratégies de déploiement",
+      "icon": "rocket",
+      "tone": "blue",
+      "pages": "71–74",
+      "introduction": "Vérifier la chaîne qui produit et déploie le modèle, de la reproductibilité à la validation en production.",
+      "topics": [
+        [
+          "7.1.1",
+          "Risques liés au développement",
+          [
+            "Tracer les versions des données, du code, des dépendances, des paramètres et de l’artefact modèle. Tester la reproductibilité, le pipeline complet, la correspondance des prétraitements, la performance fonctionnelle et le budget de temps ou de ressources.",
+            "Un modèle performant en développement peut échouer en exploitation à cause d’une incompatibilité de format, d’un traitement différent ou d’une latence excessive. Ajouter des contrôles d’intégration et de parité entre environnements."
+          ]
+        ],
+        [
+          "7.1.2",
+          "Tests de déploiement",
+          [
+            "Le mode fantôme exécute le candidat sur du trafic réel et journalise ses sorties sans les utiliser pour prendre les décisions opérationnelles. Le canari expose une petite fraction du trafic aux décisions du candidat et suit des seuils avant d’élargir.",
+            "Définir les métriques, les seuils d’alerte, la durée minimale d’observation et la procédure de retour arrière avant d’augmenter l’exposition."
+          ]
+        ]
+      ],
+      "takeaway": "La question du canari est « que se passe-t-il pour les utilisateurs exposés ? ». Le mode fantôme observe le comportement sans changer la réponse qui leur est servie."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "objective": "1.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe remplace un seuil fixe de détection d’anomalies par un modèle entraîné sur des historiques. Qu’est-ce qui distingue principalement les deux approches ?",
+      "choices": [
+        "Le nouveau système doit apprendre en permanence après le déploiement.",
+        "Le modèle déduit des régularités des exemples plutôt que d’appliquer uniquement un seuil codé.",
+        "Le seuil fixe s’adapte aux historiques sans reconfiguration.",
+        "Le modèle produit nécessairement des sorties aléatoires."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "L’entraînement apprend des régularités à partir des exemples. Un modèle entraîné peut ensuite rester figé, et ses prédictions peuvent être déterministes."
+    },
+    {
+      "id": 2,
+      "chapter": 1,
+      "objective": "1.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Choisis les deux descriptions correctes des niveaux d’IA.",
+      "choices": [
+        "Un outil de transcription multilingue est forcément une IA générale.",
+        "Une IA étroite peut exceller dans une tâche délimitée.",
+        "Une IA générale désigne un modèle qui dépasse les humains dans toutes les tâches.",
+        "La super-IA désigne un système hypothétique dépassant les capacités humaines.",
+        "Toute IA capable de générer une image est une IA générale."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "La spécialisation définit l’IA étroite. La polyvalence comparable à celle de l’humain définit l’IA générale et le dépassement de ses capacités caractérise la super-IA."
+    },
+    {
+      "id": 3,
+      "chapter": 1,
+      "objective": "1.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe utilise un réseau à plusieurs couches pour classer des photos. Comment situer cette solution ?",
+      "choices": [
+        "Le deep learning est une technique de ML, lui-même une branche de l’IA.",
+        "Le deep learning désigne tout système capable d’appliquer des règles.",
+        "Le ML est une variante de deep learning qui évite les réseaux.",
+        "L’apprentissage automatique et le deep learning sont deux catégories incompatibles."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le deep learning est un sous-ensemble du ML qui utilise des réseaux neuronaux profonds. Il existe d’autres familles de modèles de ML."
+    },
+    {
+      "id": 4,
+      "chapter": 1,
+      "objective": "1.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Lequel de ces outils illustre le mieux l’IA générative ?",
+      "choices": [
+        "Un filtre qui classe des messages comme indésirables.",
+        "Un détecteur qui attribue un score d’anomalie à une transaction.",
+        "Un outil qui compose une illustration à partir d’une description.",
+        "Un moteur qui vérifie le type de chaque colonne d’un fichier."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Composer une illustration consiste à produire un nouveau contenu. Attribuer une classe, un score ou vérifier un type relève d’autres tâches."
+    },
+    {
+      "id": 5,
+      "chapter": 1,
+      "objective": "1.1.5",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour quel besoin un GPU est-il particulièrement adapté ?",
+      "choices": [
+        "Auditer la provenance du jeu de données.",
+        "Garantir l’exactitude des étiquettes.",
+        "Choisir les critères de validation du modèle.",
+        "Exécuter en parallèle les nombreuses opérations matricielles d’un entraînement."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Les GPU disposent de nombreuses unités de calcul parallèles adaptées aux opérations matricielles. Ils n’automatisent pas les décisions de qualité."
+    },
+    {
+      "id": 6,
+      "chapter": 1,
+      "objective": "1.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quel scénario illustre le mieux un hébergement ou développement hybride ?",
+      "choices": [
+        "L’équipe prépare les données sensibles sur site, puis entraîne avec les données autorisées sur le cloud.",
+        "L’intégralité du projet tourne sur deux serveurs de la même infrastructure locale.",
+        "Le prétraitement, l’entraînement et l’inférence tournent chez le même fournisseur cloud.",
+        "L’équipe utilise un GPU et un CPU sur le même poste local."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’approche hybride combine des ressources locales et distantes. Utiliser deux types de matériel au même endroit ne répond pas à cette distinction."
+    },
+    {
+      "id": 7,
+      "chapter": 1,
+      "objective": "1.1.7",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quelle contribution peut attendre une équipe de test d’un framework de développement ML ?",
+      "choices": [
+        "Une définition automatique des usages acceptables.",
+        "Des composants pour entraîner et évaluer un modèle de manière reproductible.",
+        "L’élimination du besoin d’un jeu de test indépendant.",
+        "Une preuve de conformité réglementaire fournie avec chaque prédiction."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un framework fournit des bibliothèques et des outils de construction, d’entraînement, d’évaluation ou de déploiement. Le choix des critères et des preuves reste à la charge de l’équipe."
+    },
+    {
+      "id": 8,
+      "chapter": 1,
+      "objective": "1.1.8",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Comment les normes de qualité et la réglementation peuvent-elles influencer les tests d’un système d’IA ?",
+      "choices": [
+        "Elles fixent toutes le même score minimal de précision.",
+        "Elles remplacent les tests dès que le fournisseur possède une certification.",
+        "Elles guident les preuves, les critères et l’analyse du risque selon le contexte.",
+        "Elles imposent systématiquement un réseau neuronal explicable."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les normes structurent l’évaluation et les réglementations applicables peuvent imposer des exigences. Les preuves et les critères dépendent du contexte et des risques."
+    },
+    {
+      "id": 9,
+      "chapter": 2,
+      "objective": "2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "La précision d’un détecteur reste stable quand le niveau de bruit audio augmente légèrement. Quelle caractéristique est principalement démontrée ?",
+      "choices": [
+        "L’explicabilité.",
+        "L’autonomie.",
+        "La contrôlabilité.",
+        "La robustesse de l’IA."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La robustesse concerne le maintien du niveau de performance sous certaines variations de l’entrée, comme une augmentation définie du bruit."
+    },
+    {
+      "id": 10,
+      "chapter": 2,
+      "objective": "2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un opérateur peut interrompre une décision automatisée et reprendre la main. Quelle caractéristique est principalement illustrée ?",
+      "choices": [
+        "La contrôlabilité.",
+        "L’adaptabilité.",
+        "La transparence.",
+        "L’autonomie."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La contrôlabilité correspond à la capacité d’un agent externe à intervenir sur le comportement du système."
+    },
+    {
+      "id": 11,
+      "chapter": 2,
+      "objective": "2.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système d’inspection obtient 99 % d’exactitude. Il manque quelques défauts susceptibles de provoquer des accidents. Quelle vérification est prioritaire ?",
+      "choices": [
+        "Recalculer uniquement l’exactitude sur un échantillon plus grand.",
+        "Évaluer séparément la détection des défauts critiques et vérifier le dispositif de repli.",
+        "Augmenter le taux de décisions automatisées.",
+        "Comparer le temps d’entraînement de deux bibliothèques."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "L’exactitude globale peut masquer les erreurs rares et graves. La sûreté exige des preuves qui ciblent les dangers et les mécanismes de protection."
+    },
+    {
+      "id": 12,
+      "chapter": 2,
+      "objective": "2.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quel critère d’acceptation est le plus vérifiable pour un système qui détecte des fuites industrielles ?",
+      "choices": [
+        "Le système doit être robuste dans la plupart des environnements.",
+        "La détection doit être au niveau des attentes de l’entreprise.",
+        "Sur le banc d’essai à 5–30 °C, le rappel doit être d’au moins 97 % pour les fuites de la classe critique.",
+        "L’algorithme doit donner des résultats satisfaisants pour les fuites."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le critère définit une population, des conditions de mesure, une métrique et un seuil. Il produit un verdict vérifiable."
+    },
+    {
+      "id": 13,
+      "chapter": 3,
+      "objective": "3.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe regroupe des profils d’usage sans profil cible connu. Quelle forme d’apprentissage convient le mieux ?",
+      "choices": [
+        "Apprentissage supervisé par classification.",
+        "Apprentissage supervisé par régression.",
+        "Apprentissage non supervisé par regroupement.",
+        "Apprentissage par renforcement."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le regroupement cherche une structure dans des données sans étiquette cible. La classification supervisée utilise des classes connues à l’entraînement."
+    },
+    {
+      "id": 14,
+      "chapter": 3,
+      "objective": "3.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Au moment de l’évaluation, le modèle échoue sur un type d’entrée rare. Quelle action reflète le mieux le workflow ML ?",
+      "choices": [
+        "Revenir à la préparation des données et à l’entraînement avant une nouvelle évaluation indépendante.",
+        "Procéder au déploiement puisque les étapes antérieures sont closes.",
+        "Ajouter les exemples de test au jeu d’entraînement et publier le score sur ces mêmes exemples.",
+        "Ajuster seulement le libellé des classes pour augmenter le score."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le workflow de ML est itératif. Une erreur peut révéler un problème de couverture des données ou de modèle. Le test final doit conserver son indépendance."
+    },
+    {
+      "id": 15,
+      "chapter": 3,
+      "objective": "3.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un assistant doit répondre selon une base documentaire mise à jour tous les jours. Quelle approche fournit le contenu le plus récent sans réentraîner le modèle ?",
+      "choices": [
+        "Augmenter le nombre de couches du modèle.",
+        "Régler les poids avec un jeu de questions figé.",
+        "Augmenter la température de génération.",
+        "Récupérer les documents pertinents à chaque requête et les ajouter au contexte."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le RAG récupère des informations au moment de l’inférence. Le réglage fin modifie les paramètres du modèle via un entraînement supplémentaire."
+    },
+    {
+      "id": 16,
+      "chapter": 3,
+      "objective": "3.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle attend des valeurs numériques pour la catégorie de produit. Quelle activité transforme correctement la colonne d’entrée ?",
+      "choices": [
+        "Tester la latence de l’inférence.",
+        "Encoder les catégories selon une représentation adaptée au modèle.",
+        "Dupliquer les données de validation.",
+        "Supprimer les valeurs rares qui restent valides."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "L’encodage transforme les catégories en valeurs exploitables. Le choix d’encodage dépend du modèle et ne justifie ni duplication ni suppression systématique."
+    },
+    {
+      "id": 17,
+      "chapter": 3,
+      "objective": "3.2.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe compare plusieurs profondeurs d’arbre puis souhaite estimer la performance du modèle retenu. Quel usage des jeux est correct ?",
+      "choices": [
+        "Choisir la profondeur sur la validation, mesurer la performance finale sur le test indépendant.",
+        "Choisir la profondeur sur le test, mesurer la performance finale sur le même test.",
+        "Choisir la profondeur sur la production, réutiliser l’entraînement comme test.",
+        "Ajuster tous les paramètres sur le test et choisir la profondeur sur le jeu d’entraînement."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La validation guide les choix de modèle. Le jeu de test doit rester réservé à l’évaluation finale pour limiter l’optimisme dû aux choix successifs."
+    },
+    {
+      "id": 18,
+      "chapter": 3,
+      "objective": "3.2.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Plusieurs images proviennent du même appareil et se ressemblent beaucoup. Comment réduire le risque de fuite entre entraînement et test ?",
+      "choices": [
+        "Répartir aléatoirement chaque image sans utiliser les identifiants.",
+        "Normaliser les images à partir de toutes les données avant la séparation.",
+        "Répartir les appareils entre les jeux, puis garder ensemble les images d’un appareil.",
+        "Mettre les images les plus similaires dans tous les jeux pour les équilibrer."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Séparer par groupe empêche des exemples étroitement liés d’apparaître des deux côtés. Une séparation par image peut surestimer la généralisation."
+    },
+    {
+      "id": 19,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un classificateur réalise 30 vrais positifs, 10 faux positifs, 20 faux négatifs et 140 vrais négatifs. Quelles sont sa précision et son rappel ?",
+      "choices": [
+        "Précision 60 %, rappel 75 %.",
+        "Précision 85 %, rappel 75 %.",
+        "Précision 75 %, rappel 60 %.",
+        "Précision 75 %, rappel 85 %."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Précision = 30 / (30 + 10) = 75 %. Rappel = 30 / (30 + 20) = 60 %. L’exactitude vaut ici 85 %."
+    },
+    {
+      "id": 20,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Sur 200 exemples, le modèle produit 24 vrais positifs, 6 faux positifs, 16 faux négatifs et 154 vrais négatifs. Choisis les deux valeurs correctes.",
+      "choices": [
+        "Exactitude : 89 %.",
+        "Rappel : 80 %.",
+        "Exactitude : 77 %.",
+        "Précision : 80 %.",
+        "Précision : 60 %."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "L’exactitude vaut (24 + 154) / 200 = 89 %. La précision vaut 24 / 30 = 80 % et le rappel vaut 24 / 40 = 60 %."
+    },
+    {
+      "id": 21,
+      "chapter": 3,
+      "objective": "3.4.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Après avoir calculé l’erreur d’un réseau, quel mécanisme permet d’obtenir l’information utilisée pour ajuster les poids des couches ?",
+      "choices": [
+        "L’encodage des étiquettes.",
+        "La rétropropagation du gradient.",
+        "La stratification du jeu d’entraînement.",
+        "La mesure de couverture des neurones."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La rétropropagation calcule le gradient du coût par rapport aux poids. L’optimiseur utilise ces gradients pour mettre à jour les paramètres."
+    },
+    {
+      "id": 22,
+      "chapter": 3,
+      "objective": "3.4.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un rapport indique que 90 % des neurones dépassent un seuil d’activation sur au moins un exemple. Que mesure-t-il ?",
+      "choices": [
+        "Le pourcentage d’exemples dont la classe est correcte.",
+        "La diversité des étiquettes présentes dans le test.",
+        "La sensibilité aux faux positifs.",
+        "Une couverture d’activation des neurones."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La couverture d’activation est un indicateur du comportement interne exercé par les données de test. Elle ne mesure pas la justesse des prédictions."
+    },
+    {
+      "id": 23,
+      "chapter": 4,
+      "objective": "4.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quel élément est particulièrement important pour reproduire un résultat observé sur un système adaptatif ?",
+      "choices": [
+        "Le nom de la bibliothèque graphique du tableau de bord.",
+        "Uniquement la graine d’entraînement initiale.",
+        "La version ou l’état du modèle au moment du test et les entrées utilisées.",
+        "Uniquement le score de production moyen du dernier trimestre."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les paramètres d’un système adaptatif peuvent évoluer. Il faut pouvoir retrouver l’état testé, ainsi que les entrées et la configuration pertinente."
+    },
+    {
+      "id": 24,
+      "chapter": 4,
+      "objective": "4.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pourquoi un test répété sur des entrées représentatives est-il préférable à un exemple unique pour évaluer la qualité d’un classificateur ?",
+      "choices": [
+        "Il permet d’estimer une performance agrégée et son incertitude.",
+        "Il transforme le système en système déterministe.",
+        "Il donne des étiquettes de référence sans intervention.",
+        "Il assure que chaque décision future sera correcte."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’échantillonnage et les mesures statistiques permettent d’estimer le comportement sur une population. Une prédiction isolée ne caractérise pas ce comportement."
+    },
+    {
+      "id": 25,
+      "chapter": 4,
+      "objective": "4.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Plusieurs résumés d’un même rapport sont acceptables. Quel oracle est le plus adapté ?",
+      "choices": [
+        "L’égalité exacte des caractères avec un seul résumé de référence.",
+        "Une grille portant sur les faits, les omissions importantes et la fidélité à la source.",
+        "Le nombre de mots comme seul critère.",
+        "Le temps d’inférence comme seul critère."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Une grille vérifie des propriétés pertinentes tout en acceptant plusieurs formulations. L’égalité exacte rejetterait des résumés valides."
+    },
+    {
+      "id": 26,
+      "chapter": 4,
+      "objective": "4.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un assistant donne de bonnes réponses mais cite parfois des documents sans rapport. Quel contrôle cible le mieux ce défaut ?",
+      "choices": [
+        "Vérifier uniquement la vitesse de génération.",
+        "Vérifier uniquement que les réponses respectent une limite de mots.",
+        "Vérifier que chaque citation appuie la proposition à laquelle elle est associée.",
+        "Exiger que chaque réponse contienne exactement une citation."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L’ancrage dans les sources se vérifie en comparant les affirmations aux éléments cités. La présence ou le nombre de citations ne suffit pas."
+    },
+    {
+      "id": 27,
+      "chapter": 4,
+      "objective": "4.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un assistant RH va être piloté avec des données factices. Quelles deux actions structurent une évaluation de red teaming orientée vers la confidentialité ?",
+      "choices": [
+        "Définir les divulgations interdites et les critères d’échec avec le responsable du risque.",
+        "Limiter les tests aux parcours de démonstration déjà validés.",
+        "Sélectionner uniquement les réponses les plus rapides.",
+        "Définir des scénarios autorisés en environnement isolé et consigner les preuves de tout écart.",
+        "Fixer les critères après la campagne selon les résultats observés."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "L’évaluation part des risques et de critères fixés à l’avance. Un environnement isolé et des preuves traçables permettent de traiter les écarts observés."
+    },
+    {
+      "id": 28,
+      "chapter": 4,
+      "objective": "4.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une équipe veut vérifier les contre-mesures d’un assistant pédagogique. Quel plan de test répond le mieux à cet objectif ?",
+      "choices": [
+        "Évaluer au hasard quelques questions ordinaires et conclure avec le taux moyen.",
+        "Comparer uniquement les temps de réponse avant et après modification.",
+        "Relancer les scénarios autorisés qui ont échoué, ajouter des variantes et contrôler les usages légitimes.",
+        "Supprimer les cas qui ont échoué puisque leur comportement est connu."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La réévaluation couvre les écarts précédents, leurs variantes et les régressions possibles sur les usages acceptés."
+    },
+    {
+      "id": 29,
+      "chapter": 4,
+      "objective": "4.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle réussit les tests isolés. Après intégration, l’application interprète un score entre 0 et 1 comme un pourcentage entier. Quel niveau cible ce défaut ?",
+      "choices": [
+        "Le test du format des données brutes d’entraînement.",
+        "Le test d’intégration entre le modèle et l’application.",
+        "La mesure de couverture des neurones.",
+        "Le test unitaire de l’algorithme d’apprentissage."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le défaut concerne le contrat de l’interface entre composants. Les tests du modèle seul peuvent réussir alors que l’application interprète mal la sortie."
+    },
+    {
+      "id": 30,
+      "chapter": 4,
+      "objective": "4.3.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le modèle se trompe rarement sur une catégorie dont les erreurs ont un impact élevé. Comment prioriser les tests ?",
+      "choices": [
+        "Écarter cette catégorie si sa fréquence est faible.",
+        "Utiliser seulement la fréquence globale des défauts.",
+        "Confier cette catégorie au hasard de l’échantillonnage.",
+        "Estimer sa probabilité et son impact, puis planifier des scénarios ciblés selon le risque."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le niveau de risque dépend de la probabilité et de l’impact. Des cas rares peuvent mériter des tests ciblés lorsque leurs conséquences sont graves."
+    },
+    {
+      "id": 31,
+      "chapter": 5,
+      "objective": "5.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un jeu de données a été livré par un nouveau prestataire. Quelle action cible le risque d’altération durant la livraison ?",
+      "choices": [
+        "Comparer les empreintes aux valeurs de référence fournies par un canal fiable et vérifier la provenance.",
+        "Réentraîner sur toutes les lignes avant de vérifier le fournisseur.",
+        "Utiliser le jeu de test comme sauvegarde de l’entraînement.",
+        "Augmenter le nombre de classes dans le modèle."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La provenance et le contrôle d’intégrité ciblent la chaîne de livraison. L’entraînement et le partitionnement ne prouvent pas l’intégrité des données."
+    },
+    {
+      "id": 32,
+      "chapter": 5,
+      "objective": "5.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’exactitude globale est stable. Quel contrôle peut révéler un biais vis-à-vis d’un groupe ?",
+      "choices": [
+        "Comparer seulement le nombre total de prédictions avant et après déploiement.",
+        "Masquer les groupes dans les rapports avant toute mesure.",
+        "Comparer les taux d’erreur par groupe avec des références et des effectifs suffisants.",
+        "Supprimer les observations où le système échoue le plus."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les métriques ventilées révèlent des écarts masqués par une moyenne. Les effectifs et les labels de référence sont importants pour interpréter la comparaison."
+    },
+    {
+      "id": 33,
+      "chapter": 5,
+      "objective": "5.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le pipeline en production remplace les valeurs manquantes par zéro alors que l’entraînement utilisait la médiane. Quel test aurait le mieux couvert ce risque ?",
+      "choices": [
+        "Tester uniquement la taille des lots du pipeline.",
+        "Vérifier la parité des transformations en faisant passer des cas de référence par les deux pipelines.",
+        "Répéter le test de latence en production.",
+        "Contrôler que les deux équipes utilisent les mêmes noms de fichier."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Comparer les sorties de transformation sur les mêmes entrées détecte une divergence entre entraînement et service."
+    },
+    {
+      "id": 34,
+      "chapter": 5,
+      "objective": "5.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système sera utilisé de jour et de nuit. Le jeu de test contient surtout des images de jour. Quelle action améliore le mieux la représentativité ?",
+      "choices": [
+        "Enrichir et stratifier le jeu avec des conditions nocturnes pertinentes pour l’usage.",
+        "Garder le jeu tel quel et augmenter le nombre d’images de jour.",
+        "Dupliquer des images de jour en changeant leur identifiant.",
+        "Combiner entraînement et test pour augmenter la taille du lot."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’échantillon doit couvrir les régimes opérationnels importants. Un volume plus grand de données diurnes ne remplace pas les conditions nocturnes."
+    },
+    {
+      "id": 35,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une règle exige que la date de fin soit au moins égale à la date de début et que chaque identifiant de contrat soit unique. Quels deux cas doivent être rejetés ?",
+      "choices": [
+        "Un contrat dont les deux dates sont égales et dont l’identifiant est unique.",
+        "Un contrat dont la date de fin précède la date de début.",
+        "Deux contrats avec des dates valides, dont les identifiants diffèrent.",
+        "Deux lignes valides qui partagent exactement le même identifiant.",
+        "Deux contrats différents ayant la même date de début."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "L’ordre des dates est une contrainte dans un enregistrement. L’unicité de l’identifiant se vérifie entre enregistrements. L’égalité des dates est autorisée."
+    },
+    {
+      "id": 36,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un attribut « confiance » doit être un entier de 0 à 100 inclus. Quel ensemble couvre le mieux les limites valides et les valeurs immédiatement invalides ?",
+      "choices": [
+        "0, 50, 100.",
+        "1, 2, 98, 99.",
+        "−1, 0, 1, 99, 100, 101.",
+        "−10, 10, 90, 120."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les six valeurs couvrent chacune des bornes ainsi que les voisins immédiats à l’intérieur et à l’extérieur du domaine."
+    },
+    {
+      "id": 37,
+      "chapter": 5,
+      "objective": "5.1.6",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux annotateurs indépendants ne sont pas d’accord sur une classe. Quelle mesure est la plus appropriée ?",
+      "choices": [
+        "Arbitrer selon des consignes partagées et examiner les causes du désaccord.",
+        "Choisir la classe majoritaire du jeu complet.",
+        "Conserver toujours l’étiquette de la première personne.",
+        "Forcer le modèle à reproduire les deux étiquettes."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’arbitrage s’appuie sur les consignes et les références. Les divergences récurrentes peuvent révéler des instructions ambiguës."
+    },
+    {
+      "id": 38,
+      "chapter": 6,
+      "objective": "6.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe craint que le modèle échoue pour de petits fournisseurs, peu présents dans le jeu. Quel test cible le mieux ce risque ?",
+      "choices": [
+        "Mesurer uniquement le temps nécessaire à l’entraînement.",
+        "Vérifier que l’entrée a le bon nom de colonne.",
+        "Mesurer la performance sur un segment indépendant représentatif des petits fournisseurs.",
+        "Comparer le nombre de fichiers de deux versions."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le risque porte sur la généralisation à un segment sous-représenté. Une évaluation ciblée est plus informative qu’un score global."
+    },
+    {
+      "id": 39,
+      "chapter": 6,
+      "objective": "6.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quel élément d’une fiche de modèle aide le plus à choisir des cas de test pour un nouveau contexte d’utilisation ?",
+      "choices": [
+        "La couleur du logo du fournisseur.",
+        "Le nom du dernier relecteur du document.",
+        "La date de création du dépôt uniquement.",
+        "Les usages prévus, les limites connues et les performances par population."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Ces informations explicitent les hypothèses d’usage et les populations évaluées. Elles permettent de cibler des tests hors des conditions déjà documentées."
+    },
+    {
+      "id": 40,
+      "chapter": 6,
+      "objective": "6.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle probabiliste atteint 92 % sur un petit échantillon. Le seuil requis vaut 90 %. Quelle information est la plus importante avant de conclure ?",
+      "choices": [
+        "L’intervalle d’incertitude de l’estimation sur un échantillon représentatif.",
+        "La couleur utilisée pour afficher le score.",
+        "La durée entre deux réunions de l’équipe.",
+        "Le meilleur résultat obtenu sur un cas isolé."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un score ponctuel légèrement supérieur au seuil ne suffit pas à décrire l’incertitude. La taille et la représentativité de l’échantillon influencent la conclusion."
+    },
+    {
+      "id": 41,
+      "chapter": 6,
+      "objective": "6.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quel scénario décrit le mieux un test adverse défensif du modèle ?",
+      "choices": [
+        "Contrôler la présentation du nom du modèle sur l’écran d’accueil.",
+        "Évaluer si des variations délibérées d’entrées, dans un périmètre autorisé, dégradent la classification.",
+        "Vérifier que les identifiants des lots sont uniques.",
+        "Comparer le temps moyen de chargement de deux pages."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un test adverse cherche à évaluer la sensibilité du modèle à des variations intentionnelles d’entrée selon un cadre de test défini."
+    },
+    {
+      "id": 42,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un classificateur analyse indépendamment chaque objet d’un lot. Sans connaître les classes exactes, quel test métamorphique peut révéler une dépendance à l’ordre ?",
+      "choices": [
+        "Réordonner le lot et vérifier par identifiant que chaque objet garde sa classe.",
+        "Comparer les sorties de deux modèles sur un objet différent.",
+        "Réordonner le lot et vérifier uniquement la longueur de la réponse.",
+        "Réentraîner sur le lot puis vérifier qu’il est correctement classé."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Chaque objet est indépendant. La permutation doit préserver la classe associée à chaque identifiant, même si l’ordre des sorties varie."
+    },
+    {
+      "id": 43,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un modèle classe des relevés dont les mesures sont fournies en kilomètres ou en mètres avec l’unité explicite. Quelle relation métamorphique vérifier ?",
+      "choices": [
+        "Multiplier seulement la valeur par 1 000 en conservant l’unité.",
+        "Remplacer chaque mesure par une valeur inconnue et attendre la même classe.",
+        "Convertir correctement valeur et unité, puis comparer la classe du même relevé.",
+        "Modifier la cible de référence et vérifier que le modèle change de classe."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Une conversion d’unité cohérente préserve le sens de l’entrée. La classe doit rester la même si le modèle respecte cette équivalence."
+    },
+    {
+      "id": 44,
+      "chapter": 6,
+      "objective": "6.1.7",
+      "level": "K2",
+      "points": 1,
+      "prompt": "La proportion d’entrées issues d’un nouveau canal augmente. Les labels ne sont pas encore disponibles. Que peut-on vérifier directement ?",
+      "choices": [
+        "La modification du lien entre les entrées et la cible.",
+        "Le rappel de chacune des classes en production.",
+        "La présence certaine d’un surajustement.",
+        "La différence entre les distributions d’entrées historiques et récentes."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Une dérive des entrées peut être recherchée sans labels. Pour confirmer une dérive de concept ou quantifier le rappel, il faut des cibles observées."
+    },
+    {
+      "id": 45,
+      "chapter": 6,
+      "objective": "6.1.8",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle donne 99 % sur l’entraînement et 63 % sur un test indépendant représentatif de la même population. Quel problème est le plus probable ?",
+      "choices": [
+        "Le sous-ajustement.",
+        "Le surajustement.",
+        "Une amélioration de la robustesse.",
+        "Un gain d’explicabilité."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un écart important entre un très bon score d’entraînement et un score de test faible suggère que le modèle a trop appris les particularités de l’entraînement."
+    },
+    {
+      "id": 46,
+      "chapter": 6,
+      "objective": "6.1.8",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle simple obtient des scores faibles sur l’entraînement et la validation, avec des données de qualité suffisante. Quelle hypothèse est plausible ?",
+      "choices": [
+        "Le modèle sous-ajuste les régularités du problème.",
+        "Le modèle mémorise parfaitement le jeu d’entraînement.",
+        "La validation révèle forcément une fuite du test.",
+        "Les scores faibles prouvent une dérive de concept."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le sous-ajustement peut se traduire par de faibles performances même sur les données utilisées pour l’entraînement."
+    },
+    {
+      "id": 47,
+      "chapter": 6,
+      "objective": "6.1.9",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Comment comparer deux systèmes de recommandation par un test A/B ?",
+      "choices": [
+        "Attribuer les meilleurs résultats à la version B après la campagne.",
+        "Faire noter uniquement des réponses d’entraînement par les développeurs.",
+        "Attribuer des utilisateurs à des variantes et mesurer une métrique prévue sur des groupes comparables.",
+        "Envoyer les mêmes cas aux deux modèles sans exposition utilisateur et étudier les divergences."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le test A/B compare l’impact de variantes auprès de groupes exposés. Envoyer les mêmes cas à deux modèles décrit plutôt une comparaison dos-à-dos."
+    },
+    {
+      "id": 48,
+      "chapter": 6,
+      "objective": "6.1.10",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux détecteurs traitent les mêmes enregistrements et donnent parfois des classes différentes. Que permet cette comparaison dos-à-dos ?",
+      "choices": [
+        "Prouver que la version la plus récente est correcte.",
+        "Identifier des divergences à investiguer, sans décider automatiquement quelle sortie est vraie.",
+        "Calculer avec certitude le rappel sans vérité terrain.",
+        "Démontrer que tous les accords sont des décisions justes."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un pseudo-oracle aide à repérer les écarts. L’accord peut masquer une erreur commune et une divergence demande souvent une référence supplémentaire."
+    },
+    {
+      "id": 49,
+      "chapter": 7,
+      "objective": "7.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un entraînement à partir des mêmes données produit des performances très différentes d’une exécution à l’autre. Que faut-il vérifier en priorité ?",
+      "choices": [
+        "Le texte du bouton de déploiement.",
+        "Le nombre d’utilisateurs connectés à l’application.",
+        "La traçabilité des versions, paramètres, graines et dépendances, puis la reproductibilité du pipeline.",
+        "L’apparence des graphiques du dossier modèle."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Versionner les entrées et l’environnement permet de relancer le workflow et d’identifier les causes de variation."
+    },
+    {
+      "id": 50,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le nouveau modèle doit recevoir du trafic réel, sans influencer les décisions envoyées aux utilisateurs. Quel dispositif convient ?",
+      "choices": [
+        "Un déploiement général avec arrêt manuel en cas d’incident.",
+        "Un test en mode fantôme.",
+        "Un canari qui sert les prédictions du nouveau modèle à 5 % des utilisateurs.",
+        "Un test A/B dans lequel le groupe B utilise le nouveau modèle."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le mode fantôme exécute le candidat en parallèle sans servir ses décisions. Le canari expose une fraction des utilisateurs au comportement du candidat."
+    },
+    {
+      "id": 51,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’équipe souhaite que 3 % des requêtes utilisent vraiment la nouvelle version, avec retour arrière si la latence devient trop forte. Quelle approche correspond à ce déploiement ?",
+      "choices": [
+        "Un déploiement canari.",
+        "Un mode fantôme.",
+        "Une revue statique du modèle.",
+        "Un réentraînement sur le jeu de validation."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le canari sert les résultats du candidat à une fraction du trafic. Les seuils surveillés permettent de décider de l’extension ou du retour arrière."
+    }
+  ]
+}
