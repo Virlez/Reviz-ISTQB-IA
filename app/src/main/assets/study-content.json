@@ -223,7 +223,7 @@
           "title": "Entraînement, validation et test",
           "points": [
             "Apprends les paramètres du prétraitement sur le jeu d’entraînement, puis applique-les tels quels aux autres jeux.",
-            "Préserve l’indépendance des jeux. Garde ensemble les observations qui partagent une même source ou une même période."
+            "Garde les observations fortement liées dans un même jeu, par exemple les images d’un même appareil."
           ],
           "example": "Sépare les images par appareil avant la mise à l’échelle. Toutes les images d’un même appareil restent dans le même jeu, même si elles ont des identifiants distincts.",
           "pitfall": "Choisir le seuil sur le jeu de test, puis présenter son score comme une mesure indépendante.",

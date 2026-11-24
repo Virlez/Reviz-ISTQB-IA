@@ -182,7 +182,7 @@ button.text-link { background: none; border: 0; padding: 0; }
 
 .confusion-table { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
 .confusion-table caption { text-align: left; padding: 0 0 5px; font-size: .78rem; line-height: 1.45; color: var(--muted); }
-.confusion-table th { text-align: center; padding: 3px; font-size: .72rem; line-height: 1.35; color: var(--muted); }
+.confusion-table th { text-align: center; padding: 3px; font-size: .72rem; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
 .confusion-table th[scope="row"] { text-align: left; }
 .confusion-table td { border: 1px solid #3a3d48; border-radius: 8px; padding: 7px 2px; text-align: center; background: #252832; }
 .confusion-table td strong { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
@@ -289,6 +289,7 @@ dialog .button-group { justify-content: end; }
 .question-tools { margin-top: 9px; }
 .calculator-trigger svg { color: var(--accent); }
 .calculator { width: min(calc(100% - 24px), 370px); max-height: calc(100% - 24px); padding: 14px; }
+.calculator-heading h2 { font-size: clamp(1rem, 4.5vw, 1.2rem); }
 .calculator-controls { display: flex; gap: 7px; align-items: center; }
 .calculator-controls .icon-button, .calculator-screen .icon-button { font-size: 1.3rem; }
 .calculator-screen { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; border: 1px solid var(--border); background: #15161d; border-radius: 13px; padding: 9px; margin-top: 12px; }

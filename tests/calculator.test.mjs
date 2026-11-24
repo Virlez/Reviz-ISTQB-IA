@@ -26,4 +26,5 @@ test('les calculs invalides produisent des erreurs explicites', () => {
   assert.throws(() => calculate('2 +'), /opérations/);
   assert.throws(() => calculate('1e308 * 10'), /hors limites/);
   assert.throws(() => calculate('x + 3'), /nombres/);
+  assert.throws(() => calculate('1 2'), /nombres/);
 });

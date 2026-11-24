@@ -1,9 +1,10 @@
 export function evaluateCalculation(expression) {
-  const input = expression.replace(/\s/g, '').replace(/,/g, '.')
+  const input = expression.replace(/,/g, '.')
     .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-  const tokens = input.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[()+*/%\-]/gi) || [];
+  const parts = input.match(/\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[()+*/%\-]/gi) || [];
   const invalid = () => new Error('Vérifie les nombres, les opérations et les parenthèses.');
-  if (!tokens.length || tokens.join('') !== input) throw invalid();
+  if (parts.join('') !== input) throw invalid();
+  const tokens = parts.filter(part => !/^\s/.test(part));
 
   let position = 0;
 
