@@ -11,6 +11,7 @@ const byId = new Map(questions.map(question => [question.id, question]));
 test('chaque question est rattachée à une fiche et a un corrigé valide', () => {
   assert.equal(chapters.length, 7);
   assert.equal(byId.size, questions.length);
+  assert.equal(new Set(questions.map(question => question.prompt)).size, questions.length);
   for (const question of questions) {
     assert.ok(chapters.some(chapter => chapter.id === question.chapter));
     assert.equal(question.objective.split('.')[0], String(question.chapter));
@@ -19,6 +20,20 @@ test('chaque question est rattachée à une fiche et a un corrigé valide', () =
     assert.ok([1, 2].includes(question.correct.length));
     assert.equal(new Set(question.correct).size, question.correct.length);
     assert.ok(question.correct.every(index => Number.isInteger(index) && index >= 0 && index < question.choices.length));
+  }
+});
+
+test('chaque chapitre propose des fiches express sourcées et complètes', () => {
+  for (const chapter of chapters) {
+    assert.ok(chapter.revisionCards.length >= 2);
+    for (const card of chapter.revisionCards) {
+      assert.ok(card.section.startsWith(chapter.id + '.'));
+      assert.ok(card.title.trim());
+      assert.ok(card.points.length >= 2);
+      assert.ok(card.points.every(point => point.trim()));
+      assert.ok(card.example.trim());
+      assert.ok(card.pitfall.trim());
+    }
   }
 });
 
