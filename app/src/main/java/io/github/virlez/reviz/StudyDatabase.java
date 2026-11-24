@@ -18,7 +18,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
-final class StudyDatabase extends SQLiteOpenHelper {
+public final class StudyDatabase extends SQLiteOpenHelper {
     private static final String TAG = "RevizDatabase";
     private final Context context;
 

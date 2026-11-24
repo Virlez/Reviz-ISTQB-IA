@@ -133,6 +133,11 @@ function run(data, state) {
     dialog.showModal();
   }
 
+  dialog.addEventListener('click', event => {
+    const choice = event.target.closest('[data-dialog]');
+    if (choice) dialog.close(choice.dataset.dialog);
+  });
+
   dialog.addEventListener('close', () => {
     const callback = onConfirm;
     onConfirm = null;
@@ -146,7 +151,7 @@ function run(data, state) {
       go('session', mode);
     };
     if (state[mode] && !state[mode].finished) {
-      confirm('Remplacer la session en cours ?', 'Les réponses de la session en cours seront effacées de cette session.', 'Remplacer', begin);
+      confirm('Remplacer la session en cours ?', 'Tes réponses dans la session actuelle seront perdues.', 'Remplacer', begin);
     } else {
       begin();
     }

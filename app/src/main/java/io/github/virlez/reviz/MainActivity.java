@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 35) {
             frame.setOnApplyWindowInsetsListener((view, windowInsets) -> {
                 Insets insets = windowInsets.getInsets(
-                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
                 return WindowInsets.CONSUMED;
             });
