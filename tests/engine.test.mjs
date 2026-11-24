@@ -45,6 +45,14 @@ test('la banque couvre tous les objectifs examinables avec leur niveau cognitif'
   }
 });
 
+test('les exercices de métriques et les calculs ciblés proposent la calculatrice', () => {
+  for (const question of questions.filter(item => item.objective === '3.3.1')) {
+    assert.equal(question.calculator, true, `Question ${question.id}`);
+  }
+  for (const id of [142, 153, 154, 156]) assert.equal(byId.get(id).calculator, true);
+  assert.ok(!byId.get(1).calculator);
+});
+
 test('chaque chapitre propose des fiches express sourcées et complètes', () => {
   for (const chapter of chapters) {
     assert.ok(chapter.revisionCards.length >= 2);
