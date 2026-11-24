@@ -2366,6 +2366,314 @@
         2
       ],
       "explanation": "Le scénario de déclenchement et le délai de réaction vérifiable permettent de tester l’intervenabilité. Les autres mesures ne démontrent pas que l’action dangereuse peut être empêchée à temps."
+    },
+    {
+      "id": 104,
+      "chapter": 3,
+      "objective": "3.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un agent apprend à régler la durée des feux dans un simulateur. Après chaque décision, il reçoit un score selon la congestion et les temps d’attente. Quelle forme d’apprentissage est décrite ?",
+      "choices": [
+        "Une régression supervisée, car le score est numérique.",
+        "Un apprentissage par renforcement, car les scores évaluent les conséquences des actions.",
+        "Un regroupement non supervisé, car les durées ne sont pas étiquetées.",
+        "Une classification supervisée, car les feux ont un nombre fini d’états."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "L’agent apprend une stratégie grâce aux récompenses reçues après ses décisions. La présence d’un score numérique n’équivaut pas à disposer de durées optimales étiquetées."
+    },
+    {
+      "id": 105,
+      "chapter": 3,
+      "objective": "3.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un commerçant veut découvrir quels produits sont fréquemment achetés ensemble, sans définir de groupes de clients ni de cible à prédire. Quelle approche s’applique le plus directement ?",
+      "choices": [
+        "Regrouper les clients en clusters de taille comparable.",
+        "Prédire la valeur du prochain panier par régression.",
+        "Classer les paniers dans des catégories connues.",
+        "Extraire des règles d’association à partir des paniers observés."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "L’association recherche des dépendances entre attributs ou articles dans des données non étiquetées. Le regroupement chercherait surtout à former des ensembles d’observations semblables."
+    },
+    {
+      "id": 106,
+      "chapter": 3,
+      "objective": "3.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour un projet de tri automatique, les équipes métier hésitent entre minimiser les dossiers manqués et réduire les fausses alertes. À quel moment ce compromis doit-il être clarifié pour guider le workflow ML ?",
+      "choices": [
+        "Lors de la compréhension des objectifs, en définissant des critères d’acceptation avec les parties prenantes.",
+        "Après la mise en production, quand le premier incident permet de choisir une métrique.",
+        "Pendant la sélection définitive du framework, en adoptant sa métrique par défaut.",
+        "Après l’évaluation sur le jeu de test, en retenant la mesure qui donne le score le plus élevé."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Les critères convenus lors du cadrage orientent la préparation des données, la sélection du modèle et son évaluation. Choisir la métrique après avoir vu le score biaise la décision."
+    },
+    {
+      "id": 107,
+      "chapter": 3,
+      "objective": "3.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle respecte les critères pendant le test indépendant. Le déploiement l’exporte ensuite dans un format optimisé et l’associe à son pipeline. Quelle étape reste nécessaire ?",
+      "choices": [
+        "Relancer seulement la validation des hyperparamètres sur le modèle avant export.",
+        "Déclarer le modèle acceptable sur la plateforme cible à partir de la réussite de l’export.",
+        "Vérifier que la version déployée et son pipeline satisfont encore les critères d’acceptation.",
+        "Exclure les données passées par le pipeline des essais de réception."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La conversion et le pipeline peuvent changer les entrées, les résultats ou la latence. Le workflow prévoit des vérifications sur l’artefact déployé qui complète le test du modèle initial."
+    },
+    {
+      "id": 108,
+      "chapter": 3,
+      "objective": "3.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe adapte un réseau pré-entraîné en gelant plusieurs couches et en réentraînant les dernières sur des photos étiquetées du nouveau domaine. Comment qualifier cette opération ?",
+      "choices": [
+        "Une récupération documentaire à l’inférence, car seules quelques couches sont touchées.",
+        "Un ajustement fin, car des paramètres du réseau sont modifiés avec des données de la nouvelle tâche.",
+        "Un entraînement depuis zéro, car les nouvelles photos n’étaient pas dans le premier corpus.",
+        "Une sélection d’hyperparamètres sur le jeu de test, sans apprentissage supplémentaire."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le fine-tuning part de poids existants et poursuit l’entraînement de tout ou partie du modèle. Un RAG enrichit le contexte à l’inférence sans changer les poids."
+    },
+    {
+      "id": 109,
+      "chapter": 3,
+      "objective": "3.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle pré-entraîné, adapté à un nouveau type de formulaire, dépasse le seuil global. Sa documentation signale un biais pour certains styles d’écriture. Quelle interprétation du réglage fin est correcte ?",
+      "choices": [
+        "L’adaptation peut améliorer la tâche et conserver certains biais hérités, à vérifier sur les styles concernés.",
+        "Dès que des couches sont réentraînées, les biais de pré-entraînement sont effacés même sur les styles absents du jeu ciblé.",
+        "Un modèle ajusté est validé sur tous les styles si son score global s’améliore.",
+        "Les biais ne peuvent être hérités qu’avec un RAG, car il laisse les paramètres inchangés."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Les limitations du modèle d’origine peuvent persister après l’adaptation. Mesurer la performance par style permet de voir des écarts que le score global peut masquer."
+    },
+    {
+      "id": 110,
+      "chapter": 3,
+      "objective": "3.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "À partir d’un journal d’horodatages, l’équipe calcule le nombre d’événements des sept derniers jours pour chaque ligne de prédiction. Quel type d’activité réalise-t-elle ?",
+      "choices": [
+        "Elle change l’étiquette de sortie pour créer une classification.",
+        "Elle normalise les horodatages tout en gardant la même représentation.",
+        "Elle conçoit une caractéristique dérivée des événements disponibles avant la prédiction.",
+        "Elle échantillonne des lignes afin de réduire la taille du jeu."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La nouvelle variable agrège plusieurs observations brutes en une caractéristique potentiellement informative. La fenêtre doit précéder la prédiction pour éviter une fuite d’information."
+    },
+    {
+      "id": 111,
+      "chapter": 3,
+      "objective": "3.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Les valeurs de plusieurs capteurs ont des unités et des amplitudes très différentes. Quelle action est un prétraitement qui change l’échelle des entrées sans changer la cible ?",
+      "choices": [
+        "Répartir les capteurs en groupes avant de les étiqueter.",
+        "Prélever moins d’exemples dans le jeu de test.",
+        "Sélectionner uniquement les capteurs associés à une erreur de prédiction.",
+        "Transformer les mesures numériques selon une règle de mise à l’échelle cohérente."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La mise à l’échelle transforme les valeurs des caractéristiques. L’échantillonnage change les lignes et la sélection de caractéristiques change les variables disponibles."
+    },
+    {
+      "id": 112,
+      "chapter": 3,
+      "objective": "3.2.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un jeu de données couvre 2023 à 2025. Le service devra prédire sur des périodes futures et les observations voisines sont fortement corrélées. Quel partage reproduit le mieux cette situation ?",
+      "choices": [
+        "Affecter aléatoirement toutes les dates sans vérifier les périodes couvertes.",
+        "Entraîner sur les anciennes périodes, régler sur une période suivante et garder la période la plus récente pour le test final.",
+        "Entraîner sur la période la plus récente et tester uniquement sur la période la plus ancienne.",
+        "Apprendre l’ensemble des transformateurs sur les trois années, puis masquer les cibles de 2025 pour le test."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un partage chronologique évite que l’évaluation bénéficie d’informations temporelles indisponibles lors d’une prédiction future. Les transformations apprises doivent elles aussi respecter ce découpage."
+    },
+    {
+      "id": 113,
+      "chapter": 3,
+      "objective": "3.2.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une normalisation utilise une moyenne et un écart type estimés sur toutes les lignes, puis les lignes sont séparées en jeux. Quelle modification supprime cette fuite ?",
+      "choices": [
+        "Estimer une moyenne propre au test final et une moyenne distincte pour la validation.",
+        "Estimer les paramètres sur toutes les lignes sans leurs étiquettes, puis établir le partage.",
+        "Conserver la normalisation globale à condition de recalculer les métriques sur le test.",
+        "Séparer les jeux, estimer la normalisation sur l’entraînement et appliquer les mêmes paramètres à la validation et au test."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Même sans labels, les statistiques du test apportent de l’information au prétraitement. Il faut apprendre les paramètres sur l’entraînement et les appliquer tels quels aux autres jeux."
+    },
+    {
+      "id": 114,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Parmi 200 dossiers, 120 sont réellement positifs. Le modèle signale 100 dossiers, dont 24 sont des faux positifs. Quels résultats sont corrects ? Sélectionne deux réponses.",
+      "choices": [
+        "Il y a 24 faux négatifs.",
+        "La précision vaut 76 %.",
+        "L’exactitude vaut 76 %.",
+        "Le rappel vaut environ 63,3 %.",
+        "Il y a 44 vrais négatifs."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "VP = 100 − 24 = 76, FN = 120 − 76 = 44 et VN = 200 − 120 − 24 = 56. La précision vaut 76 / 100 et le rappel 76 / 120. L’exactitude vaut 132 / 200 = 66 %."
+    },
+    {
+      "id": 115,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un jeu de 250 demandes contient 35 positifs réels. Le modèle obtient 80 % de rappel et 80 % de précision. Combien de demandes sont mal classées ?",
+      "choices": [
+        "7.",
+        "28.",
+        "14.",
+        "35."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le rappel donne 28 vrais positifs et 7 faux négatifs. Une précision de 80 % avec 28 vrais positifs donne 35 positifs prédits et 7 faux positifs. Les deux erreurs totalisent 14 demandes."
+    },
+    {
+      "id": 116,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Sur les mêmes 100 positifs réels, A obtient 50 VP et 0 FP. B obtient 80 VP et 20 FP. Quelle comparaison des scores F1 est correcte ?",
+      "choices": [
+        "A obtient environ 66,7 % et B obtient 80 %.",
+        "A obtient 75 % et B obtient 80 %.",
+        "A obtient 100 % et B obtient 80 %.",
+        "A obtient 50 % et B obtient 80 %."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A a 50 FN et son F1 vaut 100 / 150 ≈ 66,7 %. B a 20 FN et son F1 vaut 160 / 200 = 80 %. La précision parfaite de A ne compense pas son rappel de 50 %."
+    },
+    {
+      "id": 117,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Quand la classe « défaut » est positive, la matrice contient 40 VP, 5 FP, 10 FN et 45 VN. Si « conforme » devient la classe positive sans changer les prédictions, quelles valeurs obtient-on ?",
+      "choices": [
+        "Précision ≈ 88,9 %, rappel = 80 %.",
+        "Précision = 90 %, rappel ≈ 81,8 %.",
+        "Précision = 85 %, rappel = 85 %.",
+        "Précision ≈ 81,8 %, rappel = 90 %."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Avec « conforme » positive, les 45 anciens VN deviennent des VP. Les 10 anciens FN deviennent des FP et les 5 anciens FP deviennent des FN. Précision = 45 / 55 et rappel = 45 / 50."
+    },
+    {
+      "id": 118,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Le groupe A contient 10 positifs réels, dont 8 sont détectés. Le groupe B contient 90 positifs réels, dont 54 sont détectés. Quel est le rappel global sur la réunion des groupes ?",
+      "choices": [
+        "70 %, moyenne des rappels de chaque groupe.",
+        "62 %, car 62 positifs sont détectés parmi les 100 positifs réels.",
+        "60 %, rappel du groupe le plus nombreux.",
+        "54 %, car seuls les vrais positifs du plus grand groupe contribuent au total."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le rappel global utilise tous les vrais positifs et tous les positifs réels, soit (8 + 54) / (10 + 90). La moyenne simple de 80 % et 60 % accorderait le même poids à des groupes d’effectifs différents."
+    },
+    {
+      "id": 119,
+      "chapter": 3,
+      "objective": "3.4.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Dans un réseau neuronal profond, quelle description correspond au calcul d’un neurone caché lors d’une prédiction ?",
+      "choices": [
+        "Il applique d’abord l’activation à chaque entrée brute, puis remplace ses poids selon la sortie attendue.",
+        "Il calcule le rappel de la couche précédente pour choisir la classe suivante.",
+        "Il combine les activations entrantes avec leurs poids, ajoute son biais et applique une fonction d’activation.",
+        "Il compare la sortie à une étiquette pour modifier le biais, même si le modèle est en inférence."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le calcul de la prédiction utilise les poids et le biais appris. La comparaison à une cible et la modification des paramètres appartiennent à l’entraînement."
+    },
+    {
+      "id": 120,
+      "chapter": 3,
+      "objective": "3.4.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’équipe veut identifier les neurones dont certaines activations de test sortent des minimums ou maximums observés à l’entraînement. Quel indicateur répond à ce besoin ?",
+      "choices": [
+        "La couverture des limites des neurones, NBC.",
+        "La couverture des neurones activés au-dessus d’un seuil commun.",
+        "La couverture à k multisections, qui compte les plages visitées dans une partition.",
+        "Le score F1 moyen des sorties du réseau."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La NBC s’intéresse aux activations au-delà des bornes observées à l’entraînement. La couverture au seuil et la kMNC quantifient d’autres aspects de la sollicitation des neurones."
     }
   ]
 }
