@@ -7,6 +7,11 @@ export function shuffle(items, random = Math.random) {
   return result;
 }
 
+export function practiceQuestions(questions, chapter, set) {
+  return questions.filter(question => (!chapter || question.chapter === chapter) &&
+    (!set || question.inspiration?.set === set));
+}
+
 export function mockQuestions(questions, distribution) {
   const selected = distribution.flatMap(([k2, k3], index) => {
     const chapter = index + 1;

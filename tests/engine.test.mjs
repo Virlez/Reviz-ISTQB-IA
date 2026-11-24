@@ -5,7 +5,7 @@ import { test } from 'node:test';
 const assets = new URL('../app/src/main/assets/', import.meta.url);
 const { chapters, exam, questions } = JSON.parse(readFileSync(new URL('study-content.json', assets), 'utf8'));
 const source = readFileSync(new URL('assets/engine.js', assets), 'utf8');
-const { isCorrect, makeSession, mockQuestions, scoreSession } = await import('data:text/javascript,' + encodeURIComponent(source));
+const { isCorrect, makeSession, practiceQuestions, mockQuestions, scoreSession } = await import('data:text/javascript,' + encodeURIComponent(source));
 const byId = new Map(questions.map(question => [question.id, question]));
 
 // Objectifs examinables du syllabus CT-AI v2.0, hors exercices pratiques.
@@ -42,6 +42,18 @@ test('la banque couvre tous les objectifs examinables avec leur niveau cognitif'
     const application = applicationObjectives.has(objective);
     assert.equal(level, application ? 'K3' : 'K2', `Niveau de la question ${id}`);
     assert.equal(points, application ? 2 : 1, `Barème de la question ${id}`);
+  }
+});
+
+test('le quiz filtre les nouvelles séries par source et par chapitre', () => {
+  const mainQuestions = Array.from({length: 40}, (_, index) => String(index + 1));
+  const additionalQuestions = Array.from({length: 6}, (_, index) => `A${index + 1}`);
+  assert.deepEqual(practiceQuestions(questions), questions);
+  for (const [set, references] of [['istqb-a', [...mainQuestions, ...additionalQuestions]], ['astqb-v2', mainQuestions]]) {
+    const series = practiceQuestions(questions, 0, set);
+    assert.deepEqual(series.map(question => question.inspiration.question), references);
+    assert.deepEqual(new Set(series.map(question => question.chapter)), new Set(chapters.map(chapter => chapter.id)));
+    assert.deepEqual(practiceQuestions(questions, 3, set), series.filter(question => question.chapter === 3));
   }
 });
 

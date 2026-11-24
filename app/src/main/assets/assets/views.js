@@ -1,5 +1,5 @@
 import { icon } from './icons.js';
-import { isCorrect, scoreSession } from './engine.js';
+import { isCorrect, practiceQuestions, scoreSession } from './engine.js';
 import { studyVisual } from './study-visuals.js';
 
 export const navigation = [
@@ -175,18 +175,25 @@ function resumeCard(session, mode) {
 }
 
 export function countOptions(available, selected = 10) {
+  if (!available) return '<option value="0">Aucune question</option>';
   const values = [...[5, 10, 20].filter(value => value < available), available];
   const preferred = values.includes(selected) ? selected : values.reduce((best, value) =>
     Math.abs(value - selected) < Math.abs(best - selected) ? value : best);
-  return values.map(value => `<option value="${value}"${value === preferred ? ' selected' : ''}>${value} questions${value === available ? ' · toutes' : ''}</option>`).join('');
+  return values.map(value => `<option value="${value}"${value === preferred ? ' selected' : ''}>${value} ${plural(value, 'question')}${value === available && value > 1 ? ' · toutes' : ''}</option>`).join('');
 }
 
 export function practiceSetup(data, state, chapter) {
-  const available = data.questions.filter(question => !chapter || question.chapter === chapter).length;
+  const available = practiceQuestions(data.questions, chapter).length;
   return page('Entraînement', 'Quiz corrigé', 'Valide chaque réponse pour découvrir le raisonnement et la section du syllabus à revoir.', `<div class="stack">
     ${resumeCard(state.entrainement, 'entrainement')}
     <section class="card study-card">
       <h2>${state.entrainement ? 'Nouveau quiz' : 'Composer un quiz'}</h2>
+      <label class="control" for="practice-set">Série</label>
+      <div class="select-wrap"><select id="practice-set">
+        <option value="">Toutes les questions</option>
+        <option value="istqb-a">Exercices inspirés du jeu A ISTQB</option>
+        <option value="astqb-v2">Exercices inspirés du jeu ASTQB</option>
+      </select>${icon('chevron', 18)}</div>
       <label class="control" for="practice-chapter">Chapitre</label>
       <div class="select-wrap"><select id="practice-chapter">
         <option value="0">Tous les chapitres</option>

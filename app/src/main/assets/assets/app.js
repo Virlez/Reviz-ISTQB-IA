@@ -1,7 +1,7 @@
 import { icon } from './icons.js';
 import { mountCalculator } from './calculator.js';
 import { selectConfusionMetric } from './study-visuals.js';
-import { shuffle, mockQuestions, makeSession, isCorrect, scoreSession } from './engine.js';
+import { shuffle, practiceQuestions, mockQuestions, makeSession, isCorrect, scoreSession } from './engine.js';
 import {
   navigation, dashboard, fiches, fiche, filterChapters, fichesResults, countOptions, practiceSetup,
   mockSetup, examMetrics, sessionView, resultView, correctionList, progressView,
@@ -249,6 +249,12 @@ function run(data, state) {
     render({resetScroll: true, focus: 'screen'});
   }
 
+  function practicePool() {
+    const chapter = Number(screen.querySelector('#practice-chapter').value);
+    const set = screen.querySelector('#practice-set').value;
+    return practiceQuestions(data.questions, chapter, set);
+  }
+
   document.addEventListener('click', event => {
     const button = event.target.closest('button[data-action]');
     if (!button || button.disabled) return;
@@ -273,10 +279,8 @@ function run(data, state) {
         break;
       }
       case 'start-practice': {
-        const chapter = Number(document.querySelector('#practice-chapter').value);
-        const count = Number(document.querySelector('#practice-count').value);
-        const pool = data.questions.filter(question => !chapter || question.chapter === chapter);
-        start('entrainement', shuffle(pool).slice(0, count));
+        const count = Number(screen.querySelector('#practice-count').value);
+        start('entrainement', shuffle(practicePool()).slice(0, count));
         break;
       }
       case 'start-mock': {
@@ -344,10 +348,12 @@ function run(data, state) {
 
   screen.addEventListener('change', event => {
     const input = event.target;
-    if (input.id === 'practice-chapter') {
-      const count = data.questions.filter(question => !Number(input.value) || question.chapter === Number(input.value)).length;
+    if (input.id === 'practice-chapter' || input.id === 'practice-set') {
+      const available = practicePool().length;
       const lengthControl = screen.querySelector('#practice-count');
-      lengthControl.innerHTML = countOptions(count, Number(lengthControl.value));
+      lengthControl.innerHTML = countOptions(available, Number(lengthControl.value));
+      lengthControl.disabled = available === 0;
+      screen.querySelector('[data-action="start-practice"]').disabled = available === 0;
     } else if (input.id === 'extra-time') {
       screen.querySelector('#mock-metrics').innerHTML =
         examMetrics(data.exam, input.checked ? data.exam.extendedMinutes : data.exam.minutes);

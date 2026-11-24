@@ -220,7 +220,7 @@ button.text-link { background: none; border: 0; padding: 0; }
 .study-card h2, .result-card h2 { font-size: 1.2rem; margin-bottom: 6px; }
 .study-card .button-group, .result-card .button-group, .empty-card .button { margin-top: 15px; }
 .control { margin: 15px 0 0; display: grid; gap: 6px; font-size: .875rem; font-weight: 750; }
-.control select { width: 100%; min-height: 48px; border-radius: 10px; background: #22242f; border: 1px solid #424454; padding: 8px 39px 8px 12px; appearance: none; }
+.select-wrap select { width: 100%; min-height: 48px; border-radius: 10px; background: #22242f; border: 1px solid #424454; padding: 8px 39px 8px 12px; appearance: none; }
 .select-wrap { position: relative; }
 .select-wrap svg { position: absolute; right: 12px; top: 15px; transform: rotate(90deg); pointer-events: none; color: var(--muted); }
 .checkbox { display: flex; align-items: center; min-height: 48px; gap: 10px; font-weight: 650; font-size: .9rem; margin-top: 8px; }
