@@ -349,6 +349,15 @@ function run(data, state) {
   screen.addEventListener('change', event => {
     const input = event.target;
     if (input.id === 'practice-chapter' || input.id === 'practice-set') {
+      if (input.id === 'practice-set') {
+        const chapterControl = screen.querySelector('#practice-chapter');
+        const series = practiceQuestions(data.questions, 0, input.value);
+        const chapters = new Set(series.map(question => question.chapter));
+        for (const option of chapterControl.options) {
+          option.disabled = option.value !== '0' && !chapters.has(Number(option.value));
+        }
+        if (chapterControl.selectedOptions[0].disabled) chapterControl.value = '0';
+      }
       const available = practicePool().length;
       const lengthControl = screen.querySelector('#practice-count');
       lengthControl.innerHTML = countOptions(available, Number(lengthControl.value));

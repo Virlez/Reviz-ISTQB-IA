@@ -55,6 +55,10 @@ test('le quiz filtre les nouvelles séries par source et par chapitre', () => {
     assert.deepEqual(new Set(series.map(question => question.chapter)), new Set(chapters.map(chapter => chapter.id)));
     assert.deepEqual(practiceQuestions(questions, 3, set), series.filter(question => question.chapter === 3));
   }
+  const gasq = practiceQuestions(questions, 0, 'gasq-en');
+  assert.deepEqual(gasq.map(question => [question.inspiration.question, question.objective]), [['10', '3.1.1'], ['19', '4.1.3']]);
+  assert.deepEqual(practiceQuestions(questions, 4, 'gasq-en'), gasq.slice(1));
+  assert.deepEqual(practiceQuestions(questions, 7, 'gasq-en'), []);
 });
 
 test('les exercices de métriques et les calculs ciblés proposent la calculatrice', () => {

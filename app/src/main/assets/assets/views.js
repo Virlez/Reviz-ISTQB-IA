@@ -193,6 +193,7 @@ export function practiceSetup(data, state, chapter) {
         <option value="">Toutes les questions</option>
         <option value="istqb-a">Exercices inspirés du jeu A ISTQB</option>
         <option value="astqb-v2">Exercices inspirés du jeu ASTQB</option>
+        <option value="gasq-en">Exercices inspirés de GASQ</option>
       </select>${icon('chevron', 18)}</div>
       <label class="control" for="practice-chapter">Chapitre</label>
       <div class="select-wrap"><select id="practice-chapter">
