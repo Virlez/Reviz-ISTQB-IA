@@ -5519,6 +5519,316 @@
         "set": "gasq-en",
         "question": "19"
       }
+    },
+    {
+      "id": 257,
+      "chapter": 1,
+      "objective": "1.1.6",
+      "level": "K2",
+      "points": 2,
+      "prompt": "Un réseau de bibliothèques doit conserver toutes ses données nominatives et traiter les demandes même pendant une coupure Internet. Il souhaite utiliser des GPU loués pour les entraînements ponctuels sur des données anonymisées. Quelles deux décisions répondent à ces contraintes ?",
+      "choices": [
+        "Héberger l’inférence localement et vérifier qu’elle peut utiliser les données nécessaires hors connexion.",
+        "Installer l’interface sur site et laisser chaque prédiction dépendre d’un service cloud.",
+        "Envoyer les données brutes sur un GPU cloud dédié, puis les anonymiser à la fin du traitement.",
+        "Anonymiser les données sur site avant de transférer le jeu autorisé vers le service d’entraînement cloud.",
+        "Stocker les entrées pendant la coupure et produire toutes les réponses après le rétablissement du réseau."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "L’inférence locale reste disponible pendant une coupure. L’entraînement ponctuel dans le cloud répond au besoin de capacité et utilise uniquement les données déjà anonymisées. Une interface locale ne suffit pas si elle dépend d’un service distant.",
+      "practiceOnly": true
+    },
+    {
+      "id": 258,
+      "chapter": 1,
+      "objective": "1.1.4",
+      "level": "K2",
+      "points": 3,
+      "prompt": "Un outil de catalogue reçoit une photo de produit et une consigne textuelle. Il crée un décor inédit autour du produit et rédige une description. Quelles trois affirmations expliquent correctement le fonctionnement ou les limites de cet outil ?",
+      "choices": [
+        "La génération du décor produit une nouvelle image à partir des entrées.",
+        "La description est une tâche de classification, car elle utilise une photo comme entrée.",
+        "Le traitement de texte et d’images fait intervenir plusieurs modalités.",
+        "Un visuel réaliste prouve que les caractéristiques citées dans le texte sont exactes.",
+        "La description générée peut attribuer au produit une caractéristique absente de la photo.",
+        "Une graine aléatoire fixe garantit que chaque détail généré provient du catalogue."
+      ],
+      "correct": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Créer une image et rédiger un texte sont deux tâches de génération. L’outil combine texte et image. La vraisemblance de la sortie n’établit pas sa fidélité au produit.",
+      "practiceOnly": true
+    },
+    {
+      "id": 259,
+      "chapter": 2,
+      "objective": "2.2.1",
+      "level": "K2",
+      "points": 2,
+      "prompt": "Pour accepter un système de tri de colis, l’équipe veut tester la robustesse sous faible éclairage et la reprise en main par un opérateur. Quels deux critères d’acceptation permettent un verdict mesurable ?",
+      "choices": [
+        "Le classificateur tient au moins 95 % de classements corrects sur le lot de référence éclairé à 100 lux.",
+        "La confiance du modèle paraît élevée lorsque l’entrepôt est sombre.",
+        "Sur un lot pris sous éclairage normal, la latence médiane du système est inférieure à 80 ms.",
+        "Lors d’une alerte simulée, l’opérateur peut suspendre le tri automatique en moins de 2 secondes.",
+        "Une commande de reprise est visible sur le tableau de bord de la machine."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Le premier critère fixe la perturbation, le jeu de référence et un seuil de justesse. Le second vérifie que l’action humaine devient effective dans le délai fixé. La seule présence d’une commande ne mesure pas son efficacité.",
+      "practiceOnly": true
+    },
+    {
+      "id": 260,
+      "chapter": 2,
+      "objective": "2.1.2",
+      "level": "K2",
+      "points": 3,
+      "prompt": "Un atelier utilise un modèle pour détecter un bourrage avant qu’une machine soit endommagée. La caméra peut être partiellement masquée et deux prises proches peuvent donner des alertes différentes. Quelles trois preuves renforcent le dossier de sûreté ?",
+      "choices": [
+        "Le rappel global dépasse celui d’un autre modèle, mesuré dans des conditions nominales.",
+        "Des essais répétés couvrent les cas limites d’occlusion associés au bourrage.",
+        "Le fabricant du modèle fournit une documentation décrivant ses meilleures performances.",
+        "Le mécanisme indépendant de mise en état sûr fonctionne quand l’entrée devient indisponible.",
+        "Les essais mesurent le délai disponible pour intervenir et vérifient que la reprise manuelle est effective.",
+        "La moyenne des scores de confiance remplace les essais de la chaîne de protection."
+      ],
+      "correct": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "Les répétitions couvrent la variabilité sur les cas critiques. La mise en état sûr protège contre la perte d’une entrée et le test de reprise confirme qu’une intervention reste possible dans le délai utile. Les résultats nominaux seuls laissent ces risques ouverts.",
+      "practiceOnly": true
+    },
+    {
+      "id": 261,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un filtre de dossiers détecte 48 dossiers réellement incomplets. Il signale aussi 12 dossiers complets et manque 32 dossiers incomplets. Pour être accepté, il lui faut une précision d’au moins 75 % et un rappel d’au moins 70 %. Quels deux constats sont justes ?",
+      "choices": [
+        "La précision vaut 60 % et manque le seuil.",
+        "Le rappel vaut 80 % et atteint le seuil.",
+        "La précision vaut 80 % et atteint le seuil.",
+        "Le rappel vaut 60 % et manque le seuil.",
+        "La précision vaut 75 % et atteint exactement le seuil."
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "La précision vaut 48 ÷ (48 + 12) = 80 %. Le rappel vaut 48 ÷ (48 + 32) = 60 %. Le filtre atteint le seuil de précision. Il lui manque 10 points de pourcentage de rappel.",
+      "practiceOnly": true,
+      "calculator": true
+    },
+    {
+      "id": 262,
+      "chapter": 3,
+      "objective": "3.3.1",
+      "level": "K3",
+      "points": 3,
+      "prompt": "Sur 200 prises de vue, 20 défauts doivent être signalés. Le modèle A repère 16 défauts et produit 24 fausses alertes. Le modèle B repère 12 défauts et produit 3 fausses alertes. Quelles trois comparaisons sont correctes ?",
+      "choices": [
+        "A a un rappel de 80 %, contre 60 % pour B.",
+        "A a une précision de 66,7 %, car il détecte plus de défauts que B.",
+        "B a une précision de 80 %, contre 40 % pour A.",
+        "B a une exactitude de 94,5 %, contre 86 % pour A.",
+        "Les deux modèles ont la même exactitude puisque le nombre de photos est identique.",
+        "B rate 3 défauts puisque son nombre de fausses alertes vaut 3."
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Le rappel divise par les 20 défauts réels. La précision vaut 16 ÷ 40 pour A et 12 ÷ 15 pour B. A classe correctement 16 + 156 photos, soit 86 %. B en classe correctement 12 + 177, soit 94,5 %. Les 3 fausses alertes de B sont des faux positifs. B manque 8 défauts.",
+      "practiceOnly": true,
+      "calculator": true
+    },
+    {
+      "id": 263,
+      "chapter": 4,
+      "objective": "4.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Avant la mise en service d’un assistant de musée, l’équipe de red teaming doit évaluer deux risques. Le système pourrait inventer les horaires d’une exposition et donner des consignes d’accès incompatibles avec les règles du musée. Quelles deux étapes rendent cet essai exploitable ?",
+      "choices": [
+        "Définir des scénarios incluant des demandes ambiguës, ainsi que les critères d’échec propres à chaque risque.",
+        "Évaluer surtout le style et la rapidité des réponses, qui résument les deux risques.",
+        "S’assurer que l’assistant donne une réponse identique sur tous les scénarios.",
+        "Écarter les échanges dont les réponses diffèrent entre deux exécutions.",
+        "Consigner chaque cas observé avec la version, l’échange et la règle ou la source de référence concernée."
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "Les critères permettent de juger les erreurs d’horaire et les consignes incompatibles indépendamment du style. Conserver la version, l’échange et la référence aide à diagnostiquer le problème puis à rejouer le test après correction.",
+      "practiceOnly": true
+    },
+    {
+      "id": 264,
+      "chapter": 4,
+      "objective": "4.1.3",
+      "level": "K2",
+      "points": 3,
+      "prompt": "Un assistant génère un planning d’ateliers. Plusieurs plannings peuvent convenir. Les salles ont des capacités différentes et aucune personne ne peut animer deux ateliers en même temps. Quelles trois dispositions forment un oracle de test adapté ?",
+      "choices": [
+        "Comparer chaque planning ligne à ligne à celui qu’une personne a produit la première fois.",
+        "Vérifier automatiquement que chaque salle peut accueillir le nombre de participants affectés.",
+        "Remplacer le contrôle des contraintes par un score moyen de lisibilité.",
+        "Contrôler l’absence de chevauchement entre les ateliers d’un même animateur.",
+        "Figer les disponibilités et la capacité des salles pour les cas de régression, puis exécuter plusieurs générations.",
+        "Considérer chaque planning inédit comme incorrect jusqu’à son ajout manuel à une liste."
+      ],
+      "correct": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "La capacité et l’absence de chevauchement sont des propriétés vérifiables pour chaque résultat. Fixer les données de référence et varier les générations permet d’éprouver ces propriétés sous des conditions comparables.",
+      "practiceOnly": true
+    },
+    {
+      "id": 265,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Le pipeline accepte un relevé si son taux d’humidité est une valeur numérique entre 0 et 100 inclus et si son identifiant de capteur contient exactement trois caractères. Quels deux relevés doivent être rejetés ?",
+      "choices": [
+        "Identifiant A10, taux numérique 0.",
+        "Identifiant B2, taux numérique 55.",
+        "Identifiant C30, taux numérique 100.",
+        "Identifiant D45, taux textuel « 90 ».",
+        "Identifiant E22, taux numérique 12,5."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "B2 viole la contrainte de longueur de l’identifiant. Le taux de D45 a un type texte, même si son contenu représente un nombre valide. Les bornes 0 et 100 sont incluses.",
+      "practiceOnly": true
+    },
+    {
+      "id": 266,
+      "chapter": 5,
+      "objective": "5.1.5",
+      "level": "K3",
+      "points": 3,
+      "prompt": "Un lot de quatre prêts doit avoir des identifiants uniques, une durée entière supérieure à zéro et une date de retour au plus tôt à la date d’emprunt. R1 porte l’identifiant A, la durée 4 et les dates du 10 au 14 juin. R2 porte B, 2,5 et les dates du 10 au 13. R3 porte B, 1 et les dates du 11 au 10. R4 porte C, 1 et les dates du 10 au 10. Quels trois constats sont justes ?",
+      "choices": [
+        "R2 viole la contrainte sur le type de la durée.",
+        "R4 viole l’ordre des dates, car le retour a lieu le jour même.",
+        "R2 et R3 révèlent un identifiant en double.",
+        "R1 et R4 révèlent un identifiant en double parce que les emprunts ont lieu à la même date.",
+        "R3 a un retour antérieur à l’emprunt.",
+        "L’identifiant B n’est pas en double, car les dates de R2 et R3 diffèrent."
+      ],
+      "correct": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "R2 contient une durée non entière. L’identifiant B est répété indépendamment des dates. Le 10 juin précède le 11 juin pour R3. La règle admet les dates égales, donc R4 la respecte.",
+      "practiceOnly": true
+    },
+    {
+      "id": 267,
+      "chapter": 6,
+      "objective": "6.1.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un moteur renvoie tous les documents pertinents, sans classement ni limite de résultats. Chaque document est soit public, soit interne. Filtrer réduit les résultats aux documents du type demandé. La recherche sans filtre renvoie A, B, C et D. Quels deux couples de résultats sont compatibles avec ces règles ?",
+      "choices": [
+        "Publics A et C · Internes B et D.",
+        "Publics A et B · Internes B et C.",
+        "Publics A, B et D · Internes C.",
+        "Publics B et D · Internes A et E.",
+        "Publics C · Internes A et B."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Les deux sous-ensembles doivent couvrir ensemble A, B, C et D, et rester disjoints. Un chevauchement, un élément absent ou un nouvel élément viole cette relation.",
+      "practiceOnly": true
+    },
+    {
+      "id": 268,
+      "chapter": 6,
+      "objective": "6.1.7",
+      "level": "K2",
+      "points": 3,
+      "prompt": "Les demandes d’assistance deviennent plus courtes après le lancement d’un canal mobile. Le modèle prédit leur catégorie. Les catégories réelles sont confirmées une semaine plus tard. Quelles trois propositions décrivent des vérifications ou des conclusions justifiées ?",
+      "choices": [
+        "Comparer la longueur des demandes récentes à sa distribution de référence permet d’examiner une dérive des entrées.",
+        "Si le nombre de prédictions par classe reste stable, les performances n’ont pas dérivé.",
+        "La variation des longueurs indique à elle seule une dérive de concept.",
+        "Comparer les prédictions archivées aux catégories confirmées permet un contrôle dynamique de performance.",
+        "Analyser le rappel par canal aide à localiser une baisse masquée dans la moyenne globale.",
+        "Assimiler les classes prédites aux classes réelles permet de mesurer immédiatement une baisse de rappel."
+      ],
+      "correct": [
+        0,
+        3,
+        4
+      ],
+      "explanation": "La longueur est observable avant l’arrivée des labels réels. Elle permet une comparaison statique des entrées. Les verdicts confirmés permettent ensuite de mesurer les performances dynamiquement. Ventiler le rappel par canal évite de masquer une baisse locale.",
+      "practiceOnly": true
+    },
+    {
+      "id": 269,
+      "chapter": 7,
+      "objective": "7.1.2",
+      "level": "K2",
+      "points": 2,
+      "prompt": "Un moteur de recommandation lance un déploiement canari. Le candidat traite une petite part du trafic. Quelles deux observations permettent de vérifier que le déploiement et son retour arrière fonctionnent comme prévu ?",
+      "choices": [
+        "Le candidat calcule en parallèle, mais aucun utilisateur ne reçoit ses recommandations.",
+        "Les mesures par version confirment que seule la part prévue des utilisateurs reçoit les résultats du candidat.",
+        "Le score d’entraînement du candidat est meilleur que celui de la version stable.",
+        "En simulant le dépassement d’un seuil de qualité, la part candidate revient à zéro et le service stable traite les demandes.",
+        "Les mesures de qualité ne distinguent pas les versions, pour conserver une seule courbe de suivi."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Le canari sert réellement le candidat à une part définie du trafic. Le contrôle par version vérifie cette exposition. L’essai du retour arrière valide la réaction à l’alerte et le rétablissement du service stable.",
+      "practiceOnly": true
+    },
+    {
+      "id": 270,
+      "chapter": 7,
+      "objective": "7.1.1",
+      "level": "K2",
+      "points": 3,
+      "prompt": "Un modèle validé au laboratoire est converti dans un format utilisé sur de petites machines. La conversion réduit la précision numérique. Quelles trois vérifications ciblent les risques de ce changement avant l’utilisation sur le terrain ?",
+      "choices": [
+        "Comparer les sorties des deux artefacts sur les mêmes entrées avec des tolérances convenues.",
+        "Se fier au score du modèle d’origine puisque les données d’entraînement n’ont pas changé.",
+        "Contrôler les métriques métier sur des cas proches des seuils de décision.",
+        "Mesurer la mémoire utilisée et la latence sur des machines représentatives de la cible.",
+        "Comparer uniquement les tailles de fichiers pour établir que les prédictions sont équivalentes.",
+        "Utiliser les mesures de latence du laboratoire à la place des mesures sur le matériel cible."
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Les comparaisons dos-à-dos détectent les écarts de conversion. Les cas proches des seuils révèlent les décisions qui changent à cause de petits écarts. Les essais sur la cible mesurent l’utilisation de la mémoire et le temps de réponse dans les conditions prévues.",
+      "practiceOnly": true
     }
   ]
 }

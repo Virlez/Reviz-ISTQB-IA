@@ -1,7 +1,7 @@
 import { icon } from './icons.js';
 import { mountCalculator } from './calculator.js';
 import { selectConfusionMetric } from './study-visuals.js';
-import { shuffle, practiceQuestions, mockQuestions, makeSession, isCorrect, scoreSession } from './engine.js';
+import { shuffle, practiceQuestions, drawPracticeQuestions, mockQuestions, makeSession, isCorrect, scoreSession } from './engine.js';
 import {
   navigation, dashboard, fiches, fiche, filterChapters, fichesResults, countOptions, practiceSetup,
   mockSetup, examMetrics, sessionView, resultView, correctionList, progressView,
@@ -249,10 +249,10 @@ function run(data, state) {
     render({resetScroll: true, focus: 'screen'});
   }
 
-  function practicePool() {
+  function practicePool(points) {
     const chapter = Number(screen.querySelector('#practice-chapter').value);
     const set = screen.querySelector('#practice-set').value;
-    return practiceQuestions(data.questions, chapter, set);
+    return practiceQuestions(data.questions, chapter, set, points);
   }
 
   document.addEventListener('click', event => {
@@ -280,7 +280,8 @@ function run(data, state) {
       }
       case 'start-practice': {
         const count = Number(screen.querySelector('#practice-count').value);
-        start('entrainement', shuffle(practicePool()).slice(0, count));
+        const points = Number(screen.querySelector('#practice-points').value);
+        start('entrainement', drawPracticeQuestions(practicePool(points), count));
         break;
       }
       case 'start-mock': {
@@ -348,7 +349,7 @@ function run(data, state) {
 
   screen.addEventListener('change', event => {
     const input = event.target;
-    if (input.id === 'practice-chapter' || input.id === 'practice-set') {
+    if (['practice-chapter', 'practice-set', 'practice-points'].includes(input.id)) {
       if (input.id === 'practice-set') {
         const chapterControl = screen.querySelector('#practice-chapter');
         const series = practiceQuestions(data.questions, 0, input.value);
@@ -358,7 +359,15 @@ function run(data, state) {
         }
         if (chapterControl.selectedOptions[0].disabled) chapterControl.value = '0';
       }
-      const available = practicePool().length;
+      const pointsControl = screen.querySelector('#practice-points');
+      if (input !== pointsControl) {
+        const availablePoints = new Set(practicePool().map(question => question.points));
+        for (const option of pointsControl.options) {
+          option.disabled = option.value !== '0' && !availablePoints.has(Number(option.value));
+        }
+        if (pointsControl.selectedOptions[0].disabled) pointsControl.value = '0';
+      }
+      const available = practicePool(Number(pointsControl.value)).length;
       const lengthControl = screen.querySelector('#practice-count');
       lengthControl.innerHTML = countOptions(available, Number(lengthControl.value));
       lengthControl.disabled = available === 0;

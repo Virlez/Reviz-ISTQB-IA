@@ -12,6 +12,7 @@ export const navigation = [
 const characters = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
 const escape = value => String(value).replace(/[&<>"']/g, character => characters[character]);
 const plural = (number, singular, multiple = singular + 's') => number === 1 ? singular : multiple;
+const formatPoints = (points, total) => `${points}/${total} ${plural(total, 'point')}`;
 const tile = (symbol, tone) => `<span class="tile ${tone}">${icon(symbol)}</span>`;
 const revisionCount = chapters => chapters.reduce((total, chapter) => total + chapter.revisionCards.length, 0);
 
@@ -183,7 +184,8 @@ export function countOptions(available, selected = 10) {
 }
 
 export function practiceSetup(data, state, chapter) {
-  const available = practiceQuestions(data.questions, chapter).length;
+  const pool = practiceQuestions(data.questions, chapter);
+  const availablePoints = new Set(pool.map(question => question.points));
   return page('Entraînement', 'Quiz corrigé', 'Valide chaque réponse pour découvrir le raisonnement et la section du syllabus à revoir.', `<div class="stack">
     ${resumeCard(state.entrainement, 'entrainement')}
     <section class="card study-card">
@@ -200,8 +202,13 @@ export function practiceSetup(data, state, chapter) {
         <option value="0">Tous les chapitres</option>
         ${data.chapters.map(item => `<option value="${item.id}"${chapter === item.id ? ' selected' : ''}>${item.id}. ${escape(item.short)}</option>`).join('')}
       </select>${icon('chevron', 18)}</div>
+      <label class="control" for="practice-points">Barème</label>
+      <div class="select-wrap"><select id="practice-points">
+        <option value="0">Mélanger les barèmes</option>
+        ${[1, 2, 3].map(points => `<option value="${points}"${availablePoints.has(points) ? '' : ' disabled'}>${points} ${plural(points, 'point')}</option>`).join('')}
+      </select>${icon('chevron', 18)}</div>
       <label class="control" for="practice-count">Nombre de questions</label>
-      <div class="select-wrap"><select id="practice-count">${countOptions(available)}</select>${icon('chevron', 18)}</div>
+      <div class="select-wrap"><select id="practice-count">${countOptions(pool.length)}</select>${icon('chevron', 18)}</div>
       <div class="button-group"><button class="button ${state.entrainement && !state.entrainement.finished ? 'secondary' : 'primary'}" data-action="start-practice">${icon('bolt', 18)}Démarrer le quiz</button></div>
     </section>
   </div>`);
@@ -227,7 +234,7 @@ function choice(question, originalIndex, position, selected, checked) {
   const kind = question.correct.length === 1 ? 'radio' : 'checkbox';
   return `<label class="choice ${status}">
     <input type="${kind}" name="answer" value="${originalIndex}"${isSelected ? ' checked' : ''}${checked ? ' disabled' : ''}>
-    <span class="letter" aria-hidden="true">${'ABCDE'[position]}</span>
+    <span class="letter" aria-hidden="true">${'ABCDEF'[position]}</span>
     <span class="choice-text">${escape(question.choices[originalIndex])}</span>
     ${status === 'good' ? icon('check', 17) : status === 'wrong' ? icon('cross', 17) : ''}
   </label>`;
@@ -254,11 +261,11 @@ export function sessionView(session, mode, questionsById, mapOpen) {
       <h1>${escape(question.prompt)}</h1>
       ${question.calculator ? `<div class="question-tools"><button class="button quiet compact calculator-trigger" type="button" data-action="open-calculator" aria-haspopup="dialog" aria-controls="calculator">${icon('calculator', 18)} Calculatrice</button></div>` : ''}
       <fieldset>
-        <legend>${question.correct.length === 1 ? 'Sélectionne une réponse.' : 'Sélectionne deux réponses.'}</legend>
+        <legend>Sélectionne ${['', 'une réponse', 'deux réponses', 'trois réponses'][question.correct.length]}.</legend>
         <div class="choices">${entry.order.map((index, position) => choice(question, index, position, selected, checked)).join('')}</div>
       </fieldset>
       ${checked ? `<div class="feedback" tabindex="-1" id="feedback">
-        <h2 class="${right ? 'correct' : 'incorrect'}">${icon(right ? 'circleCheck' : 'cross', 18)} ${right ? 'Bonne réponse' : 'Réponse incorrecte'}</h2>
+        <h2 class="${right ? 'correct' : 'incorrect'}">${icon(right ? 'circleCheck' : 'cross', 18)} ${right ? 'Bonne réponse' : 'Réponse incorrecte'} · ${formatPoints(right ? question.points : 0, question.points)}</h2>
         <p>${escape(question.explanation)}</p>
         <a class="text-link" href="#fiche/${question.chapter}">Revoir la fiche · § ${question.objective}</a>
       </div>` : ''}
@@ -291,8 +298,8 @@ export function resultView(session, mode, data, questionsById, onlyMistakes) {
   return page(mock ? 'Examen blanc' : 'Entraînement', 'Ton bilan', session.expired ? 'Le temps est écoulé. Tes réponses ont été enregistrées.' : '', `<div class="stack">
     <section class="card result-card">
       <h2>${verdict}</h2>
-      <p class="score">${mock ? `${score.points}/${score.total} points` : `${score.correct}/${session.entries.length}`}</p>
-      <p class="muted">${score.correct} ${plural(score.correct, 'bonne réponse')}${unanswered ? ` · ${unanswered} ${plural(unanswered, 'question incomplète')}` : ''}${mock ? ` · Seuil à ${data.exam.passing} points` : ''}</p>
+      <p class="score">${formatPoints(score.points, score.total)}</p>
+      <p class="muted">${score.correct} ${plural(score.correct, 'bonne réponse')} sur ${session.entries.length}${unanswered ? ` · ${unanswered} ${plural(unanswered, 'question incomplète')}` : ''}${mock ? ` · Seuil à ${data.exam.passing} points` : ''}</p>
       <div class="button-group">
         ${missed ? `<button class="button primary" data-action="retry-missed">${icon('bolt', 18)}Revoir mes erreurs</button>` : ''}
         <a class="button secondary" href="#${mode}">${mock ? 'Préparer un autre examen' : 'Composer un autre quiz'}</a>
@@ -334,7 +341,7 @@ export function progressView(data, state) {
     const mock = item.mode === 'examen';
     const date = new Intl.DateTimeFormat('fr-FR', {dateStyle: 'medium'}).format(item.date);
     return `<div class="history-item"><span>${mock ? 'Examen blanc' : 'Quiz corrigé'}<br><small class="muted">${date}</small></span>
-      <strong>${mock ? `${item.points}/${item.total} points` : `${item.correct}/${item.count}`}</strong></div>`;
+      <strong>${formatPoints(item.points, item.total)}</strong></div>`;
   }).join('');
   return page('Suivi local', 'Ma progression', '', `<div class="stack">
     <section class="card study-card"><h2>Ton parcours</h2>

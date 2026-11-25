@@ -7,16 +7,27 @@ export function shuffle(items, random = Math.random) {
   return result;
 }
 
-export function practiceQuestions(questions, chapter, set) {
+export function practiceQuestions(questions, chapter, set, points) {
   return questions.filter(question => (!chapter || question.chapter === chapter) &&
-    (!set || question.inspiration?.set === set));
+    (!set || question.inspiration?.set === set) && (!points || question.points === points));
+}
+
+export function drawPracticeQuestions(pool, count, random = Math.random) {
+  const firstByPoints = new Map();
+  const extras = [];
+  for (const question of shuffle(pool, random)) {
+    if (firstByPoints.has(question.points)) extras.push(question);
+    else firstByPoints.set(question.points, question);
+  }
+  return shuffle([...firstByPoints.values(), ...extras].slice(0, count), random);
 }
 
 export function mockQuestions(questions, distribution) {
+  const examPool = questions.filter(question => !question.practiceOnly);
   const selected = distribution.flatMap(([k2, k3], index) => {
     const chapter = index + 1;
     return [['K2', k2], ['K3', k3]].flatMap(([level, count]) => {
-      const pool = shuffle(questions.filter(question => question.chapter === chapter && question.level === level));
+      const pool = shuffle(examPool.filter(question => question.chapter === chapter && question.level === level));
       const firstByObjective = new Map();
       const extras = [];
       for (const question of pool) {

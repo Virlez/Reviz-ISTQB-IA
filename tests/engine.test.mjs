@@ -5,7 +5,7 @@ import { test } from 'node:test';
 const assets = new URL('../app/src/main/assets/', import.meta.url);
 const { chapters, exam, questions } = JSON.parse(readFileSync(new URL('study-content.json', assets), 'utf8'));
 const source = readFileSync(new URL('assets/engine.js', assets), 'utf8');
-const { isCorrect, makeSession, practiceQuestions, mockQuestions, scoreSession } = await import('data:text/javascript,' + encodeURIComponent(source));
+const { isCorrect, makeSession, practiceQuestions, drawPracticeQuestions, mockQuestions, scoreSession } = await import('data:text/javascript,' + encodeURIComponent(source));
 const byId = new Map(questions.map(question => [question.id, question]));
 
 // Objectifs examinables du syllabus CT-AI v2.0, hors exercices pratiques.
@@ -28,8 +28,8 @@ test('chaque question est rattachée à une fiche et a un corrigé valide', () =
     assert.ok(chapters.some(chapter => chapter.id === question.chapter));
     assert.equal(question.objective.split('.')[0], String(question.chapter));
     assert.ok(question.explanation.trim());
-    assert.ok([1, 2].includes(question.correct.length));
-    assert.equal(question.choices.length, question.correct.length === 1 ? 4 : 5);
+    assert.ok([1, 2, 3].includes(question.correct.length));
+    assert.equal(question.choices.length, question.correct.length + 3);
     assert.equal(new Set(question.choices).size, question.choices.length);
     assert.equal(new Set(question.correct).size, question.correct.length);
     assert.ok(question.correct.every(index => Number.isInteger(index) && index >= 0 && index < question.choices.length));
@@ -38,10 +38,15 @@ test('chaque question est rattachée à une fiche et a un corrigé valide', () =
 
 test('la banque couvre tous les objectifs examinables avec leur niveau cognitif', () => {
   assert.deepEqual(new Set(questions.map(question => question.objective)), new Set(syllabusObjectives));
-  for (const {id, objective, level, points} of questions) {
+  for (const {id, objective, level, points, practiceOnly, correct} of questions) {
     const application = applicationObjectives.has(objective);
     assert.equal(level, application ? 'K3' : 'K2', `Niveau de la question ${id}`);
-    assert.equal(points, application ? 2 : 1, `Barème de la question ${id}`);
+    if (practiceOnly) {
+      assert.ok([2, 3].includes(points), `Barème du quiz ${id}`);
+      assert.equal(points, correct.length, `Nombre de réponses attendues pour la question ${id}`);
+    } else {
+      assert.equal(points, application ? 2 : 1, `Barème de l’examen ${id}`);
+    }
   }
 });
 
@@ -59,6 +64,24 @@ test('le quiz filtre les nouvelles séries par source et par chapitre', () => {
   assert.deepEqual(gasq.map(question => [question.inspiration.question, question.objective]), [['10', '3.1.1'], ['19', '4.1.3']]);
   assert.deepEqual(practiceQuestions(questions, 4, 'gasq-en'), gasq.slice(1));
   assert.deepEqual(practiceQuestions(questions, 7, 'gasq-en'), []);
+});
+
+test('chaque quiz court peut mélanger les trois barèmes dans chaque chapitre', () => {
+  for (const chapter of chapters) {
+    const pool = practiceQuestions(questions, chapter.id);
+    const selection = drawPracticeQuestions(pool, 5, () => 0.4);
+    assert.equal(selection.length, 5);
+    assert.equal(new Set(selection.map(question => question.id)).size, 5);
+    assert.deepEqual(new Set(selection.map(question => question.points)), new Set([1, 2, 3]));
+    for (const points of [2, 3]) {
+      const targeted = practiceQuestions(questions, chapter.id, '', points);
+      assert.ok(targeted.some(question => question.practiceOnly));
+      assert.deepEqual(targeted, pool.filter(question => question.points === points));
+    }
+  }
+  const gasq = practiceQuestions(questions, 0, 'gasq-en');
+  assert.equal(drawPracticeQuestions(gasq, 5).length, 2);
+  assert.deepEqual(practiceQuestions(questions, 0, 'gasq-en', 3), []);
 });
 
 test('les exercices de métriques et les calculs ciblés proposent la calculatrice', () => {
@@ -87,6 +110,7 @@ test('un examen tire 40 questions distinctes et respecte les 44 points du barèm
   for (let attempt = 0; attempt < 20; attempt++) {
     const selection = mockQuestions(questions, exam.distribution);
     assert.equal(selection.length, 40);
+    assert.ok(selection.every(question => !question.practiceOnly));
     assert.equal(new Set(selection.map(question => question.id)).size, 40);
     assert.equal(selection.reduce((total, question) => total + question.points, 0), 44);
     for (const [index, [k2, k3]] of exam.distribution.entries()) {
@@ -94,6 +118,19 @@ test('un examen tire 40 questions distinctes et respecte les 44 points du barèm
       assert.equal(selection.filter(question => question.chapter === index + 1 && question.level === 'K3').length, k3);
     }
   }
+});
+
+test('une question à trois points exige toutes les réponses attendues', () => {
+  const question = questions.find(item => item.points === 3);
+  const [first, second, third] = question.correct;
+  const wrong = question.choices.findIndex((_, index) => !question.correct.includes(index));
+  const session = makeSession([question]);
+  session.responses[question.id] = [first, second];
+  assert.deepEqual(scoreSession(session, byId), {correct: 0, answered: 0, points: 0, total: 3});
+  session.responses[question.id] = [first, second, wrong];
+  assert.deepEqual(scoreSession(session, byId), {correct: 0, answered: 1, points: 0, total: 3});
+  session.responses[question.id] = [third, first, second];
+  assert.deepEqual(scoreSession(session, byId), {correct: 1, answered: 1, points: 3, total: 3});
 });
 
 test('les réponses multiples sont corrigées indépendamment de l’ordre des choix', () => {
