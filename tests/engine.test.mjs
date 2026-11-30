@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { shuffle, isCorrect, makeSession, practiceQuestions, drawPracticeQuestions, mockQuestions, scoreSession } from '../app/src/main/assets/assets/engine.js';
 
 const assets = new URL('../app/src/main/assets/', import.meta.url);
 const { chapters, exam, questions } = JSON.parse(readFileSync(new URL('study-content.json', assets), 'utf8'));
-const source = readFileSync(new URL('assets/engine.js', assets), 'utf8');
-const { isCorrect, makeSession, practiceQuestions, drawPracticeQuestions, mockQuestions, scoreSession } = await import('data:text/javascript,' + encodeURIComponent(source));
 const byId = new Map(questions.map(question => [question.id, question]));
 
 // Objectifs examinables du syllabus CT-AI v2.0, hors exercices pratiques.
@@ -120,11 +119,28 @@ test('un examen tire 40 questions distinctes et respecte les 44 points du barèm
   }
 });
 
+test('le tirage mélange une copie et privilégie les objectifs distincts avant de compléter', t => {
+  const original = ['a', 'b', 'c', 'd'];
+  assert.deepEqual(shuffle(original, () => 0.6), ['a', 'd', 'b', 'c']);
+  assert.deepEqual(original, ['a', 'b', 'c', 'd']);
+
+  t.mock.method(Math, 'random', () => 0.99);
+  const pool = ['1.1.1', '1.1.1', '1.1.2'].map((objective, index) =>
+    ({id: index + 1, chapter: 1, level: 'K2', objective}));
+  assert.deepEqual(mockQuestions(pool, [[2, 0]]).map(({id}) => id), [1, 3]);
+  assert.deepEqual(mockQuestions(pool, [[3, 0]]).map(({id}) => id), [1, 3, 2]);
+});
+
 test('une question à trois points exige toutes les réponses attendues', () => {
   const question = questions.find(item => item.points === 3);
   const [first, second, third] = question.correct;
   const wrong = question.choices.findIndex((_, index) => !question.correct.includes(index));
-  const session = makeSession([question]);
+  const session = makeSession([question], null, 10_000);
+  assert.deepEqual([...session.entries[0].order].sort(), [0, 1, 2, 3, 4, 5]);
+  assert.equal(session.finished, false);
+  assert.equal(session.deadline, null);
+  assert.deepEqual(scoreSession(session, byId), {correct: 0, answered: 0, points: 0, total: 3});
+  assert.equal(isCorrect(question, [first, second, third, wrong]), false);
   session.responses[question.id] = [first, second];
   assert.deepEqual(scoreSession(session, byId), {correct: 0, answered: 0, points: 0, total: 3});
   session.responses[question.id] = [first, second, wrong];
