@@ -35,6 +35,8 @@ function run(data, state) {
   const chaptersById = new Map(data.chapters.map(chapter => [chapter.id, chapter]));
   const calculator = mountCalculator(document.querySelector('#calculator'));
   const calculatorClock = document.querySelector('#calculator-clock');
+  const nativeQuiz = window.RevizQuiz;
+  let nativeQuizOpen = false;
   let search = '';
   let mapOpen = false;
   let onlyMistakes = false;
@@ -59,6 +61,12 @@ function run(data, state) {
   function go(view, argument) {
     const href = '#' + view + (argument ? '/' + argument : '');
     if (location.hash !== href) location.hash = href;
+  }
+
+  function openNativeQuiz(chapter, showSession) {
+    if (nativeQuizOpen) return;
+    nativeQuizOpen = true;
+    nativeQuiz.open(Number(chapter) || 0, showSession);
   }
 
   function activeMode({view, argument} = currentRoute()) {
@@ -94,6 +102,11 @@ function run(data, state) {
     const mode = activeMode(route);
     const session = state[mode];
     const chapter = chaptersById.get(Number(route.argument));
+    if (nativeQuiz && (route.view === 'entrainement' || mode === 'entrainement')) {
+      go('accueil');
+      openNativeQuiz(chapter?.id, mode === 'entrainement');
+      return;
+    }
     let html;
     switch (route.view) {
       case 'accueil': html = dashboard(data, state); break;
@@ -187,6 +200,7 @@ function run(data, state) {
   }
 
   function expireExam() {
+    if (nativeQuizOpen) return false;
     const session = state.examen;
     if (session && !session.finished && session.deadline <= Date.now()) {
       finish('examen', true);
@@ -256,6 +270,16 @@ function run(data, state) {
   }
 
   document.addEventListener('click', event => {
+    if (nativeQuiz) {
+      const href = event.target.closest('a')?.getAttribute('href') || '';
+      const setup = /^#entrainement(?:\/(\d+))?$/.exec(href);
+      const showSession = href === '#session/entrainement' || href === '#bilan/entrainement';
+      if (setup || showSession) {
+        event.preventDefault();
+        openNativeQuiz(setup?.[1], showSession);
+        return;
+      }
+    }
     const button = event.target.closest('button[data-action]');
     if (!button || button.disabled) return;
     const action = button.dataset.action;
@@ -329,7 +353,11 @@ function run(data, state) {
         if (!session?.finished) break;
         const missed = session.entries.map(({id}) => questionsById.get(id))
           .filter(question => !isCorrect(question, session.responses[question.id] || []));
-        if (missed.length) start('entrainement', shuffle(missed));
+        if (missed.length && nativeQuiz) {
+          if (nativeQuizOpen) break;
+          nativeQuizOpen = true;
+          nativeQuiz.retry(JSON.stringify(missed.map(question => question.id)));
+        } else if (missed.length) start('entrainement', shuffle(missed));
         break;
       }
     }
@@ -392,6 +420,16 @@ function run(data, state) {
 
   backButton.innerHTML = icon('back', 23);
   window.revizBack = back;
+  window.revizResumeAfterQuiz = chapter => {
+    nativeQuizOpen = false;
+    try {
+      Object.assign(state, JSON.parse(database.load()));
+    } catch (error) {
+      console.error(error);
+    }
+    if (chapter) go('fiche', chapter);
+    if (!expireExam()) render();
+  };
   window.addEventListener('hashchange', () => {
     calculator.close();
     calculator.reset();

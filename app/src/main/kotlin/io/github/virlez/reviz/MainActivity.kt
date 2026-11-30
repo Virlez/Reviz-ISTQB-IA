@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.WindowInsets
+import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -21,6 +22,7 @@ import kotlin.math.roundToInt
 class MainActivity : Activity() {
     private lateinit var webView: WebView
     private lateinit var database: StudyDatabase
+    private var quizOpen = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,6 +51,7 @@ class MainActivity : Activity() {
         settings.textZoom = if (fontScale <= 1f) 100 else (fontScale * 100).roundToInt()
         database = StudyDatabase(this)
         webView.addJavascriptInterface(database, "RevizDatabase")
+        webView.addJavascriptInterface(QuizBridge(), "RevizQuiz")
         webView.webViewClient = LocalContentClient()
 
         frame.addView(webView, FrameLayout.LayoutParams(
@@ -74,10 +77,39 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         (webView.parent as? FrameLayout)?.removeView(webView)
+        webView.removeJavascriptInterface("RevizQuiz")
         webView.removeJavascriptInterface("RevizDatabase")
         webView.destroy()
         database.close()
         super.onDestroy()
+    }
+
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != QUIZ_REQUEST) return
+        quizOpen = false
+        val chapter = data?.getIntExtra(QuizActivity.CHAPTER, 0) ?: 0
+        webView.evaluateJavascript("window.revizResumeAfterQuiz?.($chapter)", null)
+    }
+
+    private inner class QuizBridge {
+        @JavascriptInterface
+        fun open(chapter: Int, showSession: Boolean) = openQuiz(chapter, showSession, null)
+
+        @JavascriptInterface
+        fun retry(questionIds: String) = openQuiz(0, false, questionIds)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun openQuiz(chapter: Int, showSession: Boolean, questionIds: String?) = runOnUiThread {
+        if (quizOpen || isFinishing || isDestroyed) return@runOnUiThread
+        quizOpen = true
+        startActivityForResult(Intent(this, QuizActivity::class.java).apply {
+            putExtra(QuizActivity.CHAPTER, chapter)
+            putExtra(QuizActivity.SHOW_SESSION, showSession)
+            putExtra(QuizActivity.RETRY_IDS, questionIds)
+        }, QUIZ_REQUEST)
     }
 
     private inner class LocalContentClient : WebViewClient() {
@@ -116,6 +148,7 @@ class MainActivity : Activity() {
     }
 
     private companion object {
+        const val QUIZ_REQUEST = 21
         const val ASSET_HOST = "appassets.androidplatform.net"
         const val ASSET_PREFIX = "/assets/"
         const val START_PAGE = "https://${ASSET_HOST}${ASSET_PREFIX}index.html"

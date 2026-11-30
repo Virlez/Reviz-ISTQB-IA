@@ -8,6 +8,13 @@ import android.view.ViewGroup;
 import android.webkit.WebView;
 
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.BySelector;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.UiScrollable;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
 
 import org.junit.After;
 import org.junit.Test;
@@ -17,11 +24,13 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 public class RevisionJourneyTest {
     private final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+    private final UiDevice device = UiDevice.getInstance(instrumentation);
     private Activity activity;
     private WebView web;
 
@@ -32,38 +41,51 @@ public class RevisionJourneyTest {
         activity = null;
     }
 
-    @Test public void gradesAWeightedQuizAndRestoresItInARealWebView() throws Exception {
+    @Test public void opensTheNativeQuizGradesItAndRestoresItAfterRelaunch() throws Exception {
         instrumentation.getTargetContext().deleteDatabase("reviz.db");
         launch();
         await("location.origin === 'https://appassets.androidplatform.net' && !!window.RevizDatabase "
                 + "&& document.querySelector('#screen').textContent.includes('270 questions')");
         click("a[href='#entrainement']");
-        await("!!document.querySelector('#practice-chapter')");
-        select("practice-chapter", "3");
-        select("practice-points", "3");
-        click("[data-action='start-practice']");
-        await("document.querySelector('legend')?.textContent.includes('trois réponses')");
-        click("[data-action='open-calculator']");
-        await("document.querySelector('#calculator').open");
-        instrumentation.runOnMainSync(activity::onBackPressed);
-        await("!document.querySelector('#calculator').open && location.hash === '#session/entrainement'");
-        click("input[name='answer'][value='0']");
+        nativeElement(By.text("Composer un quiz"));
+        nativeElement(By.text("Tous les chapitres")).click();
+        nativeElement(By.text("3. Machine learning")).click();
+        nativeElement(By.text("Mélanger les barèmes")).click();
+        nativeElement(By.text("3 points")).click();
+        nativeElement(By.text("Démarrer le quiz")).click();
+        nativeElement(By.text("Sélectionne trois réponses."));
+        nativeElement(By.text("Calculatrice")).click();
+        for (String key : new String[]{"1", "8", "÷", "3", "0", "="}) {
+            nativeElement(By.text(key)).click();
+        }
+        nativeElement(By.text("0,6"));
+        device.pressBack();
+
+        answer("A a un rappel de 80 %");
         await("JSON.parse(RevizDatabase.load()).entrainement.responses[262]?.includes(0)");
+        device.pressBack();
+        nativeElement(By.text("Session en cours"));
+        device.pressBack();
+        await("document.querySelector('#screen').textContent.includes('270 questions')");
         close();
 
         launch();
         await("!!document.querySelector('a[href=\"#entrainement\"]')");
         click("a[href='#entrainement']");
-        await("!!document.querySelector('a[href=\"#session/entrainement\"]')");
-        click("a[href='#session/entrainement']");
-        await("document.querySelector(\"input[name='answer'][value='0']\")?.checked");
-        click("input[name='answer'][value='2']");
-        await("document.querySelector(\"[data-action='check-answer']\").disabled");
-        click("input[name='answer'][value='3']");
-        click("[data-action='check-answer']");
-        await("document.querySelector('#feedback')?.textContent.includes('3/3 points')");
-        click("[data-action='next-question']");
-        await("document.querySelector('.score')?.textContent === '3/3 points'");
+        nativeElement(By.text("Reprendre")).click();
+        nativeElement(By.text("Sélectionne trois réponses."));
+        answer("B a une précision de 80 %");
+        await("JSON.parse(RevizDatabase.load()).entrainement.responses[262]?.includes(2)");
+        answer("B a une exactitude de 94,5 %");
+        nativeElement(By.text("Valider la réponse").enabled(true)).click();
+        nativeElement(By.text("Voir le bilan")).click();
+        nativeElement(By.text("3/3 points"));
+        device.pressBack();
+        nativeElement(By.text("Composer un quiz"));
+        device.pressBack();
+        await("JSON.parse(RevizDatabase.load()).history[0]?.points === 3");
+        click("a[href='#progression']");
+        await("document.querySelector('.history-item')?.textContent.includes('3/3 points')");
     }
 
     @Test public void submitsTheOfficialExamAndRecordsItsScore() throws Exception {
@@ -100,11 +122,18 @@ public class RevisionJourneyTest {
                 + org.json.JSONObject.quote(selector) + "); if (!element) return false; element.click(); return true; })()"));
     }
 
-    private void select(String id, String value) throws InterruptedException {
-        assertEquals("true", evaluate("(() => { const element = document.getElementById('"
-                + id + "'); element.value = '" + value
-                + "'; element.dispatchEvent(new Event('change', {bubbles:true})); return element.value === '"
-                + value + "'; })()"));
+    private UiObject2 nativeElement(BySelector selector) {
+        UiObject2 element = device.wait(Until.findObject(selector), 8_000);
+        assertNotNull("Élément Compose absent " + selector, element);
+        return element;
+    }
+
+    private void answer(String label) throws Exception {
+        BySelector selector = By.textContains(label);
+        if (!device.hasObject(selector)) {
+            new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(label));
+        }
+        nativeElement(selector).click();
     }
 
     private void await(String expression) throws InterruptedException {

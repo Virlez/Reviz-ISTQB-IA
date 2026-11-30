@@ -4,12 +4,12 @@ La stratégie privilégie les tests rapides et réserve deux parcours critiques 
 
 | Risque | Niveau | Comportement attendu |
 | --- | --- | --- |
-| Calcul ou score erroné | Composant | Priorités de calcul, décimales, division et pourcentages. Une sélection incomplète, exacte ou erronée produit le score attendu. |
+| Calcul ou score erroné | Composant | Priorités de calcul, décimales, division et pourcentages en JavaScript et Kotlin. Une sélection incomplète, exacte ou erronée produit le score attendu. |
 | Tirage incompatible avec le CT-AI v2.0 | Composant | Les quiz mixtes incluent les barèmes disponibles. L’examen tire 40 questions distinctes pour 44 points selon la répartition du syllabus. |
-| Perte d’une session ou d’un historique | Intégration de composants | SQLite native importe le contenu sur une installation neuve et depuis les schémas 1 à 6. Un état invalide est refusé et la dernière sauvegarde est relue à la réouverture. |
+| Perte d’une session ou d’un historique | Intégration de composants | SQLite native importe le contenu sur une installation neuve et depuis les schémas 1 à 6. Un état invalide est refusé et la dernière sauvegarde est relue à la réouverture. Le quiz Compose reprend une session WebView et ajoute son score au même historique SQLite. |
 | Écart entre le moteur et l’interface | Intégration de composants | Les scripts de l’application pilotent le DOM avec un pont simulé. Le quiz à trois points reprend une sélection partielle. L’examen expiré ferme la calculatrice et n’enregistre qu’un résultat. |
 | Chargement distant ou contrat WebView rompu | Intégration système | L’activité sert les ressources locales, expose les trois méthodes du pont et remet uniquement les liens HTTPS de premier niveau au navigateur système. Le test intercepte l’intention Android. |
-| Un candidat ne peut plus réviser ou rendre son examen | Système et scénarios d’acceptation automatisés | L’APK ouvre sa WebView réelle, reprend un quiz sauvegardé et affiche 3/3. La simulation se rend sur 44 points et enregistre son résultat. |
+| Un candidat ne peut plus réviser ou rendre son examen | Système et scénarios d’acceptation automatisés | L’APK ouvre un quiz Compose depuis l’accueil, vérifie la division, reprend une sélection sauvegardée et affiche 3/3. La simulation WebView se rend sur 44 points et enregistre son résultat. |
 
 Les partitions d’équivalence distinguent réponses exactes, incorrectes et incomplètes, ainsi que snapshots JSON valides et invalides. L’analyse des valeurs limites couvre notamment le passage de deux à trois réponses, la fin du temps imparti et les expressions invalides. Les tests de transition d’état vérifient le démarrage, la reprise et la clôture d’une session.
 

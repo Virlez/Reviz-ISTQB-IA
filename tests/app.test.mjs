@@ -13,7 +13,7 @@ const script = ['icons', 'engine', 'calculator', 'study-visuals', 'views', 'app'
     .replace(/^import\s[\s\S]*?;\n/gm, '').replace(/^export /gm, '')
 ).join('\n');
 
-function studyApp(t) {
+function studyApp(t, nativeQuiz) {
   let snapshot = '{}';
   let clock = 10_000;
   const faults = [];
@@ -34,6 +34,7 @@ function studyApp(t) {
       load: () => snapshot,
       save: value => { snapshot = value; return true; },
     };
+    if (nativeQuiz) window.RevizQuiz = nativeQuiz;
     for (const dialog of window.document.querySelectorAll('dialog')) {
       dialog.showModal = () => dialog.setAttribute('open', '');
       dialog.close = value => {
@@ -65,6 +66,17 @@ function studyApp(t) {
   t.after(() => assert.deepEqual(faults, []));
   return {open, state: () => JSON.parse(snapshot), advance: milliseconds => { clock += milliseconds; }};
 }
+
+test('Android ouvre le quiz natif depuis une fiche sans perdre son écran', t => {
+  const launched = [];
+  const app = studyApp(t, {open: (...args) => launched.push(args)});
+  const screen = app.open('#fiche/3');
+  screen.click('a[href="#entrainement/3"]');
+  assert.deepEqual(launched, [[3, false]]);
+  assert.equal(screen.window.location.hash, '#fiche/3');
+  screen.window.revizResumeAfterQuiz();
+  assert.equal(screen.window.location.hash, '#fiche/3');
+});
 
 test('le quiz à trois points conserve la sélection après relance et compte toutes les réponses', {timeout: 5000}, async t => {
   const app = studyApp(t);

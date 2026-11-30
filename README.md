@@ -3,7 +3,7 @@
 Application Android en français pour réviser la certification ISTQB® Test d’IA.
 
 - **Fiches** — 14 fiches express avec sections du syllabus, exemples et pièges fréquents, en complément des sept synthèses de chapitre. La recherche couvre l’ensemble des fiches.
-- **Quiz** — 270 questions originales couvrant les 43 objectifs d’apprentissage examinables. Choisis un chapitre, une série ou un barème de 1, 2 ou 3 points. Les quiz mixtes tirent au moins une question de chaque barème disponible quand la longueur du quiz le permet. Le corrigé et le bilan affichent les points obtenus.
+- **Quiz** — Écran Android natif en Jetpack Compose. Les 270 questions couvrent les 43 objectifs d’apprentissage examinables. Choisis un chapitre, une série ou un barème de 1, 2 ou 3 points. Un quiz mixte tire au moins une question de chaque barème disponible quand la longueur le permet. Le corrigé et le bilan affichent les points obtenus.
 - **Examen blanc** — 40 questions, 44 points, seuil de 29 points et chronomètre de 60 ou 75 minutes. Le corrigé s’affiche à la remise.
 - **Progression** — reprise de session, historique des scores et nouvelle série ciblée sur les erreurs.
 
@@ -26,6 +26,8 @@ Les commandes et les cas couverts sont décrits dans la [stratégie de vérifica
 ## Contenu et stockage
 
 L’APK contient l’interface, ses ressources et les données initiales. Android initialise la base SQLite `reviz.db` au premier lancement. Cette base stocke les fiches, les questions, les sessions et la progression. La révision fonctionne hors connexion. La mise à jour depuis les versions 1.0.0 à 1.4.1 importe les nouveaux contenus en conservant la progression et les sessions en cours.
+
+Le quiz natif relit les sessions créées par l’ancien quiz et enregistre ses résultats dans le même historique SQLite. L’accueil, les fiches, l’examen blanc et la progression utilisent la WebView.
 
 Les fiches synthétisent le syllabus français **ISTQB® CT-AI v2.0**. Réviz. est un support indépendant. L’ISTQB® publie le syllabus et le barème sur la [page de la certification CT-AI](https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/).
 
