@@ -48,6 +48,13 @@ const mutants = [
     test: 'StudyLibraryTest.resumesAndExpiresALegacyExamOnceAtTheExactDeadline',
   },
   {
+    name: 'Laisser l’expiration d’un ancien examen écraser une nouvelle tentative',
+    source: 'QuizStore',
+    pattern: /if \(candidate\.expired && sameExam == null\) return@editProgress/g,
+    replacement: '',
+    test: 'StudyLibraryTest.staleExamExpiryCannotReplaceANewAttempt',
+  },
+  {
     name: 'Ouvrir un lien de syllabus en HTTP',
     source: 'MainActivity',
     pattern: /uri\.scheme == "https" && /g,

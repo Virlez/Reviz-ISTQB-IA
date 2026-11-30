@@ -105,6 +105,7 @@ internal class QuizStore(context: Context) {
             val savedExam = if (mode == QuizMode.Exam) previous?.toSession(bank) else null
             val sameExam = savedExam?.takeIf { it.deadline == candidate.deadline }
             if (sameExam?.finished == true) return@editProgress
+            if (candidate.expired && sameExam == null) return@editProgress
             val session = if (sameExam?.isDue(now) == true) sameExam.submit(expired = true) else candidate
             val answers = snapshot.optJSONObject("answers") ?: JSONObject().also { snapshot.put("answers", it) }
             if (checkedAnswer != null) {

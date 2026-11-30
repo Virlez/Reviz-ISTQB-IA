@@ -111,4 +111,16 @@ class StudyLibraryTest {
         assertTrue(store.setRead(3, false))
         assertTrue(store.shelf().read.isEmpty())
     }
+
+    @Test fun staleExamExpiryCannotReplaceANewAttempt() {
+        val bank = store.shelf().bank
+        val original = QuizSession.create(listOf(bank.questions.first())).copy(deadline = 1_000)
+        val replacement = QuizSession.create(listOf(bank.questions.last())).copy(deadline = 3_000)
+        assertTrue(store.save(bank, original, mode = QuizMode.Exam, now = 0))
+        assertTrue(store.save(bank, replacement, mode = QuizMode.Exam, now = 999))
+        assertTrue(store.save(bank, original.submit(expired = true), mode = QuizMode.Exam, now = 1_000))
+        val shelf = store.shelf(now = 1_000)
+        assertEquals(replacement, shelf.exam)
+        assertTrue(shelf.history.isEmpty())
+    }
 }

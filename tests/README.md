@@ -32,4 +32,4 @@ Le scénario instrumenté utilise l’installation de test et réinitialise sa b
 node tests/mutation-android.mjs
 ```
 
-Le script Node.js lance les tests de référence puis injecte onze mutations Kotlin dans une copie temporaire du projet. Les mutations couvrent SQLite, le quiz, le barème et l’échéance de l’examen, le lien externe, la matrice et la calculatrice. Une mutation est détectée quand le test attendu échoue. Les erreurs de compilation ou d’environnement sont signalées séparément.
+Le script Node.js lance les tests de référence puis injecte douze mutations Kotlin dans une copie temporaire du projet. Les mutations couvrent SQLite, le quiz, le barème et l’échéance de l’examen, le lien externe, la matrice et la calculatrice. Une mutation est détectée quand le test attendu échoue. Les erreurs de compilation ou d’environnement sont signalées séparément.
