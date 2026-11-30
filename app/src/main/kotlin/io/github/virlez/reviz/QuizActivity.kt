@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -347,7 +348,8 @@ private fun QuizQuestionScreen(
                     val enabled = !busy && !checked && (required == 1 || isSelected || selected.size < required)
                     val choice = if (required == 1) Modifier.selectable(isSelected, enabled, Role.RadioButton) { onAnswer(answer) }
                     else Modifier.toggleable(isSelected, enabled, Role.Checkbox) { onAnswer(answer) }
-                    Row(Modifier.fillMaxWidth().then(choice).heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+                    Row(Modifier.fillMaxWidth().testTag("quiz-answer-$answer").then(choice)
+                        .heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         if (required == 1) RadioButton(selected = isSelected, onClick = null)
                         else Checkbox(checked = isSelected, onCheckedChange = null)

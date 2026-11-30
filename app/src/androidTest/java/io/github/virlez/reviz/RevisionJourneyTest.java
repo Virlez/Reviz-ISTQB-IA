@@ -12,11 +12,10 @@ import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.BySelector;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject2;
-import androidx.test.uiautomator.UiScrollable;
-import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
 import org.junit.After;
+import org.junit.Rule;
 import org.junit.Test;
 
 import java.util.concurrent.CountDownLatch;
@@ -29,6 +28,7 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 public class RevisionJourneyTest {
+    @Rule public final QuizScreenRule answers = new QuizScreenRule();
     private final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
     private final UiDevice device = UiDevice.getInstance(instrumentation);
     private Activity activity;
@@ -61,7 +61,7 @@ public class RevisionJourneyTest {
         nativeElement(By.text("0,6"));
         device.pressBack();
 
-        answer("A a un rappel de 80 %");
+        answers.select(0);
         await("JSON.parse(RevizDatabase.load()).entrainement.responses[262]?.includes(0)");
         device.pressBack();
         nativeElement(By.text("Session en cours"));
@@ -74,9 +74,10 @@ public class RevisionJourneyTest {
         click("a[href='#entrainement']");
         nativeElement(By.text("Reprendre")).click();
         nativeElement(By.text("Sélectionne trois réponses."));
-        answer("B a une précision de 80 %");
+        answers.assertSelected(0);
+        answers.select(2);
         await("JSON.parse(RevizDatabase.load()).entrainement.responses[262]?.includes(2)");
-        answer("B a une exactitude de 94,5 %");
+        answers.select(3);
         nativeElement(By.text("Valider la réponse").enabled(true)).click();
         nativeElement(By.text("Voir le bilan")).click();
         nativeElement(By.text("3/3 points"));
@@ -126,14 +127,6 @@ public class RevisionJourneyTest {
         UiObject2 element = device.wait(Until.findObject(selector), 8_000);
         assertNotNull("Élément Compose absent " + selector, element);
         return element;
-    }
-
-    private void answer(String label) throws Exception {
-        BySelector selector = By.textContains(label);
-        if (!device.hasObject(selector)) {
-            new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(label));
-        }
-        nativeElement(selector).click();
     }
 
     private void await(String expression) throws InterruptedException {
