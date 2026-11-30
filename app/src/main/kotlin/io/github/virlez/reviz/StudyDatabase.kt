@@ -109,6 +109,26 @@ class StudyDatabase internal constructor(context: Context) :
         }
     }
 
+    internal fun editProgress(update: (JSONObject) -> Unit): Boolean {
+        return try {
+            val database = writableDatabase
+            database.beginTransaction()
+            try {
+                val snapshot = JSONObject(load())
+                update(snapshot)
+                if (!save(snapshot.toString())) return false
+                database.setTransactionSuccessful()
+                true
+            } finally {
+                database.endTransaction()
+            }
+        } catch (exception: Exception) {
+            if (exception !is JSONException && exception !is SQLiteException) throw exception
+            Log.w(TAG, "La progression du quiz n’a pas pu être enregistrée.", exception)
+            false
+        }
+    }
+
     private fun readSeed(): JSONObject =
         appContext.assets.open("study-content.json").bufferedReader(Charsets.UTF_8).use { reader ->
             JSONObject(reader.readText())
