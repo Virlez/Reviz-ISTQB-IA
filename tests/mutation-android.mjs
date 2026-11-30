@@ -1,0 +1,97 @@
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const project = mkdtempSync(join(tmpdir(), 'reviz-android-mutants-'));
+const namespace = 'io.github.virlez.reviz';
+const sources = 'app/src/main';
+const reports = 'app/build/test-results/testDebugUnitTest';
+const gradleArgs = process.argv.slice(2);
+
+const mutants = [
+  {
+    name: 'Sauter l’import du contenu à la mise à jour',
+    source: 'StudyDatabase',
+    pattern: /installStudyContent\(database\);?\s+return\b/g,
+    replacement: 'return',
+    test: 'StudyDatabaseTest.importsContentFromEveryOlderSchemaAndRetainsSessionsAndHistory',
+  },
+  {
+    name: 'Supprimer la validation du JSON avant l’écriture',
+    source: 'StudyDatabase',
+    pattern: /^[ \t]*(?:new )?JSONObject\(snapshot\);?$/gm,
+    replacement: match => match.replace('snapshot', '"{}"'),
+    test: 'StudyDatabaseTest.replacesProgressAndRejectsAnInvalidSnapshotWithoutLosingTheLastOne',
+  },
+  {
+    name: 'Désactiver les clés étrangères',
+    source: 'StudyDatabase',
+    pattern: /setForeignKeyConstraintsEnabled\(true\)/g,
+    replacement: 'setForeignKeyConstraintsEnabled(false)',
+    test: 'StudyDatabaseTest.freshInstallExposesBundledContentAndEnforcesRelations',
+  },
+  {
+    name: 'Autoriser les chargements réseau dans la WebView',
+    source: 'MainActivity',
+    pattern: /setBlockNetworkLoads\(true\)|blockNetworkLoads = true/g,
+    replacement: match => match.replace('true', 'false'),
+    test: 'MainActivityTest.opensTheLocalPageAndExposesTheOfflineJavascriptContract',
+  },
+  {
+    name: 'Exposer le JSON de révision comme ressource WebView',
+    source: 'MainActivity',
+    pattern: /!path\.endsWith\("\.json"\)/g,
+    replacement: 'true',
+    test: 'MainActivityTest.onlyServesAllowedBundledResourcesThroughTheWebView',
+  },
+];
+
+function runGradle(test) {
+  rmSync(join(project, reports), {recursive: true, force: true});
+  const selection = test ? ['--tests', namespace + '.' + test] : [];
+  const result = spawnSync('./gradlew', [':app:testDebugUnitTest', ...selection, ...gradleArgs], {
+    cwd: project, encoding: 'utf8', timeout: 5 * 60_000,
+  });
+  if (result.error) throw result.error;
+  return result;
+}
+
+try {
+  for (const path of ['gradle', 'gradlew', 'gradle.properties', 'settings.gradle.kts', 'app/build.gradle.kts', 'app/src']) {
+    cpSync(join(root, path), join(project, path), {recursive: true});
+  }
+  const baseline = runGradle();
+  if (baseline.status !== 0) throw Error('La référence Android doit réussir avant mutation.\n' + baseline.stdout + baseline.stderr);
+
+  let killed = 0;
+  for (const mutant of mutants) {
+    const sourcePaths = [['java', 'java'], ['kotlin', 'kt']].map(([directory, ext]) =>
+      join(project, sources, directory, 'io/github/virlez/reviz', mutant.source + '.' + ext)).filter(existsSync);
+    if (sourcePaths.length !== 1) throw Error('Source Android introuvable ou ambiguë : ' + mutant.source);
+    const [path] = sourcePaths;
+    const original = readFileSync(path, 'utf8');
+    if ([...original.matchAll(mutant.pattern)].length !== 1) throw Error('Point de mutation ambigu ou absent : ' + mutant.name);
+    writeFileSync(path, original.replace(mutant.pattern, mutant.replacement));
+    const result = runGradle(mutant.test);
+    writeFileSync(path, original);
+    const [suite, method] = mutant.test.split('.');
+    const report = join(project, reports, 'TEST-' + namespace + '.' + suite + '.xml');
+    const xml = existsSync(report) ? readFileSync(report, 'utf8') : '';
+    const failed = xml.match(new RegExp('<testcase name="' + method + '"[^>]*>([\\s\\S]*?)</testcase>'))?.[1].includes('<failure ');
+    if (result.status !== 0 && failed) {
+      killed++;
+      console.log('Détectée · ' + mutant.name);
+    } else if (result.status === 0) {
+      console.log('Non détectée · ' + mutant.name);
+    } else {
+      throw Error('Échec technique au lieu du test attendu pour « ' + mutant.name + ' ».\n' + result.stdout + result.stderr);
+    }
+  }
+  console.log(killed + '/' + mutants.length + ' mutations Android ciblées détectées.');
+  process.exitCode = killed === mutants.length ? 0 : 1;
+} finally {
+  rmSync(project, {recursive: true, force: true});
+}

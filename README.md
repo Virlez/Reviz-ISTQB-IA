@@ -21,11 +21,7 @@ Pour compiler, ouvrir le dépôt dans Android Studio ou utiliser le SDK Android 
 
 Gradle produit le fichier `app/build/outputs/apk/debug/app-debug.apk`.
 
-Pour vérifier la banque de questions et le barème avec Node.js 20 ou ultérieur.
-
-```sh
-node --test tests/*.test.mjs
-```
+Les commandes et les cas couverts sont décrits dans la [stratégie de vérification](tests/README.md).
 
 ## Contenu et stockage
 
