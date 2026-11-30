@@ -37,4 +37,4 @@ Les scénarios instrumentés utilisent la base locale de l’installation de tes
 
 Stryker génère des mutations sur le moteur de quiz et l’évaluateur de calcul. Les rapports sont dans `reports/mutation/`. Un mutant survivant invite à vérifier le cas métier ou à déterminer si la mutation est équivalente. Le score de Stryker inclut les mutants arrêtés à la limite de temps.
 
-Les mutations Android ciblent cinq régressions dans une copie temporaire. Le script lance d’abord les tests de référence et exige ensuite l’échec du test désigné pour chaque mutation. Une erreur de compilation ou d’environnement n’est pas comptée comme une détection. Le même jeu de mutations peut être exécuté sur les sources Java et Kotlin.
+Les mutations Android ciblent neuf régressions dans une copie temporaire, dont quatre dans le quiz Kotlin. Le script lance d’abord les tests de référence et exige ensuite l’échec du test désigné pour chaque mutation. Une erreur de compilation ou d’environnement n’est pas comptée comme une détection.

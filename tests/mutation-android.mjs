@@ -47,6 +47,34 @@ const mutants = [
     replacement: 'true',
     test: 'MainActivityTest.onlyServesAllowedBundledResourcesThroughTheWebView',
   },
+  {
+    name: 'Accepter une sélection incomplète dans le quiz natif',
+    source: 'Quiz',
+    pattern: / \|\| responses\[question\.id\]\?\.size != question\.correct\.size/g,
+    replacement: '',
+    test: 'QuizTest.checksOnlyCompleteSelectionsAndAwardsAllPointsOrZero',
+  },
+  {
+    name: 'Accorder les points à une sélection complète mais erronée',
+    source: 'Quiz',
+    pattern: /if \(selected == question\.correct\) \{/g,
+    replacement: 'if (selected.size == question.correct.size) {',
+    test: 'QuizTest.checksOnlyCompleteSelectionsAndAwardsAllPointsOrZero',
+  },
+  {
+    name: 'Perdre l’historique à la clôture du quiz natif',
+    source: 'QuizStore',
+    pattern: /session\.finished && previous\?\.optBoolean\("finished"\) != true/g,
+    replacement: 'false',
+    test: 'QuizStoreTest.resumesJavascriptSessionAndPreservesExamAndHistory',
+  },
+  {
+    name: 'Remplacer la division de la calculatrice native par une multiplication',
+    source: 'QuizCalculator',
+    pattern: /else result \/ operand/g,
+    replacement: 'else result * operand',
+    test: 'QuizTest.supportsDecimalNotationDivisionAndPercentages',
+  },
 ];
 
 function runGradle(test) {
