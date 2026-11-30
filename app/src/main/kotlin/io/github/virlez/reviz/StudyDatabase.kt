@@ -6,7 +6,6 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.database.sqlite.SQLiteOpenHelper
 import android.util.Log
-import android.webkit.JavascriptInterface
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -73,7 +72,6 @@ class StudyDatabase internal constructor(context: Context) :
         }
     }
 
-    @JavascriptInterface
     @Throws(JSONException::class)
     fun content(): String {
         val database = readableDatabase
@@ -85,14 +83,12 @@ class StudyDatabase internal constructor(context: Context) :
         }.toString()
     }
 
-    @JavascriptInterface
     fun load(): String {
         return readableDatabase.rawQuery("SELECT snapshot FROM study_state WHERE id = 1", null).use { cursor ->
             if (cursor.moveToFirst()) cursor.getString(0) else "{}"
         }
     }
 
-    @JavascriptInterface
     fun save(snapshot: String): Boolean {
         return try {
             JSONObject(snapshot)
