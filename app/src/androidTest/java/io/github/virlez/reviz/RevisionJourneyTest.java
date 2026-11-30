@@ -3,27 +3,19 @@ package io.github.virlez.reviz;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Intent;
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import android.webkit.WebView;
 
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.uiautomator.UiDevice;
 
 import org.junit.After;
+import org.junit.Rule;
 import org.junit.Test;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
-
 public class RevisionJourneyTest {
+    @Rule public final QuizScreenRule screen = new QuizScreenRule();
     private final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+    private final UiDevice device = UiDevice.getInstance(instrumentation);
     private Activity activity;
-    private WebView web;
 
     @After public void close() {
         if (activity == null) return;
@@ -32,98 +24,101 @@ public class RevisionJourneyTest {
         activity = null;
     }
 
-    @Test public void gradesAWeightedQuizAndRestoresItInARealWebView() throws Exception {
-        instrumentation.getTargetContext().deleteDatabase("reviz.db");
-        launch();
-        await("location.origin === 'https://appassets.androidplatform.net' && !!window.RevizDatabase "
-                + "&& document.querySelector('#screen').textContent.includes('270 questions')");
-        click("a[href='#entrainement']");
-        await("!!document.querySelector('#practice-chapter')");
-        select("practice-chapter", "3");
-        select("practice-points", "3");
-        click("[data-action='start-practice']");
-        await("document.querySelector('legend')?.textContent.includes('trois réponses')");
-        click("[data-action='open-calculator']");
-        await("document.querySelector('#calculator').open");
-        instrumentation.runOnMainSync(activity::onBackPressed);
-        await("!document.querySelector('#calculator').open && location.hash === '#session/entrainement'");
-        click("input[name='answer'][value='0']");
-        await("JSON.parse(RevizDatabase.load()).entrainement.responses[262]?.includes(0)");
+    @Test public void opensGradesAndResumesAWeightedQuiz() throws Exception {
+        cleanAndLaunch();
+        screen.expect("Révise l’ISTQB® Test d’IA.");
+        screen.click("Quiz");
+        screen.expect("Composer un quiz");
+        screen.click("Tous les chapitres");
+        screen.click("3. Machine learning");
+        screen.click("Mélanger les barèmes");
+        screen.click("3 points");
+        screen.click("Démarrer le quiz");
+        screen.expect("Sélectionne trois réponses.");
+        screen.click("Calculatrice");
+        for (String key : new String[]{"1", "8", "÷", "3", "0", "="}) screen.click(key);
+        screen.expect("0,6");
+        device.pressBack();
+
+        screen.select(0);
+        screen.awaitSelected(0);
+        device.pressBack();
+        screen.expect("Session en cours");
+        device.pressBack();
+        screen.expect("Révise l’ISTQB® Test d’IA.");
         close();
 
         launch();
-        await("!!document.querySelector('a[href=\"#entrainement\"]')");
-        click("a[href='#entrainement']");
-        await("!!document.querySelector('a[href=\"#session/entrainement\"]')");
-        click("a[href='#session/entrainement']");
-        await("document.querySelector(\"input[name='answer'][value='0']\")?.checked");
-        click("input[name='answer'][value='2']");
-        await("document.querySelector(\"[data-action='check-answer']\").disabled");
-        click("input[name='answer'][value='3']");
-        click("[data-action='check-answer']");
-        await("document.querySelector('#feedback')?.textContent.includes('3/3 points')");
-        click("[data-action='next-question']");
-        await("document.querySelector('.score')?.textContent === '3/3 points'");
+        screen.click("Quiz");
+        screen.click("Reprendre");
+        screen.expect("Sélectionne trois réponses.");
+        screen.awaitSelected(0);
+        screen.select(2);
+        screen.awaitSelected(2);
+        screen.select(3);
+        screen.click("Valider la réponse");
+        screen.click("Voir le bilan");
+        screen.expect("3/3 points");
+        device.pressBack();
+        screen.expect("Composer un quiz");
+        device.pressBack();
+        screen.click("Ma progression");
+        screen.expect("3/3 points");
     }
 
-    @Test public void submitsTheOfficialExamAndRecordsItsScore() throws Exception {
+    @Test public void runsAndSubmitsTheNativeOfficialExam() throws Exception {
+        cleanAndLaunch();
+        screen.click("Examen");
+        screen.expect("29/44");
+        screen.expect("60 min");
+        screen.click("Temps majoré de 25 % (75 min)");
+        screen.expect("75 min");
+        screen.click("Démarrer l’examen");
+        screen.expect("Question 1 sur 40");
+        screen.assertClock();
+        screen.click("Questions · 0/40");
+        screen.click("3");
+        screen.expect("Question 3 sur 40");
+        screen.click("Précédente");
+        screen.expect("Question 2 sur 40");
+        device.pressBack();
+        screen.expect("Session en cours");
+        screen.click("Reprendre");
+        screen.expect("Question 2 sur 40");
+        screen.click("Rendre l’examen");
+        screen.expect("Il reste 40 questions incomplètes.");
+        screen.click("Rendre");
+        screen.expect("0/44 points");
+        screen.expect("Seuil de réussite à travailler");
+        device.pressBack();
+        screen.expect("Dernier résultat");
+        device.pressBack();
+        screen.click("Ma progression");
+        screen.expect("0/44 points");
+    }
+
+    @Test public void findsAChapterAndRecalculatesTheConfusionMatrix() {
+        cleanAndLaunch();
+        screen.click("Fiches");
+        screen.replaceSearch("matrice de confusion");
+        screen.click("Machine learning");
+        screen.scrollAndClick("Matrice de confusion et quatre formules");
+        screen.scrollAndClick("Rappel", true);
+        screen.scrollAndExpect("18 ÷ (18 + 4) ≈ 81,8", true);
+        screen.scrollAndClick("Marquer comme lu");
+        screen.scrollAndExpect("Chapitre lu", false);
+        screen.click("Ma progression");
+        screen.expect("1/7");
+    }
+
+    private void cleanAndLaunch() {
         instrumentation.getTargetContext().deleteDatabase("reviz.db");
         launch();
-        await("!!document.querySelector('a[href=\"#examen\"]')");
-        click("a[href='#examen']");
-        await("!!document.querySelector('#extra-time')");
-        click("#extra-time");
-        await("document.querySelector('#mock-metrics').textContent.includes('75 min')");
-        click("[data-action='start-mock']");
-        await("document.querySelectorAll('.question-map button').length === 40");
-        click("[data-action='next-question']");
-        await("document.querySelector('.session-header').textContent.includes('Question 2 sur 40')");
-        click("[data-action='finish-mock']");
-        await("document.querySelector('#confirmation').open");
-        click("[data-dialog='confirm']");
-        await("document.querySelector('.score')?.textContent === '0/44 points'");
-        await("JSON.parse(RevizDatabase.load()).history[0]?.total === 44");
     }
 
     private void launch() {
         Intent intent = new Intent(instrumentation.getTargetContext(), MainActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         activity = instrumentation.startActivitySync(intent);
-        instrumentation.runOnMainSync(() -> {
-            ViewGroup root = activity.findViewById(android.R.id.content);
-            web = (WebView) ((ViewGroup) root.getChildAt(0)).getChildAt(0);
-        });
-    }
-
-    private void click(String selector) throws InterruptedException {
-        assertEquals("true", evaluate("(() => { const element = document.querySelector("
-                + org.json.JSONObject.quote(selector) + "); if (!element) return false; element.click(); return true; })()"));
-    }
-
-    private void select(String id, String value) throws InterruptedException {
-        assertEquals("true", evaluate("(() => { const element = document.getElementById('"
-                + id + "'); element.value = '" + value
-                + "'; element.dispatchEvent(new Event('change', {bubbles:true})); return element.value === '"
-                + value + "'; })()"));
-    }
-
-    private void await(String expression) throws InterruptedException {
-        long deadline = SystemClock.uptimeMillis() + 12_000;
-        do {
-            if ("true".equals(evaluate("Boolean(" + expression + ")"))) return;
-            SystemClock.sleep(100);
-        } while (SystemClock.uptimeMillis() < deadline);
-        fail("Condition WebView non atteinte : " + expression + " · URL : " + evaluate("location.href"));
-    }
-
-    private String evaluate(String script) throws InterruptedException {
-        var result = new AtomicReference<String>();
-        var finished = new CountDownLatch(1);
-        instrumentation.runOnMainSync(() -> web.evaluateJavascript(script, value -> {
-            result.set(value);
-            finished.countDown();
-        }));
-        assertTrue("La WebView doit répondre au script", finished.await(5, TimeUnit.SECONDS));
-        return result.get();
     }
 }

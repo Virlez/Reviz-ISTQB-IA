@@ -1,40 +1,35 @@
 # Vérification de Réviz.
 
-La stratégie privilégie les tests rapides et réserve deux parcours critiques à un appareil Android. Les cas couvrent le barème CT-AI v2.0, la reprise de révision hors connexion et le contrat entre l’activité, la WebView et SQLite.
-
 | Risque | Niveau | Comportement attendu |
 | --- | --- | --- |
-| Calcul ou score erroné | Composant | Priorités de calcul, décimales, division et pourcentages. Une sélection incomplète, exacte ou erronée produit le score attendu. |
-| Tirage incompatible avec le CT-AI v2.0 | Composant | Les quiz mixtes incluent les barèmes disponibles. L’examen tire 40 questions distinctes pour 44 points selon la répartition du syllabus. |
-| Perte d’une session ou d’un historique | Intégration de composants | SQLite native importe le contenu sur une installation neuve et depuis les schémas 1 à 6. Un état invalide est refusé et la dernière sauvegarde est relue à la réouverture. |
-| Écart entre le moteur et l’interface | Intégration de composants | Les scripts de l’application pilotent le DOM avec un pont simulé. Le quiz à trois points reprend une sélection partielle. L’examen expiré ferme la calculatrice et n’enregistre qu’un résultat. |
-| Chargement distant ou contrat WebView rompu | Intégration système | L’activité sert les ressources locales, expose les trois méthodes du pont et remet uniquement les liens HTTPS de premier niveau au navigateur système. Le test intercepte l’intention Android. |
-| Un candidat ne peut plus réviser ou rendre son examen | Système et scénarios d’acceptation automatisés | L’APK ouvre sa WebView réelle, reprend un quiz sauvegardé et affiche 3/3. La simulation se rend sur 44 points et enregistre son résultat. |
+| Calcul ou score erroné | Composant | Le moteur Kotlin applique les priorités, les décimales, la division et les pourcentages. Une sélection incomplète, exacte ou erronée produit le score attendu. |
+| Tirage incompatible avec le CT-AI v2.0 | Composant et données | Le quiz mixte inclut les barèmes disponibles. L’examen tire 40 questions distinctes pour 44 points selon la répartition du syllabus. |
+| Perdre une session, son échéance ou l’historique | Intégration SQLite | L’application importe le contenu sur installation neuve et depuis les schémas 1 à 6, relit les quiz et examens du format précédent et rend un examen expiré une seule fois. |
+| Métrique erronée ou lien de syllabus incorrect | Composant et intégration système | La matrice sélectionne les cellules de chaque formule. Le lien HTTPS ouvre une intention Android de consultation. |
+| Bloquer un parcours de révision | Système | L’APK ouvre un quiz Compose, calcule une division et restaure une sélection après relance. L’examen natif permet de sauter des questions et enregistre son score sur 44. La recherche de fiches, le calcul de la matrice et le marquage de lecture sont vérifiés à l’écran. |
 
-Les partitions d’équivalence distinguent réponses exactes, incorrectes et incomplètes, ainsi que snapshots JSON valides et invalides. L’analyse des valeurs limites couvre notamment le passage de deux à trois réponses, la fin du temps imparti et les expressions invalides. Les tests de transition d’état vérifient le démarrage, la reprise et la clôture d’une session.
+Les partitions d’équivalence distinguent réponses exactes, incorrectes et incomplètes, ainsi que données de progression valides et invalides. Les tests de limites portent sur le délai exact de l’examen et les expressions invalides. Les tests de transition vérifient le démarrage, la reprise et la clôture des sessions.
 
 ## Exécution locale
 
-Avec Node.js 22 ou ultérieur, un JDK 17 et le SDK Android 35.
+Avec un JDK 17 et le SDK Android 35.
 
 ```sh
-npm ci
-npm test
 ./gradlew :app:lintDebug :app:testDebugUnitTest
-npm run test:mutation
-npm run test:mutation:android
 ```
 
-Sur un émulateur ou appareil de test Android avec WebView à jour.
+Sur un émulateur ou un appareil de test Android.
 
 ```sh
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-Les scénarios instrumentés utilisent la base locale de l’installation de test et réinitialisent cette base au début de chaque parcours.
+Le scénario instrumenté utilise l’installation de test et réinitialise sa base locale avant chaque parcours.
 
-## Mutation
+## Tests de mutation ciblés
 
-Stryker génère des mutations sur le moteur de quiz et l’évaluateur de calcul. Les rapports sont dans `reports/mutation/`. Un mutant survivant invite à vérifier le cas métier ou à déterminer si la mutation est équivalente. Le score de Stryker inclut les mutants arrêtés à la limite de temps.
+```sh
+node tests/mutation-android.mjs
+```
 
-Les mutations Android ciblent cinq régressions dans une copie temporaire. Le script lance d’abord les tests de référence et exige ensuite l’échec du test désigné pour chaque mutation. Une erreur de compilation ou d’environnement n’est pas comptée comme une détection. Le même jeu de mutations peut être exécuté sur les sources Java et Kotlin.
+Le script Node.js lance les tests de référence puis injecte douze mutations Kotlin dans une copie temporaire du projet. Les mutations couvrent SQLite, le quiz, le barème et l’échéance de l’examen, le lien externe, la matrice et la calculatrice. Une mutation est détectée quand le test attendu échoue. Les erreurs de compilation ou d’environnement sont signalées séparément.
