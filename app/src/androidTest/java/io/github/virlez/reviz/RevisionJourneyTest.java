@@ -8,11 +8,7 @@ import android.view.ViewGroup;
 import android.webkit.WebView;
 
 import androidx.test.platform.app.InstrumentationRegistry;
-import androidx.test.uiautomator.By;
-import androidx.test.uiautomator.BySelector;
 import androidx.test.uiautomator.UiDevice;
-import androidx.test.uiautomator.UiObject2;
-import androidx.test.uiautomator.Until;
 
 import org.junit.After;
 import org.junit.Rule;
@@ -23,12 +19,11 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 public class RevisionJourneyTest {
-    @Rule public final QuizScreenRule answers = new QuizScreenRule();
+    @Rule public final QuizScreenRule quiz = new QuizScreenRule();
     private final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
     private final UiDevice device = UiDevice.getInstance(instrumentation);
     private Activity activity;
@@ -47,24 +42,24 @@ public class RevisionJourneyTest {
         await("location.origin === 'https://appassets.androidplatform.net' && !!window.RevizDatabase "
                 + "&& document.querySelector('#screen').textContent.includes('270 questions')");
         click("a[href='#entrainement']");
-        nativeElement(By.text("Composer un quiz"));
-        nativeElement(By.textContains("Tous les chapitres")).click();
-        nativeElement(By.text("3. Machine learning")).click();
-        nativeElement(By.textContains("Mélanger les barèmes")).click();
-        nativeElement(By.text("3 points")).click();
-        nativeElement(By.text("Démarrer le quiz")).click();
-        nativeElement(By.text("Sélectionne trois réponses."));
-        nativeElement(By.text("Calculatrice")).click();
+        quiz.expect("Composer un quiz");
+        quiz.click("Tous les chapitres");
+        quiz.click("3. Machine learning");
+        quiz.click("Mélanger les barèmes");
+        quiz.click("3 points");
+        quiz.click("Démarrer le quiz");
+        quiz.expect("Sélectionne trois réponses.");
+        quiz.click("Calculatrice");
         for (String key : new String[]{"1", "8", "÷", "3", "0", "="}) {
-            nativeElement(By.text(key)).click();
+            quiz.click(key);
         }
-        nativeElement(By.text("0,6"));
+        quiz.expect("0,6");
         device.pressBack();
 
-        answers.select(0);
+        quiz.select(0);
         await("JSON.parse(RevizDatabase.load()).entrainement.responses[262]?.includes(0)");
         device.pressBack();
-        nativeElement(By.text("Session en cours"));
+        quiz.expect("Session en cours");
         device.pressBack();
         await("document.querySelector('#screen').textContent.includes('270 questions')");
         close();
@@ -72,17 +67,17 @@ public class RevisionJourneyTest {
         launch();
         await("!!document.querySelector('a[href=\"#entrainement\"]')");
         click("a[href='#entrainement']");
-        nativeElement(By.text("Reprendre")).click();
-        nativeElement(By.text("Sélectionne trois réponses."));
-        answers.assertSelected(0);
-        answers.select(2);
+        quiz.click("Reprendre");
+        quiz.expect("Sélectionne trois réponses.");
+        quiz.assertSelected(0);
+        quiz.select(2);
         await("JSON.parse(RevizDatabase.load()).entrainement.responses[262]?.includes(2)");
-        answers.select(3);
-        nativeElement(By.text("Valider la réponse").enabled(true)).click();
-        nativeElement(By.text("Voir le bilan")).click();
-        nativeElement(By.text("3/3 points"));
+        quiz.select(3);
+        quiz.click("Valider la réponse");
+        quiz.click("Voir le bilan");
+        quiz.expect("3/3 points");
         device.pressBack();
-        nativeElement(By.text("Composer un quiz"));
+        quiz.expect("Composer un quiz");
         device.pressBack();
         await("JSON.parse(RevizDatabase.load()).history[0]?.points === 3");
         click("a[href='#progression']");
@@ -121,12 +116,6 @@ public class RevisionJourneyTest {
     private void click(String selector) throws InterruptedException {
         assertEquals("true", evaluate("(() => { const element = document.querySelector("
                 + org.json.JSONObject.quote(selector) + "); if (!element) return false; element.click(); return true; })()"));
-    }
-
-    private UiObject2 nativeElement(BySelector selector) {
-        UiObject2 element = device.wait(Until.findObject(selector), 8_000);
-        assertNotNull("Élément Compose absent " + selector, element);
-        return element;
     }
 
     private void await(String expression) throws InterruptedException {
