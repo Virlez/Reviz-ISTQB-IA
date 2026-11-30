@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -40,6 +41,7 @@ class QuizActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         val store = QuizStore(this)
+        val mode = if (intent.getBooleanExtra(EXAM, false)) QuizMode.Exam else QuizMode.Practice
         val chapter = intent.getIntExtra(CHAPTER, 0)
         val resume = intent.getBooleanExtra(SHOW_SESSION, false)
         val retryIds = intent.getStringExtra(RETRY_IDS)?.let {
@@ -51,24 +53,28 @@ class QuizActivity : ComponentActivity() {
                     var loaded by remember { mutableStateOf<Pair<QuizBank, QuizSession?>?>(null) }
                     var loadFailed by remember { mutableStateOf(false) }
                     LaunchedEffect(store) {
-                        val result = withContext(Dispatchers.IO) { runCatching { store.load() } }
+                        val result = withContext(Dispatchers.IO) { runCatching { store.load(mode) } }
                         loaded = result.getOrNull()
                         loadFailed = result.isFailure
                     }
                     val data = loaded
                     if (data != null) {
                         QuizScreen(
-                            store, data.first, data.second, chapter, resume, retryIds,
+                            store, data.first, data.second, mode, chapter, resume, retryIds,
                             onClose = { finish() },
                             onChapter = { id ->
                                 setResult(RESULT_OK, Intent().putExtra(CHAPTER, id))
+                                finish()
+                            },
+                            onPractice = { ids ->
+                                setResult(RESULT_OK, Intent().putExtra(RETRY_IDS, JSONArray(ids).toString()))
                                 finish()
                             }
                         )
                     } else {
                         Box(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp), contentAlignment = Alignment.Center) {
                             if (loadFailed) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("Le quiz n’a pas pu être chargé.")
+                                Text("La session n’a pas pu être chargée.")
                                 TextButton(onClick = { finish() }) { Text("Retour") }
                             } else CircularProgressIndicator()
                         }
@@ -82,10 +88,11 @@ class QuizActivity : ComponentActivity() {
         internal const val CHAPTER = "chapter"
         internal const val SHOW_SESSION = "showSession"
         internal const val RETRY_IDS = "retryIds"
+        internal const val EXAM = "exam"
     }
 }
 
-private val quizColors = darkColorScheme(
+internal val quizColors = darkColorScheme(
     background = Color(0xFF101116), surface = Color(0xFF1B1D26),
     surfaceVariant = Color(0xFF252833), onSurface = Color(0xFFF5F4FA),
     onSurfaceVariant = Color(0xFFC7C6D2), outline = Color(0xFF777986),
@@ -101,11 +108,13 @@ private fun QuizScreen(
     store: QuizStore,
     bank: QuizBank,
     existing: QuizSession?,
+    mode: QuizMode,
     initialChapter: Int,
     showSession: Boolean,
     retryIds: List<Int>,
     onClose: () -> Unit,
-    onChapter: (Int) -> Unit
+    onChapter: (Int) -> Unit,
+    onPractice: (List<Int>) -> Unit
 ) {
     var session by remember { mutableStateOf(existing) }
     var page by rememberSaveable {
@@ -118,25 +127,40 @@ private fun QuizScreen(
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var saveFailed by remember { mutableStateOf(false) }
-    var replacement by remember { mutableStateOf<QuizSession?>(null) }
+    var replacement by remember { mutableStateOf<Pair<QuizSession, Int?>?>(null) }
     var retryPending by rememberSaveable { mutableStateOf(retryIds.isNotEmpty()) }
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var submitConfirmation by remember { mutableStateOf(false) }
 
     fun persist(next: QuizSession, target: QuizPage = page, checkedAnswer: Int? = null) {
         if (busy) return
+        val current = session
+        val timestamp = System.currentTimeMillis()
+        val savedSession = if (current != null && current.deadline == next.deadline && current.isDue(timestamp)) {
+            current.submit(expired = true)
+        } else next
+        val destination = if (savedSession.expired && target == QuizPage.Question) QuizPage.Result else target
         busy = true
         scope.launch {
-            val saved = withContext(Dispatchers.IO) { store.save(bank, next, checkedAnswer) }
+            val saved = withContext(Dispatchers.IO) { store.save(bank, savedSession, checkedAnswer, mode, timestamp) }
             saveFailed = !saved
             busy = false
             if (saved) {
-                session = next
-                page = target
+                session = savedSession
+                now = timestamp
+                page = destination
+                if (savedSession.finished) submitConfirmation = false
             }
         }
     }
 
-    fun start(next: QuizSession) {
-        if (session?.finished == false) replacement = next else persist(next, QuizPage.Question)
+    fun begin(next: QuizSession, minutes: Int?) {
+        val fresh = if (minutes == null) next else next.copy(deadline = System.currentTimeMillis() + minutes * 60_000L)
+        persist(fresh, QuizPage.Question)
+    }
+
+    fun start(next: QuizSession, minutes: Int? = null) {
+        if (session?.finished == false) replacement = next to minutes else begin(next, minutes)
     }
 
     fun back() {
@@ -152,6 +176,17 @@ private fun QuizScreen(
             if (missed.isNotEmpty()) start(QuizSession.create(missed.shuffled()))
         }
     }
+    LaunchedEffect(session?.deadline, session?.finished) {
+        while (true) {
+            val active = session ?: break
+            if (active.finished || active.deadline == null) break
+            now = System.currentTimeMillis()
+            if (active.isDue(now) && !busy) {
+                persist(active.submit(expired = true), if (page == QuizPage.Setup) QuizPage.Setup else QuizPage.Result)
+            }
+            delay(250)
+        }
+    }
     BackHandler(enabled = busy || page != QuizPage.Setup, onBack = ::back)
 
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
@@ -159,7 +194,7 @@ private fun QuizScreen(
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = ::back, enabled = !busy) { Text("‹ Retour") }
                 Text(
-                    "Quiz corrigé", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+                    mode.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(start = 8.dp).semantics { heading() }
                 )
             }
@@ -170,40 +205,67 @@ private fun QuizScreen(
             }
             val current = session
             when {
-                page == QuizPage.Setup || current == null ->
-                    QuizSetup(bank, initialChapter, current, busy, ::start) {
-                        page = if (current?.finished == true) QuizPage.Result else QuizPage.Question
-                    }
-                page == QuizPage.Result -> QuizResult(current, bank, busy, onChapter,
+                page == QuizPage.Setup || current == null -> {
+                    val resume = { page = if (current?.finished == true) QuizPage.Result else QuizPage.Question }
+                    if (mode == QuizMode.Exam) ExamSetup(requireNotNull(bank.exam), current, busy, resume) { minutes ->
+                        start(requireNotNull(bank.exam).draw(bank, minutes, System.currentTimeMillis()), minutes)
+                    } else QuizSetup(bank, initialChapter, current, busy, { start(it) }, resume)
+                }
+                page == QuizPage.Result -> QuizResult(current, bank, mode, busy, onChapter,
                     onRestart = { page = QuizPage.Setup },
-                    onRetry = { start(QuizSession.create(current.missed(bank).shuffled())) }
+                    onRetry = {
+                        val missed = current.missed(bank)
+                        if (mode == QuizMode.Exam) onPractice(missed.map { it.id })
+                        else start(QuizSession.create(missed.shuffled()))
+                    }
                 )
                 else -> {
                     val question = bank.byId.getValue(current.entry.id)
                     key(current.position, question.id) {
                         QuizQuestionScreen(
                             current, question, busy, onChapter,
+                            clock = if (mode == QuizMode.Exam) clockText(current.secondsRemaining(now)) else null,
+                            examAnswered = if (mode == QuizMode.Exam) current.score(bank).answered else null,
                             onAnswer = { persist(current.toggle(question, it)) },
                             onCheck = { persist(current.check(question), checkedAnswer = question.id) },
                             onNext = {
                                 val next = current.advance()
                                 persist(next, if (next.finished) QuizPage.Result else QuizPage.Question)
-                            }
+                            },
+                            examCommands = if (mode == QuizMode.Exam) {
+                                { ExamCommands(current, bank, busy, { persist(current.move(it)) }, { submitConfirmation = true }) }
+                            } else null
                         )
                     }
                 }
             }
         }
     }
-    replacement?.let { next ->
+    replacement?.let { (next, minutes) ->
         AlertDialog(
             onDismissRequest = { replacement = null },
-            title = { Text("Remplacer le quiz en cours ?") },
+            title = { Text(if (mode == QuizMode.Exam) "Remplacer l’examen en cours ?" else "Remplacer le quiz en cours ?") },
             text = { Text("Les réponses de cette session seront effacées.") },
             confirmButton = {
-                TextButton(onClick = { persist(next, QuizPage.Question); replacement = null }) { Text("Remplacer") }
+                TextButton(onClick = { begin(next, minutes); replacement = null }) { Text("Remplacer") }
             },
             dismissButton = { TextButton(onClick = { replacement = null }) { Text("Annuler") } }
+        )
+    }
+    if (submitConfirmation && !busy && session?.finished == false) {
+        val current = requireNotNull(session)
+        val remaining = current.entries.size - current.score(bank).answered
+        AlertDialog(
+            onDismissRequest = { submitConfirmation = false }, title = { Text("Rendre l’examen ?") },
+            text = { Text(when (remaining) {
+                0 -> "Tu as répondu à toutes les questions."
+                1 -> "Il reste une question incomplète."
+                else -> "Il reste $remaining questions incomplètes."
+            }) },
+            confirmButton = {
+                TextButton(onClick = { persist(current.submit(), QuizPage.Result) }) { Text("Rendre") }
+            },
+            dismissButton = { TextButton(onClick = { submitConfirmation = false }) { Text("Annuler") } }
         )
     }
 }
@@ -232,7 +294,7 @@ private fun QuizSetup(
     val seriesPool = remember(bank, series) { bank.filter(series = series) }
     val chapters = listOf(0 to "Tous les chapitres") + bank.chapters.filter { chapter ->
         seriesPool.any { it.chapter == chapter.id }
-    }.map { it.id to "${it.id}. ${it.title}" }
+    }.map { it.id to "${it.id}. ${it.short}" }
     val activeChapter = chapter.takeIf { id -> chapters.any { it.first == id } } ?: 0
     val pointPool = remember(bank, series, activeChapter) { bank.filter(activeChapter, series) }
     val pointChoices = pointOptions.filter { (point) -> point == 0 || pointPool.any { it.points == point } }
@@ -306,9 +368,12 @@ private fun QuizQuestionScreen(
     question: QuizQuestion,
     busy: Boolean,
     onChapter: (Int) -> Unit,
+    clock: String?,
+    examAnswered: Int?,
     onAnswer: (Int) -> Unit,
     onCheck: () -> Unit,
-    onNext: () -> Unit
+    onNext: () -> Unit,
+    examCommands: (@Composable () -> Unit)?
 ) {
     val selected = session.responses[question.id].orEmpty()
     val checked = question.id in session.checked
@@ -324,13 +389,17 @@ private fun QuizQuestionScreen(
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Text("Question ${session.position + 1} sur ${session.entries.size}", style = MaterialTheme.typography.labelLarge)
-            Text("${question.level} · ${question.points} ${pointWord(question.points)}",
-                color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+            Text(clock ?: "${question.level} · ${question.points} ${pointWord(question.points)}",
+                color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge,
+                modifier = if (clock != null) Modifier.testTag("exam-clock") else Modifier)
         }
-        LinearProgressIndicator(progress = { session.checked.size.toFloat() / session.entries.size }, modifier = Modifier.fillMaxWidth())
+        val completed = examAnswered ?: session.checked.size
+        LinearProgressIndicator(progress = { completed.toFloat() / session.entries.size }, modifier = Modifier.fillMaxWidth())
         Column(Modifier.weight(1f).verticalScroll(scroll).padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(question.prompt, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            if (clock != null) Text("${question.level} · ${question.points} ${pointWord(question.points)}",
+                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
             if (question.calculator) {
                 OutlinedButton(onClick = { calculatorOpen = true }) { Text("Calculatrice") }
             }
@@ -373,7 +442,7 @@ private fun QuizQuestionScreen(
                 }
             }
         }
-        Button(
+        if (examCommands != null) examCommands() else Button(
             onClick = if (checked) onNext else onCheck,
             enabled = !busy && (checked || selected.size == required),
             modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp).heightIn(min = 52.dp)
@@ -381,13 +450,14 @@ private fun QuizQuestionScreen(
             Text(if (!checked) "Valider la réponse" else if (session.position == session.entries.lastIndex) "Voir le bilan" else "Question suivante")
         }
     }
-    if (calculatorOpen) QuizCalculatorDialog(calculator, { calculator = it }, { calculatorOpen = false })
+    if (calculatorOpen) QuizCalculatorDialog(calculator, { calculator = it }, { calculatorOpen = false }, clock)
 }
 
 @Composable
 private fun QuizResult(
     session: QuizSession,
     bank: QuizBank,
+    mode: QuizMode,
     busy: Boolean,
     onChapter: (Int) -> Unit,
     onRestart: () -> Unit,
@@ -403,13 +473,23 @@ private fun QuizResult(
             ElevatedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Ton bilan", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                    if (session.expired) Text("Le temps est écoulé. Tes réponses ont été enregistrées.")
+                    if (mode == QuizMode.Exam) {
+                        val threshold = requireNotNull(bank.exam).passing
+                        Text(if (score.points >= threshold) "Seuil de réussite atteint" else "Seuil de réussite à travailler")
+                        Text("Seuil à $threshold points")
+                        val incomplete = session.entries.size - score.answered
+                        if (incomplete > 0) Text(if (incomplete == 1) "1 question incomplète" else "$incomplete questions incomplètes")
+                    }
                     Text("${score.points}/${score.total} ${pointWord(score.total)}", style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                     Text("${score.correct} ${if (score.correct == 1) "bonne réponse" else "bonnes réponses"} sur ${session.entries.size}")
                     if (missed.isNotEmpty()) Button(onClick = onRetry, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
                         Text("Revoir mes erreurs")
                     }
-                    OutlinedButton(onClick = onRestart, modifier = Modifier.fillMaxWidth()) { Text("Composer un autre quiz") }
+                    OutlinedButton(onClick = onRestart, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (mode == QuizMode.Exam) "Préparer un autre examen" else "Composer un autre quiz")
+                    }
                 }
             }
         }

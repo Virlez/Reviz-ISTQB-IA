@@ -124,7 +124,7 @@ private val keys = listOf(
 )
 
 @Composable
-internal fun QuizCalculatorDialog(state: CalculatorState, onChange: (CalculatorState) -> Unit, onClose: () -> Unit) {
+internal fun QuizCalculatorDialog(state: CalculatorState, onChange: (CalculatorState) -> Unit, onClose: () -> Unit, clock: String? = null) {
     Dialog(onDismissRequest = onClose) {
         Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
             Column(
@@ -135,6 +135,7 @@ internal fun QuizCalculatorDialog(state: CalculatorState, onChange: (CalculatorS
                     Text("Calculatrice", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     TextButton(onClick = onClose) { Text("Fermer") }
                 }
+                if (clock != null) Text("Temps restant · $clock", style = MaterialTheme.typography.labelLarge)
                 Surface(color = MaterialTheme.colorScheme.background, shape = MaterialTheme.shapes.medium) {
                     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }) {

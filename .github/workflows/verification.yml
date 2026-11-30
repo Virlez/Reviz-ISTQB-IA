@@ -8,26 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  web:
-    name: Quiz, calculatrice et mutations JavaScript
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run test:mutation
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: mutations-javascript
-          path: reports/mutation/
-
   android:
-    name: Lint, SQLite, WebView et mutations Android
+    name: Lint, SQLite et mutations Kotlin
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +22,7 @@ jobs:
           node-version: 24
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
-      - run: npm run test:mutation:android
+      - run: node tests/mutation-android.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,7 +32,7 @@ jobs:
             app/build/test-results/testDebugUnitTest/
 
   device:
-    name: Parcours réels avec Android et WebView
+    name: Parcours Compose sur Android
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

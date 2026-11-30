@@ -13,12 +13,41 @@ internal data class QuizQuestion(
     val correct: Set<Int>,
     val explanation: String,
     val calculator: Boolean,
-    val series: String?
+    val series: String?,
+    val practiceOnly: Boolean = false
 )
 
-internal data class QuizChapter(val id: Int, val title: String)
+internal data class QuizChapter(
+    val id: Int, val short: String, val title: String, val description: String,
+    val introduction: String, val takeaway: String, val pages: String,
+    val topics: List<StudyTopic>, val cards: List<StudyCard>
+)
 
-internal data class QuizBank(val chapters: List<QuizChapter>, val questions: List<QuizQuestion>) {
+internal data class StudyTopic(val section: String, val title: String, val paragraphs: List<String>)
+internal data class StudyCard(val section: String, val title: String, val points: List<String>,
+    val example: String, val pitfall: String, val visual: String)
+
+internal enum class QuizMode(val key: String, val title: String) {
+    Practice("entrainement", "Quiz corrigé"), Exam("examen", "Examen blanc")
+}
+
+internal data class ExamRules(val minutes: Int, val extendedMinutes: Int, val passing: Int, val distribution: List<List<Int>>) {
+    val count get() = distribution.sumOf { it.sum() }
+    val total get() = distribution.sumOf { (k2, k3) -> k2 + 2 * k3 }
+
+    fun draw(bank: QuizBank, duration: Int, now: Long, random: Random = Random.Default): QuizSession {
+        val selected = distribution.flatMapIndexed { index, weights ->
+            listOf("K2", "K3").zip(weights).flatMap { (level, count) ->
+                val pool = bank.questions.filter { !it.practiceOnly && it.chapter == index + 1 && it.level == level }.shuffled(random)
+                val groups = pool.groupBy { it.objective }.values
+                (groups.map { it.first() } + pool.filter { question -> groups.none { it.first() == question } }).take(count)
+            }
+        }
+        return QuizSession.create(selected.shuffled(random), random).copy(deadline = now + duration * 60_000L)
+    }
+}
+
+internal data class QuizBank(val chapters: List<QuizChapter>, val questions: List<QuizQuestion>, val exam: ExamRules? = null) {
     val byId = questions.associateBy { it.id }
 
     fun filter(chapter: Int = 0, series: String = "", points: Int = 0) = questions.filter {
@@ -36,7 +65,9 @@ internal data class QuizSession(
     val position: Int = 0,
     val responses: Map<Int, Set<Int>> = emptyMap(),
     val checked: Set<Int> = emptySet(),
-    val finished: Boolean = false
+    val finished: Boolean = false,
+    val deadline: Long? = null,
+    val expired: Boolean = false
 ) {
     val entry get() = entries[position]
 
@@ -62,6 +93,14 @@ internal data class QuizSession(
         position == entries.lastIndex -> copy(finished = true)
         else -> copy(position = position + 1)
     }
+
+    fun move(index: Int): QuizSession = if (finished || index !in entries.indices) this else copy(position = index)
+
+    fun isDue(now: Long) = !finished && deadline?.let { now >= it } == true
+
+    fun submit(expired: Boolean = false) = if (finished) this else copy(finished = true, expired = expired)
+
+    fun secondsRemaining(now: Long): Long = (((deadline ?: now) - now).coerceAtLeast(0) + 999) / 1000
 
     fun score(bank: QuizBank): QuizScore {
         var correct = 0
