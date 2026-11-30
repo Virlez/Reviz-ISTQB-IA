@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import java.math.BigDecimal
 import java.math.MathContext
+import kotlin.math.abs
 
 private const val INVALID = "Vérifie les nombres, les opérations et les parenthèses."
 private val calculationTokens = Regex("""\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[()+*/%\-]""", RegexOption.IGNORE_CASE)
@@ -89,8 +90,9 @@ internal data class CalculatorState(
         if (key == "=") {
             if (expression.isEmpty() || evaluated) return this
             return try {
-                val result = BigDecimal.valueOf(evaluateQuizCalculation(expression))
-                    .round(MathContext(15)).stripTrailingZeros().toString()
+                val number = evaluateQuizCalculation(expression)
+                val rounded = BigDecimal.valueOf(number).round(MathContext(15)).stripTrailingZeros()
+                val result = if (number == 0.0 || abs(number) in 1e-6..<1e21) rounded.toPlainString() else rounded.toString()
                 CalculatorState(result, display + " =", evaluated = true)
             } catch (exception: IllegalArgumentException) {
                 copy(error = exception.message ?: INVALID)

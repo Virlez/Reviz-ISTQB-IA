@@ -48,9 +48,9 @@ public class RevisionJourneyTest {
                 + "&& document.querySelector('#screen').textContent.includes('270 questions')");
         click("a[href='#entrainement']");
         nativeElement(By.text("Composer un quiz"));
-        nativeElement(By.text("Tous les chapitres")).click();
+        nativeElement(By.textContains("Tous les chapitres")).click();
         nativeElement(By.text("3. Machine learning")).click();
-        nativeElement(By.text("Mélanger les barèmes")).click();
+        nativeElement(By.textContains("Mélanger les barèmes")).click();
         nativeElement(By.text("3 points")).click();
         nativeElement(By.text("Démarrer le quiz")).click();
         nativeElement(By.text("Sélectionne trois réponses."));

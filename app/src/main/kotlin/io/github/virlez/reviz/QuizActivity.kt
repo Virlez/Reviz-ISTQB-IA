@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -21,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -286,7 +288,7 @@ private fun <T> QuizFilter(label: String, value: T, items: List<Pair<T, String>>
             ) {
                 Text(items.firstOrNull { it.first == value }?.second ?: "Aucune question",
                     modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text("▾")
+                Text("▾", Modifier.clearAndSetSemantics {})
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 items.forEach { (id, name) ->
@@ -342,12 +344,10 @@ private fun QuizQuestionScreen(
                     else -> MaterialTheme.colorScheme.surfaceVariant
                 }
                 Surface(color = color, shape = MaterialTheme.shapes.medium) {
-                    Row(Modifier.fillMaxWidth().selectable(
-                        selected = isSelected,
-                        enabled = !busy && !checked && (required == 1 || isSelected || selected.size < required),
-                        role = if (required == 1) Role.RadioButton else Role.Checkbox,
-                        onClick = { onAnswer(answer) }
-                    ).heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+                    val enabled = !busy && !checked && (required == 1 || isSelected || selected.size < required)
+                    val choice = if (required == 1) Modifier.selectable(isSelected, enabled, Role.RadioButton) { onAnswer(answer) }
+                    else Modifier.toggleable(isSelected, enabled, Role.Checkbox) { onAnswer(answer) }
+                    Row(Modifier.fillMaxWidth().then(choice).heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         if (required == 1) RadioButton(selected = isSelected, onClick = null)
                         else Checkbox(checked = isSelected, onCheckedChange = null)
