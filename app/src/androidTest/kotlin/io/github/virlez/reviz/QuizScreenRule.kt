@@ -127,8 +127,12 @@ class QuizScreenRule private constructor(private val compose: ComposeTestRule) :
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
             assertTrue("$label: le texte doit exposer sa mise en page", it(layouts))
         }
-        assertTrue("$label: texte tronqué ou sans mise en page",
-            layouts.isNotEmpty() && layouts.none { it.hasVisualOverflow })
+        assertTrue("$label : aucun résultat de mesure", layouts.isNotEmpty())
+        for (layout in layouts) {
+            assertTrue("$label : texte tronqué, boîte ${layout.size}, " +
+                "${layout.lineCount} ligne(s), largeur=${layout.didOverflowWidth}, hauteur=${layout.didOverflowHeight}",
+                !layout.hasVisualOverflow)
+        }
     }
 
     fun assertClock() {

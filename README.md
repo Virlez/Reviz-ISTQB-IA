@@ -9,6 +9,8 @@ Application Android native en Kotlin et Jetpack Compose pour réviser deux certi
 - Les schémas suivent une colonne sur petit écran et gardent leurs titres, étapes et légendes sous forme de texte lisible par les technologies d’assistance. Les outils interactifs historiques de CT-AI restent disponibles.
 - Les onglets Accueil, Fiches, Quiz et Examen utilisent des pictogrammes vectoriels de 24 dp, sans réduire la zone tactile.
 
+Le lien de chaque chapitre ouvre le [syllabus officiel CT-AI v2.0 en français](https://cftl.fr/wp-content/uploads/2026/06/ISTQB-_CT-AI_Syllabus_v2.0-FR.pdf) ou le [syllabus CT-GenAI v1.1 en français](https://cftl.fr/wp-content/uploads/2026/06/CT-GenAI-Syllabus-v1.1-FR.pdf) à la page correspondante.
+
 ## Parcours CT-AI v2.0
 
 - **Fiches** — 14 fiches express avec sections du syllabus, exemples et pièges fréquents, en complément des sept synthèses de chapitre. La recherche couvre l’ensemble des fiches.

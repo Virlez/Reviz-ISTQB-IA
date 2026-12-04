@@ -17,18 +17,23 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -96,6 +101,14 @@ class MainActivity : ComponentActivity() {
             Toast.makeText(this, R.string.link_unavailable, Toast.LENGTH_SHORT).show()
         }
     }
+}
+
+internal fun chapterSyllabusUrl(certification: Certification, officialUrl: String, pages: String): String {
+    val pdf = if (certification == Certification.Ai) {
+        "https://cftl.fr/wp-content/uploads/2026/06/ISTQB-_CT-AI_Syllabus_v2.0-FR.pdf"
+    } else officialUrl
+    val page = pages.substringBefore('–').toIntOrNull()?.takeIf { it > 0 }
+    return if (page == null) pdf else "$pdf#page=$page"
 }
 
 internal fun syllabusIntent(url: String): Intent? {
@@ -206,9 +219,7 @@ private fun LibraryScreen(
                                     }
                                 },
                                 quiz = { openQuiz(chapter.id) }, official = {
-                                    val page = chapter.pages.substringBefore('–').toIntOrNull()
-                                    val anchor = if (certification == Certification.GenAi && page != null) "#page=$page" else ""
-                                    openSyllabus(content.officialUrl + anchor)
+                                    openSyllabus(chapterSyllabusUrl(certification, content.officialUrl, chapter.pages))
                                 }
                             )
                         }
@@ -216,20 +227,13 @@ private fun LibraryScreen(
                     }
                 }
             }
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surface, windowInsets = WindowInsets(0)) {
-                NavigationBarItem(selected = page == LibraryPage.Home, onClick = { page = LibraryPage.Home },
-                    modifier = Modifier.testTag("nav-item-home"),
-                    icon = { NavIcon(R.drawable.nav_home, "nav-icon-home") }, label = { Text("Accueil") })
-                NavigationBarItem(selected = page == LibraryPage.Chapters || page == LibraryPage.Chapter,
-                    onClick = { page = LibraryPage.Chapters }, modifier = Modifier.testTag("nav-item-cards"),
-                    icon = { NavIcon(R.drawable.nav_cards, "nav-icon-cards") }, label = { Text("Fiches") })
-                NavigationBarItem(selected = false, onClick = { openQuiz(0) },
-                    modifier = Modifier.testTag("nav-item-quiz"),
-                    icon = { NavIcon(R.drawable.nav_quiz, "nav-icon-quiz") }, label = { Text("Quiz") })
-                NavigationBarItem(selected = false, onClick = openExam,
-                    modifier = Modifier.testTag("nav-item-exam"),
-                    icon = { NavIcon(R.drawable.nav_exam, "nav-icon-exam") }, label = { Text("Examen") })
-            }
+            RevizNavigation(
+                page = page,
+                showHome = { page = LibraryPage.Home },
+                showChapters = { page = LibraryPage.Chapters },
+                openQuiz = { openQuiz(0) },
+                openExam = openExam
+            )
         }
     }
 }
@@ -246,9 +250,55 @@ private fun CertificationSelector(certification: Certification, select: (Certifi
     }
 }
 
+private data class RevizTab(
+    val key: String, val label: String, @DrawableRes val icon: Int, val selected: Boolean, val open: () -> Unit
+)
+
 @Composable
-private fun NavIcon(@DrawableRes drawable: Int, tag: String) {
-    Icon(painterResource(drawable), contentDescription = null, modifier = Modifier.size(24.dp).testTag(tag))
+private fun RevizNavigation(
+    page: LibraryPage, showHome: () -> Unit, showChapters: () -> Unit, openQuiz: () -> Unit, openExam: () -> Unit
+) {
+    val tabs = listOf(
+        RevizTab("home", "Accueil", R.drawable.nav_home, page == LibraryPage.Home, showHome),
+        RevizTab("cards", "Fiches", R.drawable.nav_cards, page == LibraryPage.Chapters || page == LibraryPage.Chapter, showChapters),
+        RevizTab("quiz", "Quiz", R.drawable.nav_quiz, false, openQuiz),
+        RevizTab("exam", "Examen", R.drawable.nav_exam, false, openExam)
+    )
+    Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup()) {
+            for (tab in tabs) {
+                val colors = MaterialTheme.colorScheme
+                Column(
+                    Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp)
+                        .testTag("nav-item-${tab.key}")
+                        .selectable(selected = tab.selected, role = Role.Tab, onClick = tab.open)
+                        .padding(horizontal = 4.dp, vertical = 7.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.Top)
+                ) {
+                    Surface(
+                        Modifier.widthIn(max = 52.dp).fillMaxWidth().height(32.dp),
+                        shape = MaterialTheme.shapes.extraLarge,
+                        color = if (tab.selected) colors.secondaryContainer else Color.Transparent
+                    ) {
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Icon(painterResource(tab.icon), contentDescription = null,
+                                modifier = Modifier.size(24.dp).testTag("nav-icon-${tab.key}"),
+                                tint = if (tab.selected) colors.onSecondaryContainer else colors.onSurfaceVariant)
+                        }
+                    }
+                    Text(
+                        tab.label,
+                        Modifier.fillMaxWidth(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (tab.selected) colors.onSurface else colors.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        softWrap = true
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable
