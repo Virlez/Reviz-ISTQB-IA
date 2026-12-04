@@ -142,7 +142,7 @@ public class RevisionJourneyTest {
         device.pressBack();
         screen.expect("Session en cours");
         device.pressBack();
-        screen.expect("Révise l’ISTQB® Tester avec l’IA générative.");
+        screen.scrollAndExpect("Révise l’ISTQB® Tester avec l’IA générative.", false);
         screen.click("CT-AI v2.0");
         screen.expect("Révise l’ISTQB® Test d’IA.");
         screen.click("Examen");
