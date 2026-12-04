@@ -83,7 +83,7 @@ class GenAiCertificationTest {
         assertEquals(session, reopened.practice)
         assertEquals(question, reopened.bank.byId[oldQuestionId])
         StudyDatabase(context, Certification.GenAi).use { database ->
-            assertEquals(8, database.readableDatabase.version)
+            assertEquals(9, database.readableDatabase.version)
         }
     }
 

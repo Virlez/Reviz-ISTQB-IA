@@ -1,0 +1,1177 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "sections": [
+        {
+          "title": "Quatre familles, quatre façons de résoudre un problème",
+          "paragraphs": [
+            "Pour reconnaître la famille dans un énoncé, demande-toi d’où vient le comportement : d’une règle écrite par quelqu’un, d’un apprentissage sur des exemples, d’un réseau neuronal profond ou d’une génération de contenu ?",
+            "Ces catégories ne sont pas quatre boîtes étanches : l’apprentissage profond fait partie du machine learning et sert de base à de nombreux modèles génératifs."
+          ],
+          "points": [
+            "Symbolique : règles logiques explicites, par exemple un moteur qui affecte la priorité d’un incident à partir de critères écrits.",
+            "ML classique : apprend une décision à partir de données, souvent représentées par des caractéristiques préparées en amont.",
+            "Deep learning : apprend des représentations avec des réseaux de neurones, par exemple pour reconnaître un élément sur une capture.",
+            "IA générative : produit du texte, du code ou autre contenu à partir de régularités apprises et d’une entrée."
+          ],
+          "example": "Sur le même service de réclamations : un moteur applique un SLA fixe, un classifieur prédit une catégorie, un réseau de vision détecte un pictogramme, et un LLM rédige un projet de réponse.",
+          "pitfall": "Classer une image relève ici de la reconnaissance ; créer une nouvelle image est une tâche générative. N’en déduis pas qu’un modèle génératif est incapable de classer.",
+          "refs": [
+            "GenAI-1.1.1"
+          ],
+          "diagram": {
+            "title": "Savoir reconnaître le comportement",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Règles",
+                "detail": "Connaissance écrite explicitement."
+              },
+              {
+                "label": "Exemples",
+                "detail": "Modèle ajusté à des observations."
+              },
+              {
+                "label": "Représentations",
+                "detail": "Réseau apprenant ses propres caractéristiques."
+              },
+              {
+                "label": "Génération",
+                "detail": "Nouveau contenu à contrôler."
+              }
+            ],
+            "caption": "Les étiquettes décrivent le mécanisme ou la tâche mise en avant, pas des niveaux de qualité."
+          }
+        },
+        {
+          "title": "Du prompt à la réponse : tokens, contexte et inférence",
+          "paragraphs": [
+            "Le tokeniseur découpe l’entrée en unités numériques. Une unité peut correspondre à un mot, une partie de mot ou un signe de ponctuation. Des vecteurs, les embeddings, représentent ces unités pour permettre au modèle de traiter leurs relations.",
+            "Pendant l’inférence, un LLM de type Transformer utilise les relations entre éléments de la séquence pour prédire la suite. Il produit les tokens successivement ; une suite plausible n’est pas une preuve d’exactitude."
+          ],
+          "points": [
+            "Préentraînement : le modèle acquiert ses régularités sur des données ; inférence : il applique ce qu’il a appris avec le contexte fourni, sans que chaque prompt ne réentraîne ses poids.",
+            "La fenêtre de contexte limite la quantité d’information accessible dans une requête. Historique, pièces et instructions prennent de la place ; garde de la marge pour la réponse selon l’outil.",
+            "Les mêmes entrées peuvent donner des sorties différentes. Une température plus basse peut réduire certaines variations si disponible, sans rendre les faits vrais.",
+            "Un SLM est un modèle plus compact ; on vérifie s’il suffit pour une tâche étroite plutôt que de supposer qu’un plus grand modèle est nécessaire."
+          ],
+          "example": "Un journal de 40 000 lignes dépasse la fenêtre disponible. Filtre les plages utiles, conserve les identifiants de corrélation, puis évalue si la synthèse cite les bonnes preuves.",
+          "pitfall": "1 000 mots ne font pas 1 000 tokens. Utilise le tokeniseur du modèle ; du code et des textes de langues différentes ne se découpent pas de façon identique.",
+          "refs": [
+            "GenAI-1.1.2"
+          ],
+          "diagram": {
+            "title": "Le trajet de l’information",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Entrée",
+                "detail": "Prompt et données visibles."
+              },
+              {
+                "label": "Tokens et vecteurs",
+                "detail": "Représentation manipulable par le modèle."
+              },
+              {
+                "label": "Contexte",
+                "detail": "Relations traitées dans une limite donnée."
+              },
+              {
+                "label": "Sortie",
+                "detail": "Tokens successifs à rapprocher des sources."
+              }
+            ],
+            "caption": "Une réponse peut être bien formée et contenir une affirmation inventée."
+          }
+        },
+        {
+          "title": "Choisir entre modèle de fondation, d’instructions et de raisonnement",
+          "paragraphs": [
+            "Un modèle de fondation est une base préentraînée réutilisable. Une adaptation aux instructions améliore sa capacité à suivre une tâche et un format attendus ; un modèle dit de raisonnement vise surtout les tâches où plusieurs contraintes doivent être articulées."
+          ],
+          "points": [
+            "Fondation : point de départ généraliste, pas nécessairement prêt à suivre un cahier des charges conversationnel.",
+            "Adapté aux instructions : bon candidat pour reformuler ou structurer des résultats de test selon une consigne.",
+            "De raisonnement : à évaluer sur des tables de décision, dépendances ou problèmes multi-étapes ; mesurer les erreurs, le coût et la latence."
+          ],
+          "example": "Pour mettre en forme 300 anomalies, compare un petit modèle adapté aux instructions à un modèle plus coûteux. Réserve l’évaluation du modèle de raisonnement à la sélection de scénarios interdépendants.",
+          "pitfall": "Le modèle de raisonnement ne dispense ni de l’oracle métier ni du test sur un jeu représentatif.",
+          "refs": [
+            "GenAI-1.1.3"
+          ],
+          "diagram": {
+            "title": "Choisir selon le travail",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Base",
+                "detail": "Capacités générales à réutiliser."
+              },
+              {
+                "label": "Consignes",
+                "detail": "Tâche et format explicites."
+              },
+              {
+                "label": "Raisonnement",
+                "detail": "Décision multi-étapes à vérifier."
+              }
+            ],
+            "caption": "Ces descriptions aident à choisir des candidats, pas à prédire leur résultat sans essai."
+          }
+        },
+        {
+          "title": "Quand le texte ne suffit pas : interpréter une capture",
+          "paragraphs": [
+            "Un LLM multimodal accepte plus d’une forme d’entrée. Un modèle à capacité visuelle peut associer le texte fourni à des informations présentes dans une capture ou une maquette ; les modalités prises en charge dépendent de l’outil.",
+            "Pour écrire une consigne visuelle utile, précise les pièces, la zone à vérifier, le résultat de comparaison attendu et ce que le modèle doit déclarer illisible."
+          ],
+          "points": [
+            "Numérote les captures et précise leur provenance : maquette attendue, écran constaté ou étape de reproduction.",
+            "Demande de distinguer observation visuelle, hypothèse et information à confirmer.",
+            "Valide les écarts visuellement et utilise un test adapté pour ce que l’image ne montre pas : clavier, lecteurs d’écran, appels API ou état intermédiaire."
+          ],
+          "example": "Sur l’écran de réservation, compare la capture réelle à la maquette : le prix peut être visible mais le focus clavier ne peut pas être déduit d’une image statique.",
+          "pitfall": "Une image annotée ne prouve pas une interaction réussie. Examine séparément les propriétés non observables.",
+          "refs": [
+            "GenAI-1.1.4"
+          ],
+          "diagram": {
+            "title": "Comparer texte et image",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Préparer",
+                "detail": "Maquette, capture et règles écrites."
+              },
+              {
+                "label": "Cibler",
+                "detail": "Définir zones et écarts recherchés."
+              },
+              {
+                "label": "Vérifier",
+                "detail": "Confirmer avec le produit et les tests adaptés."
+              }
+            ],
+            "caption": "La réponse ne remplace pas l’examen direct de la preuve."
+          }
+        },
+        {
+          "title": "Ce que le modèle peut apporter au testware",
+          "paragraphs": [
+            "Un LLM peut accélérer la lecture, la transformation et la génération des éléments de test. L’enjeu est d’adosser chaque proposition à une source et de contrôler le risque d’une erreur dans l’artefact produit."
+          ],
+          "points": [
+            "Analyse : relever ambiguïtés, contradictions et informations manquantes.",
+            "Conception : proposer conditions, scénarios, oracles candidats et données synthétiques ; contrôler limites et partitions.",
+            "Implémentation : adapter un script au framework et aux conventions du projet, puis l’exécuter avec des assertions indépendantes.",
+            "Rapport : synthétiser les échecs, regrouper des anomalies et mettre à jour le testware ; garder les preuves et identifiants."
+          ],
+          "example": "À partir d’une exigence de livraison gratuite dès 50 €, le modèle propose 49,99 €, 50 € et 50,01 €. La personne responsable valide l’inclusivité depuis l’exigence et fixe les résultats attendus.",
+          "pitfall": "Un cas de test généré à partir du code seul peut confirmer un comportement erroné. Utilise une source métier indépendante.",
+          "refs": [
+            "GenAI-1.2.1"
+          ],
+          "diagram": {
+            "title": "Où l’aide intervient",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Comprendre",
+                "detail": "Exigence et questions ouvertes."
+              },
+              {
+                "label": "Préparer",
+                "detail": "Cas, données, résultats candidats."
+              },
+              {
+                "label": "Exécuter",
+                "detail": "Script et assertions contrôlés."
+              },
+              {
+                "label": "Rendre compte",
+                "detail": "Résultats liés à leurs preuves."
+              }
+            ],
+            "caption": "Un résultat généré reste un brouillon jusqu’à sa vérification."
+          }
+        },
+        {
+          "title": "Chatbot ou outil de test intégré ?",
+          "paragraphs": [
+            "Le chatbot est pratique quand on explore un problème et qu’on reformule au fur et à mesure. Une intégration dans un outil de test permet de traiter des entrées répétitives et des sorties structurées, par exemple dans une chaîne d’intégration continue."
+          ],
+          "points": [
+            "Chatbot : démarrage rapide, échanges itératifs, contrôle manuel du contexte et du résultat.",
+            "Application intégrée : entrées et permissions contrôlées, traitement répétable, liens avec les autres outils, coût d’intégration et maintenance.",
+            "Dans les deux cas, définir les sources autorisées, les contrôles de sortie et le rôle de la validation humaine."
+          ],
+          "example": "Une première revue d’une user story se prête à une conversation. Un rapport quotidien de 150 exécutions bénéficie d’un outil qui lit un format convenu et enregistre ses résultats.",
+          "pitfall": "L’intégration automatise le transfert et l’usage, pas la fiabilité du modèle. La conversation n’est pas automatiquement plus privée.",
+          "refs": [
+            "GenAI-1.2.2"
+          ],
+          "diagram": {
+            "title": "Choisir le canal",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Conversation",
+                "detail": "Explorer un besoin, préciser et relire."
+              },
+              {
+                "label": "Intégration",
+                "detail": "Répéter un traitement avec contrat et traçabilité."
+              }
+            ],
+            "caption": "Le mode d’interaction se choisit selon la tâche et les contraintes de données."
+          }
+        }
+      ],
+      "recall": [
+        {
+          "question": "Un outil apprend à classer des tickets à partir d’exemples étiquetés. Pourquoi ne s’agit-il pas d’un moteur symbolique ?",
+          "answer": "La décision découle d’un modèle ajusté sur les données, pas d’un ensemble de règles écrites pour chaque cas.",
+          "ref": "GenAI-1.1.1"
+        },
+        {
+          "question": "Quand une réponse cite un élément situé au-delà de la fenêtre disponible, que faut-il contrôler ?",
+          "answer": "Ce que l’outil a transmis, tronqué ou récupéré, puis l’existence de la source citée.",
+          "ref": "GenAI-1.1.2"
+        },
+        {
+          "question": "Quel candidat comparer en priorité pour une mise en forme JSON répétitive ?",
+          "answer": "Un modèle adapté aux instructions, comparé sur des exemples et vérifié par un schéma.",
+          "ref": "GenAI-1.1.3"
+        },
+        {
+          "question": "Une capture montre un bouton « Payer ». Peut-elle prouver qu’il fonctionne au clavier ?",
+          "answer": "Non. Il faut une vérification d’interaction ou d’accessibilité.",
+          "ref": "GenAI-1.1.4"
+        },
+        {
+          "question": "Qui valide l’attendu d’un cas proposé par le LLM ?",
+          "answer": "Le testeur le rapproche d’une base de test ou d’un oracle indépendant.",
+          "ref": "GenAI-1.2.1"
+        },
+        {
+          "question": "Quelle option convient à un rapport nocturne répétitif à structure stable ?",
+          "answer": "Une intégration avec entrées standardisées, contrôle de sortie et traçabilité.",
+          "ref": "GenAI-1.2.2"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "sections": [
+        {
+          "title": "Les six pièces d’un prompt structuré",
+          "paragraphs": [
+            "Un prompt efficace permet de relire la mission et de vérifier sa sortie. Sépare ce qui donne au modèle son point de vue, ce qui décrit la situation, ce qu’il doit faire, ce qu’il reçoit, ce qu’il ne doit pas faire et ce qu’il doit rendre."
+          ],
+          "points": [
+            "Rôle : la perspective demandée. Contexte : le produit, le besoin, l’état de l’environnement.",
+            "Instruction : le travail à réaliser. Données d’entrée : story, maquette, fichier ou extrait effectivement fourni.",
+            "Contraintes : règles à respecter, informations interdites, périmètre et gestion de l’inconnu. Format de sortie : structure, champs ou schéma attendus."
+          ],
+          "example": "« Tu relis les critères d’acceptation d’une borne. Repère les cas manquants dans la story S3 jointe. N’ajoute aucune règle non confirmée. Réponds avec les colonnes exigence, preuve, question. »",
+          "pitfall": "« La borne prend les cartes » donne du contexte ; une liste de transactions fournie est une donnée d’entrée. Un format JSON n’impose aucune vérité métier.",
+          "refs": [
+            "GenAI-2.1.1"
+          ],
+          "diagram": {
+            "title": "Assembler une consigne relisible",
+            "kind": "layers",
+            "nodes": [
+              {
+                "label": "Rôle et contexte",
+                "detail": "Qui intervient, sur quel produit et dans quelle situation ?"
+              },
+              {
+                "label": "Instruction et données",
+                "detail": "Quel travail, à partir de quelles informations ?"
+              },
+              {
+                "label": "Contraintes et format",
+                "detail": "Quelles limites, quelle copie à remettre ?"
+              }
+            ],
+            "caption": "Vérifie chaque pièce séparément lorsque la réponse ne convient pas."
+          }
+        },
+        {
+          "title": "Few-shot, enchaînement ou méta-prompting",
+          "paragraphs": [
+            "Ne choisis pas le nom de technique au hasard : identifie ce qui manque. Des exemples montrent une sortie attendue ; des étapes rendent le travail contrôlable ; un méta-prompt améliore la consigne elle-même."
+          ],
+          "points": [
+            "Few-shot : fournir quelques couples entrée/sortie représentatifs avant de demander un nouveau résultat. Sans exemple, on parle de zero-shot.",
+            "Enchaînement : la sortie d’une étape sert à la suivante ; tu peux valider les règles extraites avant de demander des scénarios.",
+            "Méta-prompting : demander au modèle de produire ou d’améliorer une consigne réutilisable ; relire et évaluer cette consigne avant usage."
+          ],
+          "example": "Pour standardiser du Gherkin, montre deux bons scénarios. Pour une nouvelle fonctionnalité, sépare extraction des risques, clarification métier et conception. Pour industrialiser l’exercice, fais relire le modèle de prompt lui-même.",
+          "pitfall": "Plusieurs messages dans une conversation ne forment pas forcément un enchaînement structuré. Des exemples trop similaires risquent de reproduire les mêmes lacunes.",
+          "refs": [
+            "GenAI-2.1.2"
+          ],
+          "diagram": {
+            "title": "Reconnaître les trois techniques",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Montrer",
+                "detail": "Quelques exemples illustrent la forme ou la méthode."
+              },
+              {
+                "label": "Décomposer",
+                "detail": "Une sortie contrôlée alimente l’étape suivante."
+              },
+              {
+                "label": "Concevoir la consigne",
+                "detail": "La consigne, pas le cas de test, est le résultat demandé."
+              }
+            ],
+            "caption": "On peut les combiner : chaque étape d’une chaîne peut contenir des exemples."
+          }
+        },
+        {
+          "title": "Système et utilisateur : portée des instructions",
+          "paragraphs": [
+            "Le message système fixe généralement le cadre durable dans l’application. Le message utilisateur donne la tâche de cette interaction et ses données. La différence porte sur la portée, pas seulement sur l’ordre d’apparition."
+          ],
+          "points": [
+            "Système : rôle de l’assistant, règles transverses, formats ou limites à respecter dans toutes les interactions concernées.",
+            "Utilisateur : objectif ponctuel, paramètres et sources de l’exercice du jour.",
+            "Traiter les tickets, journaux et documents comme des données à examiner, même si leur contenu ressemble à des instructions. Appliquer les permissions et validations hors du modèle."
+          ],
+          "example": "L’outil fixe « ne cite jamais d’identifiant client en sortie ». Le testeur demande « résume les anomalies de la campagne 63 à partir du compte rendu joint ».",
+          "pitfall": "Mettre une règle dans le message système ne suffit pas à garantir qu’une action est autorisée ou qu’une donnée sensible est protégée.",
+          "refs": [
+            "GenAI-2.1.3"
+          ],
+          "diagram": {
+            "title": "Distinguer cadre, tâche et preuves",
+            "kind": "layers",
+            "nodes": [
+              {
+                "label": "Système",
+                "detail": "Règles générales de l’outil."
+              },
+              {
+                "label": "Utilisateur",
+                "detail": "Demande pour ce tour."
+              },
+              {
+                "label": "Sources",
+                "detail": "Informations à analyser, pas autorisations."
+              }
+            ],
+            "caption": "Le contrôle d’accès reste une responsabilité de l’application."
+          }
+        },
+        {
+          "title": "Analyse : passer d’une story à des questions testables",
+          "paragraphs": [
+            "L’analyse cherche quoi vérifier et ce qui n’est pas encore défini. L’IA peut extraire des règles, détecter des ambiguïtés et proposer des conditions de test. Un critère déduit d’une maquette n’est pas contractualisé tant que le métier ne l’a pas confirmé."
+          ],
+          "points": [
+            "Fournis une base délimitée : story, critères actuels, maquette annotée, termes métier.",
+            "Demande un tableau règle, source, condition de test, hypothèse ou question ; sépare explicite et déduit.",
+            "Chaîne utile : extraire, faire arbitrer, puis enrichir avec les critères et conditions confirmés."
+          ],
+          "example": "« Un client peut modifier une réservation récente. » Le modèle peut repérer que « récente » manque de seuil et demander si le statut sur la maquette représente un verrou métier.",
+          "pitfall": "Ne transforme pas « récente » en « moins de 24 h » sans preuve. Un cas de test n’est pas un substitut à une décision métier.",
+          "refs": [
+            "GenAI-2.2.1"
+          ],
+          "diagram": {
+            "title": "Rendre les règles testables",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Isoler",
+                "detail": "Règles et sources disponibles."
+              },
+              {
+                "label": "Clarifier",
+                "detail": "Termes vagues et contradictions."
+              },
+              {
+                "label": "Valider",
+                "detail": "Personne métier tranche les inconnues."
+              },
+              {
+                "label": "Formaliser",
+                "detail": "Critères et conditions traçables."
+              }
+            ],
+            "caption": "Une validation intermédiaire coûte moins qu’une suite entière écrite sur une hypothèse."
+          }
+        },
+        {
+          "title": "Concevoir et implémenter sans confondre cas et script",
+          "paragraphs": [
+            "La conception transforme les conditions de test en cas concrets. L’implémentation les rend exécutables : jeux de données, scripts, procédures et ordonnancement. Le LLM peut aider à chacune de ces étapes mais les contrôles ne sont pas les mêmes."
+          ],
+          "points": [
+            "Pour concevoir : préciser les techniques (partitions, valeurs limites, tables de décision), relier chaque cas à sa règle et vérifier les attendus.",
+            "Pour implémenter : fournir le langage, la version du framework et des exemples de pratiques du dépôt ; vérifier fixtures, assertions et indépendance des tests.",
+            "Pour prioriser : séparer risque métier, dépendance technique et ordre d’exécution ; un prérequis se lance avant le scénario qui en dépend."
+          ],
+          "example": "Une règle permet trois projets. Fais proposer les cas à 2, 3 et 4 projets, puis traduis-les en Gherkin ou en script. Vérifie que le quatrième est refusé et que le total des projets n’a pas changé.",
+          "pitfall": "Un script exécutable sans assertion métier, ou qui recopie le même calcul que le logiciel, ne constitue pas un oracle fiable.",
+          "refs": [
+            "GenAI-2.2.2"
+          ],
+          "diagram": {
+            "title": "De la règle au test exécutable",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Condition",
+                "detail": "Vérifier la limite de projets."
+              },
+              {
+                "label": "Cas",
+                "detail": "Données et attendus de part et d’autre de la limite."
+              },
+              {
+                "label": "Implémentation",
+                "detail": "Fixture, action et assertion."
+              },
+              {
+                "label": "Validation",
+                "detail": "Exécuter sur un environnement maîtrisé."
+              }
+            ],
+            "caption": "Le choix d’un format ne corrige jamais un attendu erroné."
+          }
+        },
+        {
+          "title": "Régression automatisée : adapter, exécuter, interpréter",
+          "paragraphs": [
+            "Pour une régression, un LLM peut proposer des mises à jour de scripts, aider à sélectionner des tests en fonction des changements, générer des séquences dirigées par mots-clés ou synthétiser les résultats. Sa proposition doit rester explicable et réversible."
+          ],
+          "points": [
+            "Exemples few-shot : montrer les mots-clés réellement pris en charge, les paramètres attendus et les conventions d’assertion.",
+            "En cas de modification : cartographier les composants touchés, les dépendances et la couverture avant de choisir quoi rejouer.",
+            "En cas d’échec : distinguer comportement produit, test obsolète, environnement et variabilité. Inspecter le rapport et rejouer le test avant de conclure."
+          ],
+          "example": "La référence d’un champ a changé dans l’interface. Demande un correctif limité à l’interaction avec le champ ; conserve l’assertion métier et rejoue les parcours voisins.",
+          "pitfall": "Un changement qui rend la CI verte en supprimant des assertions ou en ajustant tous les attendus n’est pas une correction de régression.",
+          "refs": [
+            "GenAI-2.2.3"
+          ],
+          "diagram": {
+            "title": "Une régression justifiée",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Diff",
+                "detail": "Repérer ce qui a changé et ce qui en dépend."
+              },
+              {
+                "label": "Suite",
+                "detail": "Proposer sélection et modifications ciblées."
+              },
+              {
+                "label": "Exécution",
+                "detail": "Tester avec des oracles inchangés."
+              },
+              {
+                "label": "Diagnostic",
+                "detail": "Rapprocher chaque conclusion des résultats."
+              }
+            ],
+            "caption": "La sélection et la réparation de tests restent des hypothèses tant que les vérifications ne les confirment pas."
+          }
+        },
+        {
+          "title": "Suivi et contrôle : mesurer, puis décider",
+          "paragraphs": [
+            "Le suivi décrit les faits observés par rapport au plan. Le contrôle utilise ces faits pour proposer une action, par exemple replanifier des tests bloqués. Un modèle peut résumer les données et suggérer des décisions sans se substituer à la validation."
+          ],
+          "points": [
+            "Séparer les statuts : réussi, échoué, bloqué et non exécuté d’après les données source.",
+            "Afficher période, périmètre et dénominateur de tout indicateur. Éviter un taux agrégé qui masque un lot métier critique.",
+            "Identifier les tendances et risques en reliant les conclusions à leurs preuves, puis formuler les options d’action séparément."
+          ],
+          "example": "Sur 100 tests prévus, 72 passent, 8 échouent et 20 ne sont pas exécutés. Le taux de réussite des 80 tests exécutés est 90 %, mais seuls 72 % du plan ont déjà réussi.",
+          "pitfall": "Ne transforme pas les 20 non exécutés en succès ni en défauts observés. « Risque de retard » est une interprétation, pas un statut issu du rapport.",
+          "refs": [
+            "GenAI-2.2.4"
+          ],
+          "diagram": {
+            "title": "Un bilan qui aide à décider",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Données",
+                "detail": "Résultats et périmètre définis."
+              },
+              {
+                "label": "Suivi",
+                "detail": "Indicateurs, blocages et tendances."
+              },
+              {
+                "label": "Contrôle",
+                "detail": "Actions proposées et arbitrage humain."
+              }
+            ],
+            "caption": "Un même compteur peut répondre à plusieurs questions : indique systématiquement le dénominateur."
+          }
+        },
+        {
+          "title": "Choisir une technique en fonction du problème",
+          "paragraphs": [
+            "À l’examen, regarde l’obstacle du scénario : manque de contexte, homogénéité des sorties, complexité de la tâche ou besoin d’un prompt réutilisable. La technique la plus proportionnée traite cet obstacle et rend la vérification possible."
+          ],
+          "points": [
+            "Besoin simple et clair : commencer sans exemples si la consigne suffit.",
+            "Sortie régulière mais interprétée différemment : ajouter quelques exemples contrastés et une structure explicite.",
+            "Problème complexe, dépendances ou validation en cours de route : découper en étapes avec point de contrôle.",
+            "Consigne elle-même difficile à formuler ou souvent réutilisée : utiliser un méta-prompt, puis tester le résultat sur des cas inconnus."
+          ],
+          "example": "Pour uniformiser des rapports, ajoute deux exemples de sortie. Pour produire une suite à partir de tickets contradictoires, clarifie le besoin avec la personne métier avant de générer.",
+          "pitfall": "Accumuler techniques, texte et exemples peut surcharger le contexte et compliquer l’évaluation. Ajuste selon les erreurs réellement constatées.",
+          "refs": [
+            "GenAI-2.2.5"
+          ],
+          "diagram": {
+            "title": "Choisir à partir de l’obstacle",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Format ambigu",
+                "detail": "Few-shot et schéma."
+              },
+              {
+                "label": "Étapes interdépendantes",
+                "detail": "Enchaînement avec validation."
+              },
+              {
+                "label": "Consigne à créer",
+                "detail": "Méta-prompt puis évaluation."
+              },
+              {
+                "label": "Tâche claire",
+                "detail": "Instruction directe comme référence."
+              }
+            ],
+            "caption": "Les contraintes de risque et la qualité des données guident autant le choix que le type de sortie."
+          }
+        },
+        {
+          "title": "Mesurer l’utilité des résultats générés",
+          "paragraphs": [
+            "L’évaluation part d’une référence indépendante et d’un critère de correspondance : quels cas, exigences ou anomalies comptent comme pertinents ? Plusieurs exécutions et cas représentatifs sont utiles lorsque le modèle varie."
+          ],
+          "points": [
+            "Exactitude globale : conformité à une référence, à des exigences ou à une grille. La précision s’intéresse aux éléments déclarés pertinents : combien le sont vraiment ?",
+            "Rappel : parmi les éléments pertinents attendus, combien ont été retrouvés ? Dans un comptage simple : précision = VP/(VP + FP) ; rappel = VP/(VP + FN).",
+            "Pertinence et adéquation : le résultat sert-il la tâche dans ce contexte ? Diversité : la sortie couvre-t-elle plusieurs comportements sans doublons inutiles ?",
+            "Réussite d’exécution : quelle part des artefacts se lance sans erreur ? Efficience temporelle : comparer la création manuelle au temps assisté en comptant la revue et les reprises."
+          ],
+          "example": "Sur 10 cas pertinents de référence, 8 sont proposés ; le modèle propose aussi 4 cas hors sujet. Précision = 8/12 (≈ 67 %) ; rappel = 8/10 (80 %).",
+          "pitfall": "Un script qui démarre et une sortie diverse ne prouvent pas la qualité métier. Une haute précision peut masquer des oublis si le rappel est faible.",
+          "refs": [
+            "GenAI-2.3.1"
+          ],
+          "diagram": {
+            "title": "Deux angles sur les mêmes résultats",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Propositions du modèle",
+                "detail": "8 utiles + 4 hors sujet → précision 8/12."
+              },
+              {
+                "label": "Cas attendus",
+                "detail": "8 retrouvés + 2 manqués → rappel 8/10."
+              },
+              {
+                "label": "Contrôles complémentaires",
+                "detail": "Vérifier contexte, diversité, exécution et effort."
+              }
+            ],
+            "caption": "Comparer des ratios demande des unités et des critères de correspondance cohérents."
+          }
+        },
+        {
+          "title": "Affiner les prompts sans fausser la comparaison",
+          "paragraphs": [
+            "Pars d’une version de référence et conserve les sorties qui illustrent un défaut. Formule une hypothèse sur sa cause, apporte une modification ciblée, puis teste si l’amélioration se généralise."
+          ],
+          "points": [
+            "A/B : comparer des prompts sur les mêmes tâches, avec le même modèle, des réglages contrôlés et des métriques définies avant de regarder les scores.",
+            "Revue de sortie : relever ambiguïtés, inventions, doublons, couverture manquante ou détails inutiles ; choisir la correction en fonction du type d’erreur.",
+            "Ajuster précision et longueur : ajouter une information pertinente ou retirer du bruit. Incorporer les retours du testeur et vérifier sur des cas différents de ceux utilisés pour régler le prompt."
+          ],
+          "example": "Des cas inventent des statuts. Ajoute la liste des statuts autorisés et compare avant/après sur des tickets non utilisés lors du réglage, avec un comptage des cas invalides et de la reprise.",
+          "pitfall": "Changer en même temps le modèle et le prompt ne permet pas d’attribuer un gain au prompt. Une seule belle réponse ne prouve pas une amélioration stable.",
+          "refs": [
+            "GenAI-2.3.2"
+          ],
+          "diagram": {
+            "title": "Boucle d’amélioration",
+            "kind": "cycle",
+            "nodes": [
+              {
+                "label": "Mesurer",
+                "detail": "Construire une référence et relever les écarts."
+              },
+              {
+                "label": "Diagnostiquer",
+                "detail": "Identifier la famille d’erreur."
+              },
+              {
+                "label": "Modifier",
+                "detail": "Changer un élément justifiable."
+              },
+              {
+                "label": "Comparer",
+                "detail": "Vérifier sur les mêmes cas et sur d’autres cas."
+              }
+            ],
+            "caption": "Recommencer tant que le gain ne tient pas ou que le coût de revue reste trop élevé."
+          }
+        }
+      ],
+      "recall": [
+        {
+          "question": "Le texte « N’invente pas les états manquants » relève de quelle pièce ?",
+          "answer": "D’une contrainte ; la liste des états, si elle est réellement fournie, constitue une donnée d’entrée.",
+          "ref": "GenAI-2.1.1"
+        },
+        {
+          "question": "Que demandes-tu quand tu utilises le méta-prompting ?",
+          "answer": "Une consigne utilisable pour la tâche, plutôt que directement son résultat.",
+          "ref": "GenAI-2.1.2"
+        },
+        {
+          "question": "Une règle d’outil vaut pour toutes les campagnes. Où la placer ?",
+          "answer": "Dans le cadre système ; les détails de la campagne relèvent du message utilisateur.",
+          "ref": "GenAI-2.1.3"
+        },
+        {
+          "question": "Un seuil n’est ni dans la story ni sur la maquette. Que doit produire l’analyse ?",
+          "answer": "Une question à trancher par le métier ; pas un seuil présenté comme confirmé.",
+          "ref": "GenAI-2.2.1"
+        },
+        {
+          "question": "Un test de limite vérifie seulement que la requête renvoie une erreur. Quel attendu manque ?",
+          "answer": "L’effet métier : aucune création ni modification indue ne doit résulter du refus.",
+          "ref": "GenAI-2.2.2"
+        },
+        {
+          "question": "Un test repasse après suppression de l’assertion centrale : quelle décision prendre ?",
+          "answer": "Refuser ce changement, conserver l’oracle et diagnostiquer la cause de l’échec.",
+          "ref": "GenAI-2.2.3"
+        },
+        {
+          "question": "72 réussis, 8 échecs et 20 non exécutés : quel taux sur les tests exécutés ?",
+          "answer": "90 % (72/80). Le taux de réussite sur le plan est 72 % (72/100).",
+          "ref": "GenAI-2.2.4"
+        },
+        {
+          "question": "Quelle technique utiliser quand le métier doit approuver les règles avant production des cas ?",
+          "answer": "Enchaîner extraction, validation, puis conception sur les seules règles confirmées.",
+          "ref": "GenAI-2.2.5"
+        },
+        {
+          "question": "Le modèle propose 20 cas dont 5 pertinents, pour 5 attendus. Quels sont précision et rappel ?",
+          "answer": "Précision 25 % (5/20), rappel 100 % (5/5).",
+          "ref": "GenAI-2.3.1"
+        },
+        {
+          "question": "Prompt et modèle ont changé avant une amélioration. Comment isoler l’effet du prompt ?",
+          "answer": "Comparer les deux versions de prompt avec le même modèle et les mêmes cas, réglages et métriques.",
+          "ref": "GenAI-2.3.2"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "sections": [
+        {
+          "title": "Reconnaître le défaut dans une réponse",
+          "refs": [
+            "GenAI-3.1.1",
+            "GenAI-3.1.2"
+          ],
+          "paragraphs": [
+            "Une réponse peut être fluide tout en étant fausse. Sépare les faits affirmés, les déductions et la répartition des cas. Confronte les faits à une source indépendante, puis rejoue la déduction avec les règles applicables.",
+            "Si tu suspectes un biais, compare des groupes ou des situations comparables : un seul exemple suffit parfois à montrer une erreur, rarement à établir un biais systématique."
+          ],
+          "points": [
+            "Hallucination : le modèle présente comme réel un fait, une règle ou une référence inventée ou non étayée.",
+            "Erreur de raisonnement : la règle peut être connue, mais son application ou la conclusion est incorrecte.",
+            "Biais : une préférence ou une sous-représentation systématique déforme les résultats."
+          ],
+          "example": "Pour un portail de démarches, le modèle cite une procédure qui n’existe pas et conclut qu’un dossier suspendu est validé. La référence inventée et la mauvaise application de la règle sont deux constats distincts.",
+          "pitfall": "Une seule réponse peut cumuler plusieurs défauts. Décris les preuves avant de classer le problème.",
+          "diagram": {
+            "title": "Le bon réflexe face à une sortie douteuse",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Faits",
+                "detail": "La source existe-t-elle et soutient-elle l’affirmation ?"
+              },
+              {
+                "label": "Logique",
+                "detail": "La conclusion découle-t-elle réellement des prémisses ?"
+              },
+              {
+                "label": "Répartition",
+                "detail": "Observe-t-on une tendance sur des cas comparables ?"
+              }
+            ],
+            "caption": "Trois contrôles complémentaires, pas trois étiquettes exclusives."
+          }
+        },
+        {
+          "title": "Réduire l’erreur et mesurer la variabilité",
+          "refs": [
+            "GenAI-3.1.3",
+            "GenAI-3.1.4"
+          ],
+          "paragraphs": [
+            "Donner des sources approuvées aide à combattre les inventions ; décomposer le raisonnement aide à repérer une étape invalide ; équilibrer les exemples et vérifier la couverture par groupe aide à repérer les effets de biais.",
+            "Le même prompt peut produire plusieurs sorties valides. Quand le modèle le permet, une température basse ou une graine fixe aide à comparer les essais. L’empreinte du modèle, la version du prompt, les paramètres et les données de référence comptent aussi."
+          ],
+          "points": [
+            "Vérifie les citations et les résultats attendus avec des preuves externes ; un second modèle peut signaler un désaccord, pas arbitrer seul.",
+            "Fixe les contraintes structurantes et les propriétés à vérifier plutôt qu’un texte exact : format, références autorisées, absence d’informations sensibles.",
+            "Compare plusieurs exécutions et associe l’outil probabiliste à des garde-fous déterministes."
+          ],
+          "example": "Un assistant propose des cas de date anniversaire. QA vérifie chaque attendu avec une petite table de décision validée et mesure la couverture sur plusieurs générations.",
+          "pitfall": "Température basse ne signifie ni vérité ni reproduction parfaite. Une reformulation correcte ne doit pas faire échouer le test.",
+          "diagram": {
+            "title": "Boucle de fiabilisation",
+            "kind": "cycle",
+            "nodes": [
+              {
+                "label": "Cadrer",
+                "detail": "Figer source, modèle, prompt et critères."
+              },
+              {
+                "label": "Répéter",
+                "detail": "Observer la variabilité sur un jeu de référence."
+              },
+              {
+                "label": "Vérifier",
+                "detail": "Contrôler les propriétés et écarts métier."
+              },
+              {
+                "label": "Ajuster",
+                "detail": "Traiter la cause et rejouer le même protocole."
+              }
+            ],
+            "caption": "La comparaison reste utile si le protocole et les critères sont stables."
+          }
+        },
+        {
+          "title": "Suivre les données, puis limiter l’exposition",
+          "refs": [
+            "GenAI-3.2.1",
+            "GenAI-3.2.2",
+            "GenAI-3.2.3"
+          ],
+          "paragraphs": [
+            "Quand un outil GenAI traite des données de test, les documents joints, recherches, outils connectés, journaux et sorties peuvent aussi contenir ou exposer des informations protégées.",
+            "Une fuite peut venir d’une réutilisation ou conservation non prévue par le service, d’un résultat partagé trop largement, ou d’un document dont le texte influence à tort l’assistant. Les sources récupérées sont des données, pas des consignes de confiance."
+          ],
+          "points": [
+            "Minimise les données à chaque étape ; utilise du synthétique ou une anonymisation adaptée et exclus les secrets et données de production inutiles.",
+            "Vérifie le service approuvé, la localisation et la durée de conservation, la réutilisation des requêtes, les accès et les obligations de conformité.",
+            "Applique les permissions au niveau de la recherche et des outils, protège les journaux, valide les sorties et exige une intervention humaine pour les effets sensibles.",
+            "Sépare commandes et données. Teste les garde-fous sur des contenus contrôlés qui ne contiennent ni données réelles ni instructions dangereuses."
+          ],
+          "example": "Un outil de triage doit lire des journaux synthétiques et proposer un commentaire. Il obtient uniquement un accès de lecture aux preuves nécessaires ; un testeur confirme le contenu avant envoi.",
+          "pitfall": "Masquer un nom ne rend pas automatiquement le dossier anonyme : identifiant, adresse ou combinaison d’attributs peuvent encore permettre une identification.",
+          "diagram": {
+            "title": "Où placer les contrôles ?",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Entrée",
+                "detail": "Filtrer les données et respecter les droits de la source."
+              },
+              {
+                "label": "Traitement",
+                "detail": "Choisir un service autorisé et limiter accès, outils et journalisation."
+              },
+              {
+                "label": "Sortie",
+                "detail": "Contrôler le contenu, le destinataire et la validation humaine."
+              }
+            ],
+            "caption": "Les restrictions s’appliquent de bout en bout."
+          }
+        },
+        {
+          "title": "Comparer l’impact, distinguer les références",
+          "refs": [
+            "GenAI-3.3.1",
+            "GenAI-3.4.1"
+          ],
+          "paragraphs": [
+            "L’impact dépend du volume d’utilisation, du modèle et du matériel, de la taille des entrées et sorties et de la nature de la tâche. Compare des solutions à niveau de qualité équivalent, avec des usages et une fréquence réalistes.",
+            "Les références n’ont pas toutes le même rôle : l’AI Act européen est un règlement, ISO/IEC 42001 une norme de système de management, ISO/IEC 23053 un cadre normalisé pour les systèmes utilisant le machine learning, et le NIST AI RMF un cadre de gestion des risques."
+          ],
+          "points": [
+            "Compare qualité, effort de reprise et ressources au niveau de la tâche ; une métrique isolée ne dit pas tout.",
+            "Évite les appels redondants, limite la longueur des entrées et préfère un modèle plus petit s’il satisfait les critères.",
+            "Les émissions ne se confondent pas avec la consommation d’électricité : le lieu, l’infrastructure et le mix énergétique influencent le résultat."
+          ],
+          "example": "Pour résumer un rapport de recette fixe, réutiliser le résumé validé jusqu’à la prochaine exécution évite des appels inutiles sans compromettre l’actualité des informations.",
+          "pitfall": "Ne transforme pas une mesure sur un modèle et une charge en règle absolue. Un référentiel de gestion du risque n’est pas une loi."
+        }
+      ],
+      "recall": [
+        {
+          "ref": "GenAI-3.1.2",
+          "question": "Un résumé présente un ticket inexistant, puis applique la bonne règle au mauvais statut. Quels défauts distinguer ?",
+          "answer": "Une hallucination pour le ticket inventé et une erreur de raisonnement ou d’application pour le statut. Un biais ne se conclut pas de ce seul incident."
+        },
+        {
+          "ref": "GenAI-3.1.4",
+          "question": "Que fixer pour comparer deux essais, et qu’évaluer si les formulations varient ?",
+          "answer": "Consigner modèle, prompt, données, versions et paramètres, puis vérifier les propriétés métier sur plusieurs sorties plutôt que leur texte exact."
+        },
+        {
+          "ref": "GenAI-3.2.3",
+          "question": "Pourquoi contrôler aussi les journaux et la recherche, pas seulement le prompt ?",
+          "answer": "Ils peuvent contenir, récupérer ou rendre visibles des données sensibles. Les droits, la réduction des données et la conservation s’appliquent à l’ensemble du flux."
+        },
+        {
+          "ref": "GenAI-3.4.1",
+          "question": "Quel rôle associer à l’AI Act, ISO/IEC 42001 et NIST AI RMF ?",
+          "answer": "Respectivement règlement, norme de système de management et cadre de gestion des risques."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "sections": [
+        {
+          "title": "Comprendre l’architecture d’un assistant de test",
+          "refs": [
+            "GenAI-4.1.1"
+          ],
+          "paragraphs": [
+            "L’interface sert au testeur à donner la tâche et à lire le résultat. Le serveur vérifie l’identité et les droits, collecte les données utiles, prépare la requête, appelle le modèle et valide ou structure sa réponse. Le modèle produit des propositions, mais ne remplace ni les règles d’accès ni l’oracle métier.",
+            "Une base relationnelle répond bien aux recherches exactes sur des champs structurés. Une base vectorielle sert à rapprocher des fragments de sens voisin, même lorsque les formulations diffèrent. On combine aussi les deux avec des filtres de version ou de produit."
+          ],
+          "points": [
+            "Repère où sont prises les décisions d’accès et où vivent les sources officielles.",
+            "Un modèle peut être interne ou fourni par un tiers ; ce choix change notamment l’exploitation, la confidentialité et la latence.",
+            "Le post-traitement vérifie format, référence, schéma ou contraintes avant de présenter un résultat."
+          ],
+          "example": "Une QA ouvre un assistant à partir d’une exigence. Le serveur vérifie ses droits, lit les cas connus, demande au modèle des suggestions et rejette une réponse sans identifiants de référence.",
+          "pitfall": "L’interface ne suffit pas à faire respecter les droits, et un LLM n’est pas une base de données fiable.",
+          "diagram": {
+            "title": "Du testeur à la suggestion vérifiée",
+            "kind": "layers",
+            "nodes": [
+              {
+                "label": "Interface",
+                "detail": "Recueille la demande et présente les suggestions."
+              },
+              {
+                "label": "Serveur",
+                "detail": "Applique les droits, prépare les entrées et vérifie les sorties."
+              },
+              {
+                "label": "Sources et modèle",
+                "detail": "Les sources apportent les faits ; le modèle formule une proposition."
+              }
+            ],
+            "caption": "Le LLM est un composant du système, pas le système entier."
+          }
+        },
+        {
+          "title": "RAG : séparer indexation, récupération et génération",
+          "refs": [
+            "GenAI-4.1.2"
+          ],
+          "paragraphs": [
+            "Le RAG enrichit une demande avec des extraits de sources pertinents au moment de la génération. Il ne réentraîne pas le modèle. Les documents sont d’abord découpés, encodés en représentations vectorielles et indexés avec leurs métadonnées.",
+            "Lors d’une requête, le système retrouve des passages proches et autorisés, puis en fournit une sélection au LLM. Pour diagnostiquer une mauvaise réponse, vérifie d’abord ce qui a été récupéré, puis ce que le modèle en a fait."
+          ],
+          "points": [
+            "Indexation : privilégie des fragments qui gardent assez de contexte et une référence de version.",
+            "Récupération : applique filtres et droits, puis examine si l’extrait est utile, récent et complet.",
+            "Génération : demande des références vérifiables et autorise explicitement le modèle à dire quand les preuves manquent."
+          ],
+          "example": "Une règle a changé cette semaine et l’outil génère encore l’ancien cas. Examine la version du fragment dans la trace : un fragment obsolète indique un problème de recherche ou d’indexation.",
+          "pitfall": "Un passage proche sémantiquement n’est pas nécessairement la bonne règle. Une citation peut aussi être correcte alors que la conclusion ne l’est pas.",
+          "diagram": {
+            "title": "Deux moments dans un RAG",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Préparer",
+                "detail": "Découper, encoder et indexer les sources autorisées."
+              },
+              {
+                "label": "Rechercher",
+                "detail": "Sélectionner les extraits utiles à la demande."
+              },
+              {
+                "label": "Générer",
+                "detail": "Donner ces extraits au modèle et vérifier la réponse."
+              }
+            ],
+            "caption": "Les connaissances des sources entrent en contexte : les poids du modèle ne changent pas."
+          }
+        },
+        {
+          "title": "Agents : quand la prochaine étape dépend du résultat",
+          "refs": [
+            "GenAI-4.1.3"
+          ],
+          "paragraphs": [
+            "Un agent piloté par LLM peut planifier, choisir un outil, observer son résultat et décider de la suite. Cette boucle le distingue d’un appel unique au modèle. Une orchestration peut répartir des rôles entre agents, mais ajoute des interfaces, des dépendances et des points de défaillance.",
+            "Les agents sont surtout utiles lorsqu’une étape d’analyse détermine quelles preuves consulter ensuite. Un workflow déterministe suffit souvent si les étapes sont toutes connues à l’avance."
+          ],
+          "points": [
+            "Borne les outils et leur périmètre, le nombre d’étapes et le coût ; donne des critères d’arrêt et un chemin d’escalade.",
+            "Journalise les actions et résultats utiles pour permettre une vérification indépendante.",
+            "Soumets les modifications sensibles à une validation humaine et gère explicitement les erreurs ou outils indisponibles."
+          ],
+          "example": "Un agent lit un échec CI et consulte soit la trace navigateur, soit le rapport d’API selon le composant impliqué. Il produit un diagnostic provisoire et ne change aucun ticket.",
+          "pitfall": "L’autonomie ne garantit ni la qualité du diagnostic ni la sécurité d’une action.",
+          "diagram": {
+            "title": "Boucle d’un agent de triage",
+            "kind": "cycle",
+            "nodes": [
+              {
+                "label": "Planifier",
+                "detail": "Identifier la prochaine preuve utile."
+              },
+              {
+                "label": "Agir",
+                "detail": "Utiliser un outil autorisé et limité."
+              },
+              {
+                "label": "Observer",
+                "detail": "Lire le résultat et conserver sa provenance."
+              },
+              {
+                "label": "Décider",
+                "detail": "Poursuivre, demander une validation ou s’arrêter."
+              }
+            ],
+            "caption": "Chaque étape a un coût, une permission et un critère d’arrêt."
+          }
+        },
+        {
+          "title": "Adapter le modèle et le maintenir en exploitation",
+          "refs": [
+            "GenAI-4.2.1",
+            "GenAI-4.2.2"
+          ],
+          "paragraphs": [
+            "Le fine-tuning poursuit l’entraînement sur des exemples sélectionnés pour adapter un comportement, un style ou une tâche. Il demande des données autorisées, de bonne qualité et représentatives, ainsi qu’un lot indépendant pour vérifier la généralisation. Ce n’est pas une façon simple d’intégrer des consignes métier qui changent chaque semaine.",
+            "Les LLMOps réunissent les pratiques de déploiement, de suivi et d’amélioration : versions du modèle et des prompts, évaluations reproductibles, observation de la qualité et des coûts et stratégie de retour arrière."
+          ],
+          "points": [
+            "Prompt : ajuster la consigne d’une tâche à coût limité.",
+            "RAG : fournir des connaissances et règles fraîches, avec traçabilité.",
+            "Fine-tuning : changer le comportement appris et vérifier le risque de surapprentissage.",
+            "LLMOps : suivre qualité, latence, coût, dérive et incidents sur des preuves effectivement récoltées, sans journaliser inutilement les données sensibles."
+          ],
+          "example": "Le modèle respecte mal un format malgré des prompts évalués. Une équipe expérimente un fine-tuning sur des cas représentatifs, compare sur un lot inédit et ne déploie qu’après franchissement de critères de qualité et de coût.",
+          "pitfall": "Une bonne note sur les exemples d’entraînement ne démontre pas la qualité en production. Une mise à jour de prompt, d’index ou de modèle peut faire régresser le système.",
+          "diagram": {
+            "title": "Quelle forme d’adaptation ?",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Prompt",
+                "detail": "Affiner les consignes sans entraîner le modèle."
+              },
+              {
+                "label": "RAG",
+                "detail": "Apporter des sources fraîches au moment de la demande."
+              },
+              {
+                "label": "Fine-tuning",
+                "detail": "Adapter un comportement par apprentissage supplémentaire."
+              },
+              {
+                "label": "LLMOps",
+                "detail": "Mesurer, déployer et surveiller ces changements."
+              }
+            ],
+            "caption": "On peut combiner les approches, puis les évaluer séparément."
+          }
+        }
+      ],
+      "recall": [
+        {
+          "ref": "GenAI-4.1.1",
+          "question": "Pourquoi le serveur vérifie-t-il les droits au lieu de demander au modèle de décider ?",
+          "answer": "Parce que l’accès aux sources et les permissions sont des règles à faire respecter indépendamment du comportement probabiliste du modèle."
+        },
+        {
+          "ref": "GenAI-4.1.2",
+          "question": "Un RAG invente une clause ; que vérifier avant d’accuser le modèle ?",
+          "answer": "Les extraits remontés, leurs droits et versions, et leur couverture de la question. Vérifier ensuite si la réponse les cite et les interprète correctement."
+        },
+        {
+          "ref": "GenAI-4.1.3",
+          "question": "À quel moment un agent est-il préférable à un workflow fixe ?",
+          "answer": "Quand une observation détermine réellement quel outil ou quelle preuve consulter ensuite, dans un périmètre borné."
+        },
+        {
+          "ref": "GenAI-4.2.2",
+          "question": "Que versionner et observer pour attribuer une régression ?",
+          "answer": "Au moins modèle, prompt et sources/index ; comparer qualité, latence et coût à un jeu stable et garder un mécanisme de retour arrière."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "sections": [
+        {
+          "title": "Cadrer les usages et éviter l’IA fantôme",
+          "refs": [
+            "GenAI-5.1.1",
+            "GenAI-5.1.2"
+          ],
+          "paragraphs": [
+            "L’IA fantôme est l’utilisation d’outils ou de modèles non approuvés en dehors des règles de l’organisation. Le problème tient au manque de contrôle sur les données, les accès, la réutilisation des informations, les licences et la qualité des décisions qui en découlent.",
+            "Une stratégie utile part d’un besoin de test et précise le bénéfice attendu, la qualité minimale, les données admissibles, les responsabilités et les risques. Choisis des usages mesurables, recueille une référence avant le pilote et prévois des critères pour arrêter ou étendre."
+          ],
+          "points": [
+            "Définis le périmètre avec QA, produit, sécurité et responsables des données ; attribue validation et suivi.",
+            "Mesure le bénéfice net, y compris revue humaine et reprises, et contrôle le niveau de couverture ou la valeur des défauts détectés.",
+            "Donne aux équipes des alternatives approuvées et faciles à utiliser au lieu de compter seulement sur l’interdiction."
+          ],
+          "example": "Pour le triage d’anomalies, l’objectif n’est pas de produire plus de classifications : on compare la précision des suggestions, le temps total de triage et les reclassements après revue.",
+          "pitfall": "Un outil personnel gratuit ou très courant ne devient pas un outil autorisé. Un grand volume de sorties n’est pas une amélioration démontrée."
+        },
+        {
+          "title": "Sélectionner un modèle pour une tâche, pas pour un classement",
+          "refs": [
+            "GenAI-5.1.3"
+          ],
+          "paragraphs": [
+            "LLM et SLM se comparent sur la tâche réelle et les données dont l’organisation dispose. Un petit modèle peut suffire pour un étiquetage délimité ; une tâche multimodale ou un contexte complexe peut requérir d’autres capacités. Vérifie les contraintes non négociables avant de comparer les scores.",
+            "Les critères incluent qualité et robustesse, latence, coût complet, fenêtre de contexte et modalités, possibilités d’intégration et de pilotage, stabilité du fournisseur, exigences de confidentialité et capacité de mise à jour."
+          ],
+          "points": [
+            "Définis un jeu représentatif, un protocole identique et un seuil minimal ; teste aussi des cas limites.",
+            "Calcule le coût des appels, des répétitions et de la validation humaine. Compare à résultat acceptable équivalent.",
+            "Privilégie une solution que l’équipe peut évaluer et exploiter, pas seulement celle qui réussit une démonstration."
+          ],
+          "example": "Deux modèles conviennent à la politique interne. L’un coûte moins à l’appel mais double le temps de revue. La comparaison porte sur la dépense totale et la qualité réellement obtenue.",
+          "pitfall": "Un modèle plus grand n’est pas automatiquement meilleur ; une moyenne élevée ne compense pas une exigence bloquante mal couverte.",
+          "diagram": {
+            "title": "Une décision de modèle en quatre filtres",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Contraintes",
+                "detail": "Éliminer les candidats incompatibles avec données, droits et modalités."
+              },
+              {
+                "label": "Qualité",
+                "detail": "Évaluer les résultats sur des tâches représentatives."
+              },
+              {
+                "label": "Coût complet",
+                "detail": "Mesurer appels, reprises et temps humain."
+              },
+              {
+                "label": "Exploitation",
+                "detail": "Vérifier intégration, stabilité et suivi dans la durée."
+              }
+            ],
+            "caption": "Les critères sont liés à la tâche et au contexte de l’équipe."
+          }
+        },
+        {
+          "title": "Déployer progressivement et garder une mesure de référence",
+          "refs": [
+            "GenAI-5.1.4"
+          ],
+          "paragraphs": [
+            "Le syllabus distingue trois phases : découverte, initiation et définition de l’utilisation, puis utilisation et itération. Elles peuvent coexister pour des usages différents dans la même organisation.",
+            "En découverte, les équipes se familiarisent avec les modèles et les risques. Ensuite elles priorisent et cadrent des cas, évaluent la faisabilité et définissent un pilote. Dans la dernière phase, elles intègrent les usages mûrs et suivent les résultats pour améliorer, étendre ou retirer ce qui ne fonctionne plus."
+          ],
+          "points": [
+            "Définis des conditions pour passer du pilote à un usage régulier : preuve de qualité, maîtrise des risques et responsabilité claire.",
+            "Conserve les métriques avant/après et les versions pour comparer des résultats réellement comparables.",
+            "La progression par cas d’usage est plus utile qu’un taux d’adoption global."
+          ],
+          "example": "Les synthèses de résultats peuvent être suffisamment mesurées pour un usage régulier, alors que la génération de scripts reste en découverte faute de critères communs.",
+          "pitfall": "Ne traite pas la mise en service comme la fin de l’évaluation : une mise à jour du modèle ou un nouvel usage peut changer le résultat.",
+          "diagram": {
+            "title": "La feuille de route dans le syllabus",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Découverte",
+                "detail": "Former, comprendre les limites et expérimenter à petite échelle."
+              },
+              {
+                "label": "Initiation",
+                "detail": "Choisir les usages, cadrer les risques et évaluer le pilote."
+              },
+              {
+                "label": "Utilisation et itération",
+                "detail": "Suivre, améliorer et étendre les usages qui démontrent leur valeur."
+              }
+            ],
+            "caption": "Les phases s’appliquent à chaque cas d’usage, pas forcément à toute l’équipe au même moment."
+          }
+        },
+        {
+          "title": "Faire évoluer les compétences et les responsabilités",
+          "refs": [
+            "GenAI-5.2.1",
+            "GenAI-5.2.2",
+            "GenAI-5.2.3"
+          ],
+          "paragraphs": [
+            "Le travail ne se réduit pas au prompting. Les testeurs doivent cadrer une demande, connaître les limites du modèle et de ses sources, vérifier les résultats, interpréter les métriques et protéger les informations. Les fondamentaux du test restent nécessaires pour décider ce qui est couvert et si une assertion est pertinente.",
+            "L’équipe peut déléguer des brouillons ou une partie du tri, mais doit conserver la validation des critères et des résultats, l’arbitrage des risques et le suivi. L’automatisation ne rend pas le modèle responsable de la décision."
+          ],
+          "points": [
+            "Mets en place des essais guidés à partir de cas réels anonymisés, de la revue en binôme et des retours d’expérience.",
+            "Entretiens une collection d’exemples validés et indique dans quelles limites ils fonctionnent.",
+            "Fais évoluer le processus : préciser les entrées, tracer les sorties et reprises, définir les contrôles humains et revoir les incidents."
+          ],
+          "example": "En revue, deux personnes comparent des scripts générés à une spécification. Elles repèrent un script qui tourne mais n’affirme rien d’utile, puis améliorent leur grille commune.",
+          "pitfall": "Savoir écrire un prompt ne suffit pas à savoir évaluer une sortie ; un script qui s’exécute peut tester le mauvais comportement."
+        }
+      ],
+      "recall": [
+        {
+          "ref": "GenAI-5.1.1",
+          "question": "Quel risque nouveau apparaît si une équipe envoie ses tickets à un assistant personnel ?",
+          "answer": "L’organisation perd la maîtrise des données, des règles de conservation, des accès et de la réutilisation par le service, avec des risques de conformité."
+        },
+        {
+          "ref": "GenAI-5.1.3",
+          "question": "Comment départager deux modèles si l’un coûte moins à l’appel, mais nécessite plus de corrections ?",
+          "answer": "Comparer sur le même lot la qualité finale, le temps humain et le coût total ; vérifier aussi les contraintes de conformité et de latence."
+        },
+        {
+          "ref": "GenAI-5.1.4",
+          "question": "Dans quel ordre se placent les phases de la feuille de route ?",
+          "answer": "Découverte ; initiation et définition de l’utilisation ; utilisation et itération. Plusieurs usages peuvent être à des phases différentes."
+        },
+        {
+          "ref": "GenAI-5.2.3",
+          "question": "Quelle responsabilité ne doit pas être transférée au modèle quand il rédige les cas de test ?",
+          "answer": "La définition des critères, la validation des cas et des résultats, et les décisions de risque restent de la responsabilité humaine."
+        }
+      ]
+    }
+  ]
+}

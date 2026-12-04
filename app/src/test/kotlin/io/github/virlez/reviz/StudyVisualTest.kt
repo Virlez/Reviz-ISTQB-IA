@@ -20,6 +20,21 @@ class StudyVisualTest {
         assertTrue(MatrixMetric.Recall.example.contains("18 ÷ (18 + 4) ≈ 81,8"))
     }
 
+    @Test fun chapterLinksOpenTheFrenchPdfAtTheRightPage() {
+        val ai = requireNotNull(syllabusIntent(chapterSyllabusUrl(
+            Certification.Ai, "https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/", "14–21"
+        ))?.data)
+        assertEquals("cftl.fr", ai.host)
+        assertTrue(ai.path.orEmpty().endsWith("ISTQB-_CT-AI_Syllabus_v2.0-FR.pdf"))
+        assertEquals("page=14", ai.fragment)
+        val genAi = requireNotNull(syllabusIntent(chapterSyllabusUrl(
+            Certification.GenAi, "https://cftl.fr/wp-content/uploads/2026/06/CT-GenAI-Syllabus-v1.1-FR.pdf", "20–34"
+        ))?.data)
+        assertEquals("cftl.fr", genAi.host)
+        assertTrue(genAi.path.orEmpty().endsWith("CT-GenAI-Syllabus-v1.1-FR.pdf"))
+        assertEquals("page=20", genAi.fragment)
+    }
+
     @Test fun officialLinkUsesAndroidIntentOnlyForHttps() {
         val intent = syllabusIntent("https://istqb.org/certifications/")!!
         assertEquals(Intent.ACTION_VIEW, intent.action)

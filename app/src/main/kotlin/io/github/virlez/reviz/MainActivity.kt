@@ -11,22 +11,29 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -96,6 +103,14 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+internal fun chapterSyllabusUrl(certification: Certification, officialUrl: String, pages: String): String {
+    val pdf = if (certification == Certification.Ai) {
+        "https://cftl.fr/wp-content/uploads/2026/06/ISTQB-_CT-AI_Syllabus_v2.0-FR.pdf"
+    } else officialUrl
+    val page = pages.substringBefore('–').toIntOrNull()?.takeIf { it > 0 }
+    return if (page == null) pdf else "$pdf#page=$page"
+}
+
 internal fun syllabusIntent(url: String): Intent? {
     val uri = Uri.parse(url)
     return if (uri.scheme == "https" && !uri.host.isNullOrBlank()) Intent(Intent.ACTION_VIEW, uri) else null
@@ -126,9 +141,11 @@ private fun LibraryScreen(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(refresh, revision) {
-        val result = withContext(Dispatchers.IO) { runCatching { store.shelf() } }
-        result.getOrNull()?.let { shelf = it }
-        failed = result.isFailure
+        withContext(Dispatchers.Main.immediate) {
+            val result = withContext(Dispatchers.IO) { runCatching { store.shelf() } }
+            result.getOrNull()?.let { shelf = it }
+            failed = result.isFailure
+        }
     }
     val activeExam = shelf?.exam?.takeUnless { it.finished }
     LaunchedEffect(activeExam?.deadline, refresh) {
@@ -196,7 +213,7 @@ private fun LibraryScreen(
                                 mark = {
                                     if (!readWriting) {
                                         readWriting = true
-                                        scope.launch {
+                                        scope.launch(Dispatchers.Main.immediate) {
                                             readWriteFailed = !withContext(Dispatchers.IO) { store.setRead(chapter.id, chapter.id !in content.read) }
                                             readWriting = false
                                             revision++
@@ -204,9 +221,7 @@ private fun LibraryScreen(
                                     }
                                 },
                                 quiz = { openQuiz(chapter.id) }, official = {
-                                    val page = chapter.pages.substringBefore('–').toIntOrNull()
-                                    val anchor = if (certification == Certification.GenAi && page != null) "#page=$page" else ""
-                                    openSyllabus(content.officialUrl + anchor)
+                                    openSyllabus(chapterSyllabusUrl(certification, content.officialUrl, chapter.pages))
                                 }
                             )
                         }
@@ -214,16 +229,13 @@ private fun LibraryScreen(
                     }
                 }
             }
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surface, windowInsets = WindowInsets(0)) {
-                NavigationBarItem(selected = page == LibraryPage.Home, onClick = { page = LibraryPage.Home },
-                    icon = { NavIcon("⌂") }, label = { Text("Accueil") })
-                NavigationBarItem(selected = page == LibraryPage.Chapters || page == LibraryPage.Chapter,
-                    onClick = { page = LibraryPage.Chapters }, icon = { NavIcon("▤") }, label = { Text("Fiches") })
-                NavigationBarItem(selected = false, onClick = { openQuiz(0) },
-                    icon = { NavIcon("ϟ") }, label = { Text("Quiz") })
-                NavigationBarItem(selected = false, onClick = openExam,
-                    icon = { NavIcon("◴") }, label = { Text("Examen") })
-            }
+            RevizNavigation(
+                page = page,
+                showHome = { page = LibraryPage.Home },
+                showChapters = { page = LibraryPage.Chapters },
+                openQuiz = { openQuiz(0) },
+                openExam = openExam
+            )
         }
     }
 }
@@ -240,9 +252,55 @@ private fun CertificationSelector(certification: Certification, select: (Certifi
     }
 }
 
+private data class RevizTab(
+    val key: String, val label: String, @DrawableRes val icon: Int, val selected: Boolean, val open: () -> Unit
+)
+
 @Composable
-private fun NavIcon(glyph: String) {
-    Text(glyph, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.titleMedium)
+private fun RevizNavigation(
+    page: LibraryPage, showHome: () -> Unit, showChapters: () -> Unit, openQuiz: () -> Unit, openExam: () -> Unit
+) {
+    val tabs = listOf(
+        RevizTab("home", "Accueil", R.drawable.nav_home, page == LibraryPage.Home, showHome),
+        RevizTab("cards", "Fiches", R.drawable.nav_cards, page == LibraryPage.Chapters || page == LibraryPage.Chapter, showChapters),
+        RevizTab("quiz", "Quiz", R.drawable.nav_quiz, false, openQuiz),
+        RevizTab("exam", "Examen", R.drawable.nav_exam, false, openExam)
+    )
+    Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup()) {
+            for (tab in tabs) {
+                val colors = MaterialTheme.colorScheme
+                Column(
+                    Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp)
+                        .testTag("nav-item-${tab.key}")
+                        .selectable(selected = tab.selected, role = Role.Tab, onClick = tab.open)
+                        .padding(horizontal = 4.dp, vertical = 7.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.Top)
+                ) {
+                    Surface(
+                        Modifier.widthIn(max = 52.dp).fillMaxWidth().height(32.dp),
+                        shape = MaterialTheme.shapes.extraLarge,
+                        color = if (tab.selected) colors.secondaryContainer else Color.Transparent
+                    ) {
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Icon(painterResource(tab.icon), contentDescription = null,
+                                modifier = Modifier.size(24.dp).testTag("nav-icon-${tab.key}"),
+                                tint = if (tab.selected) colors.onSecondaryContainer else colors.onSurfaceVariant)
+                        }
+                    }
+                    Text(
+                        tab.label,
+                        Modifier.fillMaxWidth(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (tab.selected) colors.onSurface else colors.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        softWrap = true
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -267,10 +325,10 @@ private fun HomeScreen(
         }
     }
     val count = shelf.bank.chapters.sumOf { it.cards.size }
-    ModeCard("Fiches de révision", "$count fiches express et ${shelf.bank.chapters.size} synthèses", showChapters)
-    ModeCard("Quiz d’entraînement", "${shelf.bank.questions.size} questions avec corrigés", quiz)
+    ModeCard("Fiches de révision", "${shelf.bank.chapters.size} chapitres détaillés et $count fiches express", open = showChapters)
+    ModeCard("Quiz d’entraînement", "${shelf.bank.questions.size} questions avec corrigés", open = quiz)
     val rules = requireNotNull(shelf.bank.exam)
-    ModeCard("Examen blanc", "${rules.count} questions · ${rules.minutes} min · Seuil ${rules.passing}/${rules.total}", exam)
+    ModeCard("Examen blanc", "${rules.count} questions · ${rules.minutes} min · Seuil ${rules.passing}/${rules.total}", open = exam)
     if (certification == Certification.GenAi) {
         LibraryCard {
             Text("Ressources officielles", style = MaterialTheme.typography.titleLarge)
@@ -305,7 +363,8 @@ private fun ChaptersScreen(shelf: StudyShelf, query: String, search: (String) ->
     val matches = remember(shelf, query) { shelf.findChapters(query) }
     if (matches.isEmpty()) Text("Aucune fiche ne correspond à cette recherche.")
     matches.forEach { chapter ->
-        ModeCard(chapter.title, "Chapitre ${chapter.id}${if (chapter.id in shelf.read) " · Lu" else ""}\n${chapter.description}") {
+        ModeCard(chapter.title, "Chapitre ${chapter.id}${if (chapter.id in shelf.read) " · Lu" else ""}\n${chapter.description}",
+            modifier = Modifier.testTag("study-chapter-${chapter.id}")) {
             open(chapter.id)
         }
     }
@@ -317,6 +376,7 @@ private fun ChapterScreen(chapter: QuizChapter, certification: Certification, re
     Text("Chapitre ${chapter.id} · Syllabus v${certification.version}", color = MaterialTheme.colorScheme.primary)
     Title(chapter.title)
     Text(chapter.introduction)
+    chapter.guide?.let { ChapterStudyGuide(it) }
     Text("Fiches express", style = MaterialTheme.typography.titleLarge)
     chapter.cards.forEachIndexed { index, card -> key(card.section, card.title) { ExpressCard(card, index == 0) } }
     Text("Synthèse du chapitre", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
@@ -400,8 +460,8 @@ private fun MetricRow(label: String, value: String) {
 }
 
 @Composable
-private fun ModeCard(title: String, subtitle: String, open: () -> Unit) {
-    ElevatedCard(onClick = open, modifier = Modifier.fillMaxWidth()) {
+private fun ModeCard(title: String, subtitle: String, modifier: Modifier = Modifier, open: () -> Unit) {
+    ElevatedCard(onClick = open, modifier = modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant)

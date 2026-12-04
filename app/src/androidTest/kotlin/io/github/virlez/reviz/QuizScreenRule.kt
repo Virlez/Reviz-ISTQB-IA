@@ -5,6 +5,14 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertEquals
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.isEnabled
@@ -23,6 +31,8 @@ import org.junit.rules.TestRule
 @OptIn(ExperimentalTestApi::class)
 class QuizScreenRule private constructor(private val compose: ComposeTestRule) : TestRule by compose {
     constructor() : this(createEmptyComposeRule())
+
+    fun awaitIdle() { compose.waitForIdle() }
 
     fun select(answer: Int) {
         compose.onNodeWithTag("quiz-answer-$answer").performScrollTo().performClick()
@@ -64,6 +74,67 @@ class QuizScreenRule private constructor(private val compose: ComposeTestRule) :
         val field = hasSetTextAction()
         compose.waitUntilAtLeastOneExists(field, timeoutMillis = 25_000)
         compose.onNode(field).performTextReplacement(text)
+    }
+
+    fun scrollTagClick(tag: String) {
+        compose.waitUntilAtLeastOneExists(hasTestTag(tag), timeoutMillis = 25_000)
+        compose.onNodeWithTag(tag, useUnmergedTree = true)
+            .assertHasClickAction().performScrollTo().performClick()
+    }
+
+    fun assertTouchTarget(tag: String) {
+        val node = compose.onNodeWithTag(tag, useUnmergedTree = true).assertHasClickAction()
+        val bounds = node.getUnclippedBoundsInRoot()
+        assertTrue("$tag: cible plus étroite que 48 dp", bounds.right - bounds.left >= 48.dp)
+        assertTrue("$tag: cible plus basse que 48 dp", bounds.bottom - bounds.top >= 48.dp)
+    }
+
+    fun assertTagReadable(tag: String, viewport: Int) {
+        val node = compose.onNodeWithTag(tag, useUnmergedTree = true)
+        node.performScrollTo().assertIsDisplayed()
+        val bounds = node.getUnclippedBoundsInRoot()
+        assertTrue("$tag: déborde horizontalement", bounds.left >= 0.dp && bounds.right <= viewport.dp)
+        assertTextFits(node, tag)
+    }
+
+    fun assertTagHidden(tag: String) {
+        compose.onNodeWithTag(tag, useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    fun assertCompactNavigation() {
+        val labels = mapOf("home" to "Accueil", "cards" to "Fiches", "quiz" to "Quiz", "exam" to "Examen")
+        var previousRight = 0.dp
+        for ((key, label) in labels) {
+            assertTouchTarget("nav-item-$key")
+            val item = compose.onNodeWithTag("nav-item-$key", useUnmergedTree = true).getUnclippedBoundsInRoot()
+            val icon = compose.onNodeWithTag("nav-icon-$key", useUnmergedTree = true).assertIsDisplayed()
+                .getUnclippedBoundsInRoot()
+            val text = compose.onNodeWithText(label, useUnmergedTree = true).assertIsDisplayed()
+            val textBounds = text.getUnclippedBoundsInRoot()
+            assertEquals("$key: largeur de pictogramme", 24.dp, icon.right - icon.left)
+            assertEquals("$key: hauteur de pictogramme", 24.dp, icon.bottom - icon.top)
+            assertTrue("$key: chevauche le précédent", item.left >= previousRight - 1.dp)
+            assertTrue("$key: icône en dehors de la cible", icon.left >= item.left && icon.right <= item.right &&
+                icon.top >= item.top && icon.bottom <= item.bottom)
+            assertTrue("$key: libellé coupé ou en dehors de la cible",
+                textBounds.left >= item.left && textBounds.right <= item.right &&
+                    textBounds.top >= icon.bottom && textBounds.bottom <= item.bottom)
+            assertTextFits(text, label)
+            previousRight = item.right
+        }
+    }
+
+    private fun assertTextFits(node: androidx.compose.ui.test.SemanticsNodeInteraction, label: String) {
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+            assertTrue("$label: le texte doit exposer sa mise en page", it(layouts))
+        }
+        assertTrue("$label : aucun résultat de mesure", layouts.isNotEmpty())
+        for (layout in layouts) {
+            assertTrue("$label : texte tronqué, boîte ${layout.size}, " +
+                "${layout.lineCount} ligne(s), largeur=${layout.didOverflowWidth}, hauteur=${layout.didOverflowHeight}",
+                !layout.hasVisualOverflow)
+        }
     }
 
     fun assertClock() {

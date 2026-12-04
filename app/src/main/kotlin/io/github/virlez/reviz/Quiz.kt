@@ -20,7 +20,7 @@ internal data class QuizQuestion(
 internal data class QuizChapter(
     val id: Int, val short: String, val title: String, val description: String,
     val introduction: String, val takeaway: String, val pages: String,
-    val topics: List<StudyTopic>, val cards: List<StudyCard>
+    val topics: List<StudyTopic>, val cards: List<StudyCard>, val guide: StudyGuide? = null
 )
 
 internal data class StudyTopic(val section: String, val title: String, val paragraphs: List<String>)

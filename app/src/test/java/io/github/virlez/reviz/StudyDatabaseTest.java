@@ -67,8 +67,8 @@ public class StudyDatabaseTest {
     }
 
     @Test public void importsContentFromEveryOlderSchemaAndRetainsSessionsAndHistory() throws Exception {
-        // Les versions 1 à 6 utilisent les mêmes tables. La fixture place un contenu ancien et un état utilisateur.
-        for (int version = 1; version < 7; version++) {
+        // Les versions 1 à 8 utilisent les mêmes tables. La fixture place un contenu ancien et un état utilisateur.
+        for (int version = 1; version < 9; version++) {
             context.deleteDatabase("reviz.db");
             try (SQLiteDatabase legacy = context.openOrCreateDatabase("reviz.db", Context.MODE_PRIVATE, null)) {
                 legacy.execSQL("CREATE TABLE chapters (id INTEGER PRIMARY KEY, content TEXT NOT NULL)");
@@ -83,9 +83,10 @@ public class StudyDatabaseTest {
             }
             try (StudyDatabase database = new StudyDatabase(context)) {
                 assertEquals("Version source " + version, SESSION, database.load());
-                assertEquals(7, database.getReadableDatabase().getVersion());
+                assertEquals(9, database.getReadableDatabase().getVersion());
                 JSONObject content = new JSONObject(database.content());
                 assertEquals(7, content.getJSONArray("chapters").length());
+                assertTrue(content.getJSONArray("chapters").getJSONObject(0).toString().contains("Frontier AI"));
                 var questions = content.getJSONArray("questions");
                 assertEquals(270, questions.length());
                 assertEquals(19, questions.getJSONObject(18).getInt("id"));

@@ -7,7 +7,11 @@ on:
 permissions:
   contents: read
 
-# Les deux jobs compilent et fusionnent les archives DEX de l’APK.
+concurrency:
+  group: vérification-android-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# Le job appareil assemble les APK ; l’autre exécute lint, les tests JVM et les mutations.
 env:
   GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.workers.max=2"
 
@@ -25,7 +29,7 @@ jobs:
         with:
           node-version: 24
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+      - run: ./gradlew :app:lintDebug :app:testDebugUnitTest
       - run: node tests/mutation-android.mjs
       - uses: actions/upload-artifact@v4
         if: always()

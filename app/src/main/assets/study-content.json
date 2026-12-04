@@ -52,6 +52,7 @@
           [
             "Un programme conventionnel applique des règles explicites. Un modèle de machine learning (ML) apprend des régularités à partir de données. Un système peut combiner règles métier et prédictions. L’IA comprend aussi des approches symboliques, comme les systèmes à base de règles.",
             "L’IA étroite se spécialise dans une tâche ou un ensemble limité de tâches. L’IA générale vise une capacité intellectuelle polyvalente comparable à celle de l’humain. La super-IA désigne un niveau hypothétique supérieur aux capacités humaines.",
+            "L’IA de pointe (Frontier AI) est le sous-ensemble le plus avancé de l’IA étroite. Son autonomie s’exerce dans un périmètre de tâches défini.",
             "Le deep learning est une branche du ML qui utilise des réseaux neuronaux à plusieurs couches. Un système de vision peut apprendre à classer des images, alors qu’un moteur de règles déduit un résultat à partir de règles établies."
           ]
         ],
@@ -85,6 +86,7 @@
           "section": "1.1.1–1.1.3",
           "title": "Les types d’IA et les modèles appris",
           "points": [
+            "L’IA de pointe (Frontier AI) fait partie de l’IA étroite, aussi dite restreinte.",
             "Une règle explicite se vérifie à partir de sa spécification. Cherche les seuils, les exceptions et les combinaisons de conditions.",
             "Un modèle appris se vérifie sur des données de référence représentatives. Étudie les erreurs par type d’entrée et par population."
           ],

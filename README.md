@@ -2,6 +2,15 @@
 
 Application Android native en Kotlin et Jetpack Compose pour réviser deux certifications ISTQB® en français : **Test d’IA (CT-AI v2.0)** et **Tester avec l’IA générative (CT-GenAI v1.1)**. Choisis ta certification dans le sélecteur. Les fiches lues, sessions et résultats restent distincts.
 
+## Fiches de révision détaillées
+
+- 12 chapitres, 53 thèmes et 48 schémas répartis entre les deux parcours. Chaque thème se déplie à la demande : explications, points à retenir, exemple, piège fréquent et référence au syllabus.
+- 73 questions de rappel actif avec réponses masquées au départ. La recherche locale inclut les explications, les légendes, le texte des schémas et les questions de rappel.
+- Les schémas suivent une colonne sur petit écran et gardent leurs titres, étapes et légendes sous forme de texte lisible par les technologies d’assistance. Les outils interactifs historiques de CT-AI restent disponibles.
+- Les onglets Accueil, Fiches, Quiz et Examen utilisent des pictogrammes vectoriels de 24 dp, sans réduire la zone tactile.
+
+Le lien de chaque chapitre ouvre le [syllabus officiel CT-AI v2.0 en français](https://cftl.fr/wp-content/uploads/2026/06/ISTQB-_CT-AI_Syllabus_v2.0-FR.pdf) ou le [syllabus CT-GenAI v1.1 en français](https://cftl.fr/wp-content/uploads/2026/06/CT-GenAI-Syllabus-v1.1-FR.pdf) à la page correspondante.
+
 ## Parcours CT-AI v2.0
 
 - **Fiches** — 14 fiches express avec sections du syllabus, exemples et pièges fréquents, en complément des sept synthèses de chapitre. La recherche couvre l’ensemble des fiches.
