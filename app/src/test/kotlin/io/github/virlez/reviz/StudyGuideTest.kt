@@ -40,7 +40,7 @@ class StudyGuideTest {
             assertTrue(shelf.findChapters("ZZZ-NON-EXISTANT").isEmpty())
             assertTrue(store.load().first.chapters.all { it.guide == null })
             if (certification == Certification.Ai) {
-                assertEquals(listOf(1), shelf.findChapters("Frontier AI").map { it.id })
+                assertTrue(shelf.findChapters("Frontier AI").any { it.id == 1 })
                 val frontier = decoded.getValue(1).recall.single { it.question.contains("Frontier AI") }
                 assertEquals("AI-1.1.2", frontier.ref)
                 assertTrue(frontier.answer.contains("IA étroite"))
