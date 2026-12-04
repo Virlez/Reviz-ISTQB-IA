@@ -44,6 +44,7 @@
           "title": "Portée, technologies et IA générative",
           "paragraphs": [
             "La portée et la technologie répondent à deux questions différentes. Une IA étroite est conçue pour un domaine ou des familles de tâches ; une IA générale aurait une capacité à transférer ses compétences entre des domaines variés, à un niveau comparable à celui d’un humain ; une super-IA dépasserait largement les capacités humaines. Générer du texte sur des sujets variés ne démontre ni l’une ni l’autre.",
+            "L’IA de pointe (Frontier AI) appartient à l’IA étroite. Elle regroupe des systèmes avancés, souvent fondés sur de grands modèles génératifs. Ces systèmes peuvent prendre des décisions avec une forte autonomie dans le périmètre des tâches prévues. Par exemple, un agent génératif peut planifier plusieurs étapes dans un domaine spécialisé.",
             "Le raisonnement symbolique exploite des représentations et des règles explicites. Le ML déduit des régularités à partir d’exemples ; le deep learning est une famille de ML qui s’appuie sur des réseaux neuronaux à plusieurs couches. Les approches hybrides peuvent associer règles et modèles appris. L’IA générative produit des contenus nouveaux à partir de régularités apprises, par exemple texte, images ou son, là où un système discriminatif cherche surtout à distinguer ou prédire des catégories."
           ],
           "points": [
@@ -65,7 +66,7 @@
             "nodes": [
               {
                 "label": "Portée",
-                "detail": "Quel éventail de tâches peut-elle traiter ?"
+                "detail": "Quel éventail de tâches peut-elle traiter ? L’IA de pointe fait partie de l’IA étroite."
               },
               {
                 "label": "Technique",
@@ -147,6 +148,11 @@
         {
           "question": "Un modèle qui rédige des textes dans de nombreux domaines est-il une IA générale ?",
           "answer": "Pas nécessairement : générer sur de nombreux sujets ne démontre pas une capacité générale de transfert et de résolution de tâches.",
+          "ref": "AI-1.1.2"
+        },
+        {
+          "question": "À quelle catégorie appartient l’IA de pointe (Frontier AI) ?",
+          "answer": "C’est le sous-ensemble le plus avancé de l’IA étroite. Elle peut être très autonome dans les tâches prévues.",
           "ref": "AI-1.1.2"
         },
         {

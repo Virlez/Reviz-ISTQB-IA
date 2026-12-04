@@ -60,7 +60,12 @@ internal fun StudyVisual(kind: String) {
 @Composable
 private fun AiTypes() = VisualPanel("Types d’IA") {
     Text("Par capacité", style = MaterialTheme.typography.titleSmall)
-    VisualStep("IA étroite", "Tâches spécialisées")
+    VisualStep("IA étroite (restreinte)", "Tâches spécialisées") {
+        HorizontalDivider(Modifier.padding(vertical = 6.dp))
+        Text("IA de pointe (Frontier AI)", style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary)
+        Text("Sous-ensemble avancé de l’IA étroite.", style = MaterialTheme.typography.bodyMedium)
+    }
     VisualStep("IA générale", "Polyvalence comparable à celle de l’humain")
     VisualStep("Super-IA", "Capacités supérieures à celles de l’humain, hypothétiques")
     Text("Par famille de techniques", style = MaterialTheme.typography.titleSmall)
@@ -136,11 +141,12 @@ private fun Traffic(title: String, candidate: Float, explanation: String) {
 }
 
 @Composable
-private fun VisualStep(title: String, explanation: String) {
+private fun VisualStep(title: String, explanation: String, content: @Composable ColumnScope.() -> Unit = {}) {
     Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.small) {
         Column(Modifier.padding(10.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(explanation, style = MaterialTheme.typography.bodyMedium)
+            content()
         }
     }
 }

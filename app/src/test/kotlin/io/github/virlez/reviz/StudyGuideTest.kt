@@ -40,6 +40,10 @@ class StudyGuideTest {
             assertTrue(shelf.findChapters("ZZZ-NON-EXISTANT").isEmpty())
             assertTrue(store.load().first.chapters.all { it.guide == null })
             if (certification == Certification.Ai) {
+                assertEquals(listOf(1), shelf.findChapters("Frontier AI").map { it.id })
+                val frontier = decoded.getValue(1).recall.single { it.question.contains("Frontier AI") }
+                assertEquals("AI-1.1.2", frontier.ref)
+                assertTrue(frontier.answer.contains("IA étroite"))
                 assertTrue("Conserver les schémas natifs historiques", shelf.bank.chapters.any { chapter ->
                     chapter.cards.any { it.visual.isNotBlank() }
                 })
