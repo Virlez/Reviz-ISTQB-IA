@@ -11,8 +11,11 @@ import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
 
-class StudyDatabase internal constructor(context: Context) :
-    SQLiteOpenHelper(context, "reviz.db", null, DATABASE_VERSION) {
+class StudyDatabase @JvmOverloads internal constructor(
+    context: Context,
+    private val certification: Certification = Certification.Ai
+) :
+    SQLiteOpenHelper(context, certification.databaseName, null, certification.databaseVersion) {
     private val appContext = context.applicationContext
 
     override fun onConfigure(database: SQLiteDatabase) {
@@ -21,15 +24,16 @@ class StudyDatabase internal constructor(context: Context) :
 
     override fun onCreate(database: SQLiteDatabase) {
         database.execSQL("CREATE TABLE chapters (id INTEGER PRIMARY KEY, content TEXT NOT NULL)")
+        val levels = if (certification == Certification.GenAi) "'K1', 'K2', 'K3'" else "'K2', 'K3'"
         database.execSQL("CREATE TABLE questions (id INTEGER PRIMARY KEY, chapter_id INTEGER NOT NULL "
-            + "REFERENCES chapters(id), level TEXT NOT NULL CHECK (level IN ('K2', 'K3')), content TEXT NOT NULL)")
+            + "REFERENCES chapters(id), level TEXT NOT NULL CHECK (level IN ($levels)), content TEXT NOT NULL)")
         database.execSQL("CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
         database.execSQL("CREATE TABLE study_state (id INTEGER PRIMARY KEY CHECK (id = 1), snapshot TEXT NOT NULL)")
         installStudyContent(database)
     }
 
     override fun onUpgrade(database: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        if (oldVersion >= 1 && oldVersion < newVersion && newVersion == DATABASE_VERSION) {
+        if (oldVersion >= 1 && oldVersion < newVersion && newVersion == certification.databaseVersion) {
             installStudyContent(database)
             return
         }
@@ -126,13 +130,12 @@ class StudyDatabase internal constructor(context: Context) :
     }
 
     private fun readSeed(): JSONObject =
-        appContext.assets.open("study-content.json").bufferedReader(Charsets.UTF_8).use { reader ->
+        appContext.assets.open(certification.seedFile).bufferedReader(Charsets.UTF_8).use { reader ->
             JSONObject(reader.readText())
         }
 
     private companion object {
         const val TAG = "RevizDatabase"
-        const val DATABASE_VERSION = 7
 
         fun writeContentRow(database: SQLiteDatabase, table: String, row: ContentValues) {
             if (database.update(table, row, "id = ?", arrayOf(row.getAsString("id"))) == 0) {

@@ -31,18 +31,36 @@ internal enum class QuizMode(val key: String, val title: String) {
     Practice("entrainement", "Quiz corrigé"), Exam("examen", "Examen blanc")
 }
 
-internal data class ExamRules(val minutes: Int, val extendedMinutes: Int, val passing: Int, val distribution: List<List<Int>>) {
+internal data class ExamRules(
+    val minutes: Int,
+    val extendedMinutes: Int,
+    val passing: Int,
+    val distribution: List<List<Int>>,
+    val objectives: Map<String, Int> = emptyMap()
+) {
+    private val levels get() = if (distribution.firstOrNull()?.size == 3) listOf("K1", "K2", "K3") else listOf("K2", "K3")
     val count get() = distribution.sumOf { it.sum() }
-    val total get() = distribution.sumOf { (k2, k3) -> k2 + 2 * k3 }
+    val total get() = distribution.sumOf { counts ->
+        levels.zip(counts).sumOf { (level, count) -> (if (level == "K3") 2 else 1) * count }
+    }
 
     fun draw(bank: QuizBank, duration: Int, now: Long, random: Random = Random.Default): QuizSession {
-        val selected = distribution.flatMapIndexed { index, weights ->
-            listOf("K2", "K3").zip(weights).flatMap { (level, count) ->
+        val selected = if (objectives.isNotEmpty()) {
+            val byObjective = bank.questions.filterNot { it.practiceOnly }.groupBy { it.objective }
+            objectives.flatMap { (objective, count) ->
+                val pool = byObjective[objective].orEmpty()
+                check(pool.size >= count) { "Objectif sans assez de questions : $objective" }
+                pool.shuffled(random).take(count)
+            }
+        } else distribution.flatMapIndexed { index, weights ->
+            levels.zip(weights).flatMap { (level, count) ->
                 val pool = bank.questions.filter { !it.practiceOnly && it.chapter == index + 1 && it.level == level }.shuffled(random)
                 val groups = pool.groupBy { it.objective }.values
                 (groups.map { it.first() } + pool.filter { question -> groups.none { it.first() == question } }).take(count)
             }
         }
+        check(selected.size == count && selected.map { it.id }.distinct().size == count &&
+            selected.sumOf { it.points } == total) { "Barème de simulation incompatible avec la banque." }
         return QuizSession.create(selected.shuffled(random), random).copy(deadline = now + duration * 60_000L)
     }
 }

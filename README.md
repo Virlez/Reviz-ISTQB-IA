@@ -1,6 +1,8 @@
-# Réviz. · ISTQB® CT-AI v2
+# Réviz. · ISTQB® CT-AI et CT-GenAI
 
-Application Android native en Kotlin et Jetpack Compose pour réviser la certification ISTQB® Test d’IA en français.
+Application Android native en Kotlin et Jetpack Compose pour réviser deux certifications ISTQB® en français : **Test d’IA (CT-AI v2.0)** et **Tester avec l’IA générative (CT-GenAI v1.1)**. Choisis ta certification dans le sélecteur. Les fiches lues, sessions et résultats restent distincts.
+
+## Parcours CT-AI v2.0
 
 - **Fiches** — 14 fiches express avec sections du syllabus, exemples et pièges fréquents, en complément des sept synthèses de chapitre. La recherche couvre l’ensemble des fiches.
 - **Quiz** — Écran Android natif en Jetpack Compose. Les 270 questions couvrent les 43 objectifs d’apprentissage examinables. Choisis un chapitre, une série ou un barème de 1, 2 ou 3 points. Un quiz mixte tire au moins une question de chaque barème disponible quand la longueur le permet. Le corrigé et le bilan affichent les points obtenus.
@@ -8,6 +10,13 @@ Application Android native en Kotlin et Jetpack Compose pour réviser la certifi
 - **Progression** — reprise de session, historique des scores et nouvelle série ciblée sur les erreurs.
 
 Le bouton **Calculatrice** apparaît sur les questions qui demandent un calcul, en quiz comme en examen blanc. Les fiches express illustrent les types d’IA, le rôle des jeux de données et les déploiements fantôme et canari. Dans la matrice de confusion, chaque métrique met en évidence les cases utilisées et affiche son calcul.
+
+## Parcours CT-GenAI v1.1
+
+- 5 synthèses de chapitre, des fiches express recherchables et 80 questions originales corrigées, reliées aux 37 objectifs du syllabus.
+- Quiz par chapitre ou barème et examen blanc chronométré : **40 questions, 46 points, seuil de 30**, 60 ou 75 minutes. Chaque examen tire 40 questions différentes dans la banque de 80, avec les quotas par objectif du syllabus.
+- La révision fonctionne hors connexion. Les ressources officielles s’ouvrent dans le navigateur : [syllabus français v1.1 (CFTL)](https://cftl.fr/wp-content/uploads/2026/06/CT-GenAI-Syllabus-v1.1-FR.pdf), [sujet d’entraînement A v1.1 (EN)](https://istqb.org/?download_id=6309&sdm_process_download=1) et [corrigé officiel A v1.1 (EN)](https://istqb.org/?download_id=6301&sdm_process_download=1). Un deuxième sujet v1.1 est disponible auprès de l’ASTQB et AT*SQA : [questions (EN)](https://astqb.org/assets/documents/ASTQB-GenAI_Sample-Questions.pdf) et [corrigé (EN)](https://astqb.org/assets/documents/ASTQB-GenAI_Sample-Answers.pdf). Le barème suit les [tables de structure de l’ISTQB®](https://istqb.org/wp-content/uploads/2026/11/ISTQB_Exam-Structure-Tables_v1.21.pdf#page=30).
+- Les PDF officiels restent chez leurs éditeurs : les synthèses et les exercices intégrés sont propres à Réviz.
 
 ## Installer ou compiler
 
@@ -25,7 +34,7 @@ Les commandes et les cas couverts sont décrits dans la [stratégie de vérifica
 
 ## Contenu et stockage
 
-L’APK contient l’interface, ses ressources et les données initiales. Android initialise la base SQLite `reviz.db` au premier lancement. Cette base stocke les fiches, les questions, les sessions et la progression. La révision fonctionne hors connexion. La mise à jour depuis les versions 1.0.0 à 1.4.1 importe les nouveaux contenus en conservant la progression et les sessions en cours.
+L’APK contient l’interface, ses ressources et les données initiales. Android initialise la base SQLite `reviz.db` pour CT-AI et `reviz-ct-genai.db` à la première ouverture du parcours CT-GenAI. Chaque base stocke ses fiches, questions, sessions et progressions. Le parcours CT-AI conserve sa base et son schéma existants. La mise à jour de la banque CT-GenAI ajoute les nouvelles questions en conservant les identifiants, les sessions en cours et l’historique. La révision fonctionne hors connexion. La mise à jour depuis les versions 1.0.0 à 1.4.1 importe les nouveaux contenus en conservant la progression et les sessions en cours.
 
 Réviz. 1.6.0 relit les quiz et examens commencés dans les versions précédentes. Les dates d’échéance, les réponses enregistrées, les fiches lues et l’historique restent dans la base SQLite existante.
 

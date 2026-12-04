@@ -1,0 +1,1886 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Comprendre l’IA générative",
+      "introduction": "Distinguer les familles d’IA, puis choisir un mode d’interaction adapté à une tâche de test.",
+      "topics": [
+        [
+          "1.1",
+          "Des règles au modèle multimodal",
+          [
+            "Un moteur symbolique suit des règles explicites. Un modèle de ML apprend des régularités ; le deep learning repose sur des réseaux neuronaux à plusieurs couches.",
+            "La génération de texte prédit des jetons successifs. Le contexte est limité et une réponse plausible n’est pas une preuve.",
+            "Un modèle de fondation est une base réutilisable ; un modèle adapté aux instructions privilégie le suivi des consignes ; un modèle de raisonnement vise les tâches à plusieurs étapes.",
+            "Un modèle multimodal peut combiner texte et image si ces modalités sont prises en charge. La qualité de l’image influence le résultat."
+          ]
+        ],
+        [
+          "1.2",
+          "Choisir un outil pour le besoin de test",
+          [
+            "Les LLM peuvent proposer des tests, produire des données fictives ou résumer des résultats. L’équipe reste responsable de la validation des preuves.",
+            "Le dialogue avec un chatbot convient à l’exploration ponctuelle ; un composant intégré peut traiter des entrées normalisées à chaque exécution d’un flux."
+          ]
+        ],
+        [
+          "1",
+          "Objectifs à réviser",
+          [
+            "GenAI-1.1.1 (K1) : Reconnaître les grandes familles d’IA",
+            "GenAI-1.1.2 (K2) : Expliquer la génération de texte et l’effet de la fenêtre de contexte",
+            "GenAI-1.1.3 (K2) : Distinguer modèle de fondation, modèle adapté aux instructions et modèle de raisonnement",
+            "GenAI-1.1.4 (K2) : Choisir une consigne multimodale pour une tâche de test",
+            "GenAI-1.2.1 (K2) : Identifier des usages réalistes des LLM pour les tests",
+            "GenAI-1.2.2 (K2) : Comparer le dialogue ponctuel et une solution intégrée au flux de test"
+          ]
+        ]
+      ],
+      "revisionCards": [
+        {
+          "section": "1.1",
+          "title": "Des règles au modèle multimodal",
+          "points": [
+            "Un moteur symbolique suit des règles explicites. Un modèle de ML apprend des régularités ; le deep learning repose sur des réseaux neuronaux à plusieurs couches.",
+            "La génération de texte prédit des jetons successifs. Le contexte est limité et une réponse plausible n’est pas une preuve.",
+            "Un modèle de fondation est une base réutilisable ; un modèle adapté aux instructions privilégie le suivi des consignes ; un modèle de raisonnement vise les tâches à plusieurs étapes.",
+            "Un modèle multimodal peut combiner texte et image si ces modalités sont prises en charge. La qualité de l’image influence le résultat."
+          ],
+          "example": "Comparer une maquette et une capture d’écran pour repérer des différences, puis vérifier manuellement les constats."
+        },
+        {
+          "section": "1.2",
+          "title": "Choisir un outil pour le besoin de test",
+          "points": [
+            "Les LLM peuvent proposer des tests, produire des données fictives ou résumer des résultats. L’équipe reste responsable de la validation des preuves.",
+            "Le dialogue avec un chatbot convient à l’exploration ponctuelle ; un composant intégré peut traiter des entrées normalisées à chaque exécution d’un flux."
+          ],
+          "example": "Esquisser des cas limites dans un chatbot, puis automatiser la synthèse des rapports dans le pipeline."
+        }
+      ],
+      "short": "Fondamentaux",
+      "description": "Un texte convaincant n’est pas une preuve : vérifie les sources et les limites du contexte.",
+      "takeaway": "Un texte convaincant n’est pas une preuve : vérifie les sources et les limites du contexte.",
+      "pages": "13–19"
+    },
+    {
+      "id": 2,
+      "title": "Construire et évaluer des prompts",
+      "introduction": "Formuler une demande vérifiable, appliquer la bonne technique à chaque étape des tests et mesurer les améliorations.",
+      "topics": [
+        [
+          "2.1",
+          "Concevoir un prompt utilisable",
+          [
+            "Préciser le rôle, le contexte, la tâche, les entrées, les contraintes et la forme de sortie.",
+            "Le few-shot montre des exemples ; l’enchaînement réutilise le résultat d’une étape ; le méta-prompting demande de concevoir ou d’améliorer une consigne.",
+            "Le prompt système fixe des règles générales. Le prompt utilisateur décrit la demande en cours."
+          ]
+        ],
+        [
+          "2.2",
+          "Appliquer les prompts aux tâches de test",
+          [
+            "En analyse, repérer les ambiguïtés et valider les critères avec le métier. En conception, déduire des cas à partir de règles confirmées ; en implémentation, relire et exécuter les scripts proposés.",
+            "En régression, faire correspondre les tests aux changements et valider les modifications, en particulier les assertions. Pour le suivi et le contrôle, distinguer les constats mesurés des actions suggérées.",
+            "Choisir la technique selon le résultat attendu : exemples pour un format stable, étapes séparées lorsqu’une validation intermédiaire est nécessaire."
+          ]
+        ],
+        [
+          "2.3",
+          "Mesurer et améliorer",
+          [
+            "La précision indique la part des propositions pertinentes ; le rappel indique la part des éléments attendus effectivement retrouvés. Compléter ces métriques par des critères de qualité liés à la tâche.",
+            "Comparer les versions d’un prompt avec un jeu commun, des critères fixés à l’avance et des conditions aussi stables que possible."
+          ]
+        ],
+        [
+          "2",
+          "Objectifs à réviser",
+          [
+            "GenAI-2.1.1 (K2) : Identifier les composants d’un prompt de test structuré",
+            "GenAI-2.1.2 (K2) : Différencier exemples, enchaînement et méta-prompting",
+            "GenAI-2.1.3 (K2) : Distinguer consigne système et demande utilisateur",
+            "GenAI-2.2.1 (K3) : Appliquer la génération à l’analyse des règles et des besoins",
+            "GenAI-2.2.2 (K3) : Appliquer la génération à la conception et à l’implémentation des tests",
+            "GenAI-2.2.3 (K3) : Appliquer la génération à une régression automatisée",
+            "GenAI-2.2.4 (K3) : Utiliser la génération pour le suivi des tests et les décisions de contrôle",
+            "GenAI-2.2.5 (K3) : Choisir et mettre en œuvre une technique de prompting adaptée",
+            "GenAI-2.3.1 (K2) : Interpréter les métriques d’évaluation d’une sortie",
+            "GenAI-2.3.2 (K2) : Organiser l’évaluation et la révision itérative d’un prompt"
+          ]
+        ]
+      ],
+      "revisionCards": [
+        {
+          "section": "2.1",
+          "title": "Concevoir un prompt utilisable",
+          "points": [
+            "Préciser le rôle, le contexte, la tâche, les entrées, les contraintes et la forme de sortie.",
+            "Le few-shot montre des exemples ; l’enchaînement réutilise le résultat d’une étape ; le méta-prompting demande de concevoir ou d’améliorer une consigne.",
+            "Le prompt système fixe des règles générales. Le prompt utilisateur décrit la demande en cours."
+          ],
+          "example": "Donner deux exemples de rapports structurés, puis demander un rapport au même format à partir d’un nouveau journal."
+        },
+        {
+          "section": "2.2",
+          "title": "Appliquer les prompts aux tâches de test",
+          "points": [
+            "En analyse, repérer les ambiguïtés et valider les critères avec le métier. En conception, déduire des cas à partir de règles confirmées ; en implémentation, relire et exécuter les scripts proposés.",
+            "En régression, faire correspondre les tests aux changements et valider les modifications, en particulier les assertions. Pour le suivi et le contrôle, distinguer les constats mesurés des actions suggérées.",
+            "Choisir la technique selon le résultat attendu : exemples pour un format stable, étapes séparées lorsqu’une validation intermédiaire est nécessaire."
+          ],
+          "example": "Faire analyser une règle de remise, valider les cas limites, puis convertir seulement les cas approuvés en tests automatisés."
+        },
+        {
+          "section": "2.3",
+          "title": "Mesurer et améliorer",
+          "points": [
+            "La précision indique la part des propositions pertinentes ; le rappel indique la part des éléments attendus effectivement retrouvés. Compléter ces métriques par des critères de qualité liés à la tâche.",
+            "Comparer les versions d’un prompt avec un jeu commun, des critères fixés à l’avance et des conditions aussi stables que possible."
+          ],
+          "example": "Évaluer deux prompts sur les mêmes tickets annotés, puis comparer couverture, doublons et propositions hors sujet."
+        }
+      ],
+      "short": "Ingénierie des prompts",
+      "description": "Formule la tâche et les critères de réussite, puis évalue les résultats sur des cas représentatifs.",
+      "takeaway": "Formule la tâche et les critères de réussite, puis évalue les résultats sur des cas représentatifs.",
+      "pages": "20–34"
+    },
+    {
+      "id": 3,
+      "title": "Risques, confidentialité et impact de l’IA générative",
+      "introduction": "Apprendre à examiner une production plausible sans la confondre avec une production fiable, et anticiper les effets du traitement des données et de l’usage des modèles.",
+      "topics": [
+        [
+          "3.1",
+          "Fiabilité des résultats",
+          [
+            "Une réponse peut inventer un fait, mal appliquer une règle correcte ou représenter les cas de manière déséquilibrée.",
+            "Vérifier la provenance et les assertions avec un oracle indépendant ; répéter les scénarios sensibles pour repérer les sorties instables."
+          ]
+        ],
+        [
+          "3.2",
+          "Données et sécurité",
+          [
+            "Limiter et expurger les données avant ingestion, contrôler les accès, la rétention et la diffusion des sorties.",
+            "Traiter les tickets, documents et autres contenus externes comme des données non fiables ; contrôler les actions indépendamment de la sortie du modèle."
+          ]
+        ],
+        [
+          "3.3",
+          "Énergie et usage",
+          [
+            "Comparer les solutions à qualité suffisante et tenir compte du modèle, des volumes traités, du nombre d’appels et des reprises.",
+            "Réduire le travail inutile et mesurer à l’échelle réelle d’utilisation ; consommation électrique et émissions ne sont pas la même mesure."
+          ]
+        ],
+        [
+          "3.4",
+          "Règlement, norme ou cadre",
+          [
+            "Identifier le type de référentiel avant de l’utiliser : obligation réglementaire, standard de management ou cadre d’aide à la gestion des risques.",
+            "Transformer les attentes applicables en contrôles observables et en preuves que l’équipe sait conserver."
+          ]
+        ],
+        [
+          "3",
+          "Objectifs à réviser",
+          [
+            "GenAI-3.1.1 (K1) : Différencier hallucination, erreur logique et biais.",
+            "GenAI-3.1.2 (K3) : Repérer les défauts de contenu dans des résultats générés.",
+            "GenAI-3.1.3 (K2) : Choisir comment limiter les réponses inventées, les erreurs logiques et les biais.",
+            "GenAI-3.1.4 (K1) : Identifier des moyens de limiter la variabilité des sorties.",
+            "GenAI-3.2.1 (K2) : Expliquer les risques liés au traitement de données par un outil externe.",
+            "GenAI-3.2.2 (K2) : Reconnaître des exemples d'exposition de données ou de contexte non fiable.",
+            "GenAI-3.2.3 (K2) : Sélectionner des protections adaptées aux données de test.",
+            "GenAI-3.3.1 (K2) : Comprendre les facteurs de coût énergétique des usages de GenAI.",
+            "GenAI-3.4.1 (K1) : Reconnaître les catégories de textes et référentiels sur l'IA."
+          ]
+        ]
+      ],
+      "revisionCards": [
+        {
+          "section": "3.1",
+          "title": "Fiabilité des résultats",
+          "points": [
+            "Une réponse peut inventer un fait, mal appliquer une règle correcte ou représenter les cas de manière déséquilibrée.",
+            "Vérifier la provenance et les assertions avec un oracle indépendant ; répéter les scénarios sensibles pour repérer les sorties instables."
+          ],
+          "example": "Comparer une liste de cas générés à la spécification : distinguer une règle absente, une condition inversée et une population systématiquement oubliée."
+        },
+        {
+          "section": "3.2",
+          "title": "Données et sécurité",
+          "points": [
+            "Limiter et expurger les données avant ingestion, contrôler les accès, la rétention et la diffusion des sorties.",
+            "Traiter les tickets, documents et autres contenus externes comme des données non fiables ; contrôler les actions indépendamment de la sortie du modèle."
+          ],
+          "example": "Pour analyser les erreurs d’un formulaire, utiliser des événements synthétiques plutôt qu’un export nominatif de production."
+        },
+        {
+          "section": "3.3",
+          "title": "Énergie et usage",
+          "points": [
+            "Comparer les solutions à qualité suffisante et tenir compte du modèle, des volumes traités, du nombre d’appels et des reprises.",
+            "Réduire le travail inutile et mesurer à l’échelle réelle d’utilisation ; consommation électrique et émissions ne sont pas la même mesure."
+          ],
+          "example": "Mesurer un échantillon représentatif avec deux modèles et multiplier par la fréquence d’exécution, en incluant les relances."
+        },
+        {
+          "section": "3.4",
+          "title": "Règlement, norme ou cadre",
+          "points": [
+            "Identifier le type de référentiel avant de l’utiliser : obligation réglementaire, standard de management ou cadre d’aide à la gestion des risques.",
+            "Transformer les attentes applicables en contrôles observables et en preuves que l’équipe sait conserver."
+          ],
+          "example": "Le NIST AI RMF aide à organiser les risques ; ISO/IEC 42001 vise un système de management de l’IA."
+        }
+      ],
+      "short": "Risques et garde-fous",
+      "description": "Adapte les contrôles au risque et protège les données dès la conception du flux de test.",
+      "takeaway": "Adapte les contrôles au risque et protège les données dès la conception du flux de test.",
+      "pages": "35–44"
+    },
+    {
+      "id": 4,
+      "title": "Infrastructure, RAG, agents et LLMOps",
+      "introduction": "Distinguer ce que font l’application, le modèle et les sources. Choisir entre enrichissement à la demande, adaptation par entraînement et orchestration par un agent.",
+      "topics": [
+        [
+          "4.1",
+          "Architecture et récupération",
+          [
+            "Le serveur applique les droits, collecte les données utiles et construit le contexte. Le modèle génère la proposition ; il ne valide pas les autorisations.",
+            "Le RAG recherche du contenu pertinent et l’ajoute à la demande sans modifier le modèle. Un agent choisit et enchaîne des actions autorisées selon les observations."
+          ]
+        ],
+        [
+          "4.2",
+          "Adaptation et exploitation",
+          [
+            "Le fine-tuning adapte les paramètres du modèle sur des exemples ; l’évaluer sur un jeu distinct de l'entraînement.",
+            "Les LLMOps couvrent notamment le versionnement, les évaluations, la surveillance et la gestion du retour arrière."
+          ]
+        ],
+        [
+          "4",
+          "Objectifs à réviser",
+          [
+            "GenAI-4.1.1 (K2) : Expliquer le rôle des composants d’une infrastructure de test assistée par LLM.",
+            "GenAI-4.1.2 (K2) : Expliquer comment la recherche documentaire enrichit la génération.",
+            "GenAI-4.1.3 (K2) : Expliquer le rôle d’un agent qui coordonne plusieurs étapes de test.",
+            "GenAI-4.2.1 (K2) : Expliquer quand une adaptation par entraînement peut être utile.",
+            "GenAI-4.2.2 (K2) : Relier les pratiques LLMOps à la fiabilité en exploitation."
+          ]
+        ]
+      ],
+      "revisionCards": [
+        {
+          "section": "4.1",
+          "title": "Architecture et récupération",
+          "points": [
+            "Le serveur applique les droits, collecte les données utiles et construit le contexte. Le modèle génère la proposition ; il ne valide pas les autorisations.",
+            "Le RAG recherche du contenu pertinent et l’ajoute à la demande sans modifier le modèle. Un agent choisit et enchaîne des actions autorisées selon les observations."
+          ],
+          "example": "Pour proposer des tests à partir d’une exigence récente, récupérer la version approuvée puis demander une proposition traçable, avant revue humaine."
+        },
+        {
+          "section": "4.2",
+          "title": "Adaptation et exploitation",
+          "points": [
+            "Le fine-tuning adapte les paramètres du modèle sur des exemples ; l’évaluer sur un jeu distinct de l'entraînement.",
+            "Les LLMOps couvrent notamment le versionnement, les évaluations, la surveillance et la gestion du retour arrière."
+          ],
+          "example": "Comparer une nouvelle version sur le même jeu de scénarios que la version en production, avec des seuils de qualité et de latence."
+        }
+      ],
+      "short": "Solutions fondées sur les LLM",
+      "description": "Sépare la recherche de contexte, les actions autorisées et le contrôle de qualité des résultats.",
+      "takeaway": "Sépare la recherche de contexte, les actions autorisées et le contrôle de qualité des résultats.",
+      "pages": "45–51"
+    },
+    {
+      "id": 5,
+      "title": "Adoption de la GenAI dans une organisation de test",
+      "introduction": "Définir un usage utile et mesurable, sélectionner les modèles adaptés et accompagner l’évolution du travail de test.",
+      "topics": [
+        [
+          "5.1",
+          "Cadrer, choisir, piloter",
+          [
+            "Partir d’une tâche de test, de ses risques et d’une mesure de départ. Piloter sur un périmètre borné avant la généralisation.",
+            "Prendre en compte qualité, confidentialité, intégration, latence et coût total. Proposer des outils approuvés pour éviter les solutions personnelles hors contrôle."
+          ]
+        ],
+        [
+          "5.2",
+          "Faire évoluer les compétences",
+          [
+            "Développer la maîtrise des prompts, la revue critique et les réflexes liés aux données avec exercices, mentorat et partage d’exemples.",
+            "Revoir les rôles : l’équipe cadre les demandes, mesure les résultats et garde la responsabilité de la validation humaine."
+          ]
+        ],
+        [
+          "5",
+          "Objectifs à réviser",
+          [
+            "GenAI-5.1.1 (K1) : Identifier les risques des outils d’IA utilisés sans approbation.",
+            "GenAI-5.1.2 (K2) : Définir les éléments d’une stratégie de test assisté mesurable.",
+            "GenAI-5.1.3 (K2) : Comparer les modèles selon une tâche et ses contraintes.",
+            "GenAI-5.1.4 (K1) : Reconnaître les étapes usuelles d’une adoption progressive.",
+            "GenAI-5.2.1 (K2) : Expliquer les compétences nécessaires pour utiliser et contrôler la GenAI en test.",
+            "GenAI-5.2.2 (K1) : Reconnaître des modalités de formation et de partage des pratiques.",
+            "GenAI-5.2.3 (K1) : Reconnaître l’évolution des tâches et responsabilités des testeurs."
+          ]
+        ]
+      ],
+      "revisionCards": [
+        {
+          "section": "5.1",
+          "title": "Cadrer, choisir, piloter",
+          "points": [
+            "Partir d’une tâche de test, de ses risques et d’une mesure de départ. Piloter sur un périmètre borné avant la généralisation.",
+            "Prendre en compte qualité, confidentialité, intégration, latence et coût total. Proposer des outils approuvés pour éviter les solutions personnelles hors contrôle."
+          ],
+          "example": "Sur un pilote de génération de tests, mesurer le temps total de production et de revue des cas réellement utilisables."
+        },
+        {
+          "section": "5.2",
+          "title": "Faire évoluer les compétences",
+          "points": [
+            "Développer la maîtrise des prompts, la revue critique et les réflexes liés aux données avec exercices, mentorat et partage d’exemples.",
+            "Revoir les rôles : l’équipe cadre les demandes, mesure les résultats et garde la responsabilité de la validation humaine."
+          ],
+          "example": "Organiser une revue croisée des tests générés : chaque binôme vérifie les exigences couvertes, les assertions et les cas oubliés."
+        }
+      ],
+      "short": "Adoption et changement",
+      "description": "Mesure le travail réellement économisé, relecture comprise, avant d’étendre un pilote.",
+      "takeaway": "Mesure le travail réellement économisé, relecture comprise, avant d’étendre un pilote.",
+      "pages": "52–56"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1011101,
+      "chapter": 1,
+      "objective": "GenAI-1.1.1",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Un outil propose une sévérité à partir de règles « SI… ALORS… » écrites à la main. Aucun entraînement sur des exemples n’a été réalisé. Quelle famille décrit le mieux ce fonctionnement ?",
+      "choices": [
+        "Apprentissage supervisé",
+        "IA symbolique",
+        "Apprentissage profond",
+        "IA générative"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le comportement dépend d’un ensemble de règles explicites. Les approches par apprentissage déduisent leurs paramètres à partir de données."
+    },
+    {
+      "id": 1011201,
+      "chapter": 1,
+      "objective": "GenAI-1.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un LLM doit résumer des rapports. Le dernier rapport, signalé comme important, arrive en fin d’un jeu d’entrées plus long que la fenêtre de contexte acceptée. Quel résultat faut-il anticiper ?",
+      "choices": [
+        "Le nom du rapport garantit sa prise en compte, même si son contenu est absent",
+        "Le LLM récupère généralement ce contenu dans ses poids après l’envoi",
+        "Une température plus basse rend ce rapport accessible au-delà de la fenêtre",
+        "Le rapport peut être tronqué ou refusé ; il faut contrôler ce qui est réellement transmis"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La limite de contexte rend certains éléments indisponibles lorsque le système tronque ou refuse une entrée trop longue. Une segmentation ou une sélection des passages pertinents évite de dépendre d’un texte absent."
+    },
+    {
+      "id": 1011202,
+      "chapter": 1,
+      "objective": "GenAI-1.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pourquoi un modèle de langage peut-il produire un identifiant d’anomalie convaincant qui ne figure dans aucun des documents transmis ?",
+      "choices": [
+        "Il génère une suite de jetons plausible, sans vérifier nécessairement chaque fait dans les sources",
+        "La génération du prochain jeton repose toujours sur une requête au référentiel d’anomalies",
+        "Le modèle attribue obligatoirement de nouveaux identifiants à chaque rapport",
+        "L’identifiant généré atteste en général de l’existence d’une entrée dans les données d’entraînement"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Une génération cohérente au niveau du texte ne constitue pas un contrôle de réalité. Il faut relier les identifiants aux documents ou au référentiel faisant autorité."
+    },
+    {
+      "id": 1011301,
+      "chapter": 1,
+      "objective": "GenAI-1.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe cherche un premier candidat pour reformater des anomalies en JSON à partir d’une consigne claire, sans entraînement interne. Quel profil de modèle correspond le plus directement au besoin ?",
+      "choices": [
+        "Un modèle de vision qui classe des captures sans traiter les consignes textuelles",
+        "Un modèle de fondation brut, choisi parce qu’un préentraînement garantit le suivi du schéma",
+        "Un modèle adapté aux instructions, puis vérifié sur des exemples du schéma demandé",
+        "Un modèle de raisonnement, car la sortie JSON exige toujours une longue résolution multiétape"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le suivi d’instructions vise précisément le respect d’une tâche et de son format. Il reste nécessaire de vérifier les sorties avec un parseur et le schéma attendu."
+    },
+    {
+      "id": 1011401,
+      "chapter": 1,
+      "objective": "GenAI-1.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Vous disposez d’une maquette et d’une capture de la version testée. Quel prompt exploite le mieux un modèle capable de traiter le texte et les images ?",
+      "choices": [
+        "Joindre la capture seule et demander de retrouver les écarts à une maquette non transmise",
+        "Joindre les deux images identifiées, demander les écarts visibles par zone et signaler les éléments illisibles",
+        "Joindre la maquette et demander au modèle de mesurer le contraste réel de l’application déployée",
+        "Joindre les deux images et demander de garantir leur équivalence fonctionnelle sur tous les navigateurs"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le modèle a besoin des deux références explicites. Les images permettent d’observer des écarts visibles, pas de déduire à elles seules le comportement fonctionnel ni une compatibilité navigateur."
+    },
+    {
+      "id": 1012101,
+      "chapter": 1,
+      "objective": "GenAI-1.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quel usage s’appuie sur une capacité réelle d’un LLM sans lui attribuer le rôle d’un oracle de test ?",
+      "choices": [
+        "Valider les critères métier à la place du responsable produit",
+        "Garantir la couverture exhaustive à partir d’une seule user story",
+        "Certifier le passage des tests en se fondant sur les scripts proposés",
+        "Proposer des jeux de données fictifs, puis les contrôler contre les règles du domaine"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le LLM peut produire des candidats rapidement. Leur validité et leur couverture doivent être comparées aux règles et aux risques, indépendamment de la génération."
+    },
+    {
+      "id": 1012201,
+      "chapter": 1,
+      "objective": "GenAI-1.2.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L’équipe veut résumer automatiquement chaque nuit des rapports JUnit selon un schéma commun. Elle doit conserver un historique des entrées et sorties. Quel mode d’intégration est le plus adapté ?",
+      "choices": [
+        "Un composant du pipeline qui transmet les résultats et archive les sorties validées",
+        "Un chatbot conversationnel où chaque QA copie ses rapports à tour de rôle",
+        "Une collection de prompts stockée en wiki et utilisée manuellement après chaque campagne",
+        "Un chatbot sans connexion CI dans lequel seul le dernier rapport reste accessible"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L’intégration au pipeline fournit le déclenchement automatique et la traçabilité demandés. Le dialogue et le wiki restent utiles pour concevoir ou améliorer la consigne."
+    },
+    {
+      "id": 1021101,
+      "chapter": 2,
+      "objective": "GenAI-2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Dans « À partir du ticket fourni, propose des tests de facturation. Présente un tableau avec ID, précondition, action et résultat attendu », quel élément constitue le format de sortie ?",
+      "choices": [
+        "Le ticket fourni",
+        "Le domaine de la facturation",
+        "La demande de proposer des tests",
+        "Le tableau et ses quatre colonnes"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Les colonnes définissent la structure de la réponse. Le ticket est une entrée, la facturation qualifie le contexte et la proposition de tests est la tâche."
+    },
+    {
+      "id": 1021102,
+      "chapter": 2,
+      "objective": "GenAI-2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un prompt identifie le rôle QA, le contexte de réservation, le ticket à traiter et la sortie en JSON. Le modèle invente une durée d’annulation. Quel ajout constitue une contrainte explicite pour limiter ce problème ?",
+      "choices": [
+        "Produis des tests pour toutes les fonctionnalités de réservation",
+        "N’utilise que les règles du ticket ; marque les informations absentes comme « à clarifier »",
+        "Tu participes à la recette de l’application",
+        "Regroupe les résultats dans une liste JSON avec un objet par scénario"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La contrainte borne les informations utilisables et prescrit le traitement des lacunes. Les autres ajouts redéfinissent la tâche, le contexte ou le format."
+    },
+    {
+      "id": 1021201,
+      "chapter": 2,
+      "objective": "GenAI-2.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une QA transmet trois anomalies déjà reformulées selon le style attendu, puis demande de reformuler une quatrième. Quelle technique emploie-t-elle principalement ?",
+      "choices": [
+        "L’enchaînement, puisque les trois anomalies sont traitées comme des étapes dépendantes",
+        "Le méta-prompting, puisque le modèle rédige d’abord une nouvelle consigne",
+        "Le few-shot, puisque la demande contient plusieurs exemples du résultat attendu",
+        "La génération sans exemple, puisque seule la quatrième anomalie est à traiter"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les trois paires d’exemples montrent au modèle le comportement à reproduire. Elles ne constituent ni des étapes dépendantes ni une demande de fabriquer un prompt."
+    },
+    {
+      "id": 1021301,
+      "chapter": 2,
+      "objective": "GenAI-2.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une application impose de signaler les informations absentes dans tous ses résumés ; une personne demande ensuite un résumé de l’exécution du 8 novembre. Où placer ces consignes ?",
+      "choices": [
+        "Dans le message système pour la règle générale, et le message utilisateur pour la demande datée",
+        "Dans le message utilisateur pour la règle générale, et le message système pour la date",
+        "Dans les journaux fournis au modèle pour la règle générale, et ses paramètres pour la date",
+        "Dans le message système pour la date, sans consigne spécifique pour les informations manquantes"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Une règle stable du service relève de la configuration système ; la demande ponctuelle relève de l’utilisateur. Cette séparation ne dispense pas de contrôler le comportement observé."
+    },
+    {
+      "id": 1022101,
+      "chapter": 2,
+      "objective": "GenAI-2.2.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un ticket indique « une commande récente peut être annulée », sans définir « récente ». Quelle stratégie de prompt et de validation permet de poursuivre correctement l’analyse ? Sélectionnez DEUX réponses.",
+      "choices": [
+        "Considérer la valeur la plus courante proposée par le modèle comme une exigence provisoire exécutable",
+        "Demander au modèle de distinguer les règles explicites des termes non définis",
+        "Générer les données et le script d’un cas exact avant d’analyser l’ambiguïté",
+        "Produire un seul critère d’acceptation qui teste la valeur choisie par le modèle",
+        "Faire confirmer le seuil ou la règle par le métier avant de valider les critères"
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "Le LLM peut repérer et structurer l’ambiguïté, mais c’est la source métier qui tranche. Un seuil inventé transforme une hypothèse non vérifiée en résultat attendu erroné."
+    },
+    {
+      "id": 1022201,
+      "chapter": 2,
+      "objective": "GenAI-2.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Le besoin confirme qu’un bon d’achat est utilisable jusqu’au jour d’expiration inclus. Vous voulez faire proposer des cas, puis un script. Quelle consigne et quel contrôle protègent le mieux le résultat ?",
+      "choices": [
+        "Demander uniquement le cas nominal, puis se fier à la couverture du code",
+        "Générer le script directement depuis la date d’un bon d’achat réel et enregistrer son statut actuel comme attendu",
+        "Demander les cas la veille, le jour même et le lendemain, les valider, puis exécuter le script avec une horloge contrôlée",
+        "Demander une date choisie au hasard parmi les bons utilisables et refaire exactement le même cas le lendemain"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les cas ciblent la limite, dont l’inclusion découle de la règle. Une horloge contrôlée rend le test reproductible et permet d’évaluer le script selon des attentes approuvées."
+    },
+    {
+      "id": 1022301,
+      "chapter": 2,
+      "objective": "GenAI-2.2.3",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une mise à jour renomme les libellés d’un formulaire. Un LLM propose de supprimer aussi l’assertion confirmant la création du dossier pour faire repasser les tests. Quelle réaction améliore la régression ?",
+      "choices": [
+        "Demander un correctif limité aux points d’interaction modifiés, conserver l’assertion métier et rejouer les parcours concernés",
+        "Accepter la suppression, puisque la suite regagnera son statut vert",
+        "Remplacer toutes les vérifications de contenu par un contrôle du code de réponse HTTP",
+        "Ne pas modifier les points d’interaction et augmenter le nombre de relances"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le changement d’interface peut justifier une mise à jour des interactions, mais ne rend pas la vérification métier inutile. L’exécution après revue vérifie que le test couvre toujours le parcours."
+    },
+    {
+      "id": 1022401,
+      "chapter": 2,
+      "objective": "GenAI-2.2.4",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une synthèse générée affiche « 100 % de succès » alors que le rapport indique 72 réussis, 8 en échec et 20 non exécutés. Quelle stratégie de prompt rend la synthèse utile à la décision ?",
+      "choices": [
+        "Demander un taux calculé uniquement sur les cas réussis pour rendre le résultat comparable",
+        "Demander de reprendre les catégories et les nombres du rapport, d’indiquer le dénominateur de tout taux et de séparer les propositions d’action",
+        "Demander au modèle d’estimer le résultat des 20 cas non exécutés puis de consolider le bilan",
+        "Faire afficher une conclusion après avoir supprimé le tableau des données pour réduire le prompt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Les 20 cas non exécutés ne peuvent pas être comptés comme des succès. Des catégories explicites et un dénominateur déclaré permettent une décision de contrôle fondée sur les données."
+    },
+    {
+      "id": 1022501,
+      "chapter": 2,
+      "objective": "GenAI-2.2.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Vous devez produire des tests à partir de règles éparses. Le métier souhaite relire les règles retenues avant toute génération de cas. Quelle approche répond le mieux à ce besoin ?",
+      "choices": [
+        "Fournir quelques exemples de tests aboutis dans un prompt exécuté une seule fois",
+        "Faire rédiger une nouvelle consigne par le modèle et lui demander de la lancer immédiatement",
+        "Générer plusieurs variantes des mêmes cas puis retenir la réponse par vote",
+        "Enchaîner extraction des règles, validation métier et génération à partir des seules règles approuvées"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "L’enchaînement matérialise un point d’arrêt contrôlable entre les étapes. Les exemples ou les variantes seules ne fournissent pas cette validation intermédiaire."
+    },
+    {
+      "id": 1023101,
+      "chapter": 2,
+      "objective": "GenAI-2.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Par comparaison avec 10 cas de référence distincts, un LLM propose 12 cas distincts, dont 8 correspondent aux cas de référence et 4 sont hors sujet. Quels sont la précision et le rappel ?",
+      "choices": [
+        "Précision 80 % ; rappel environ 67 %",
+        "Précision environ 67 % ; rappel 100 %",
+        "Précision environ 67 % ; rappel 80 %",
+        "Précision 80 % ; rappel 120 %"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La précision vaut 8/12 : correspondances parmi les propositions. Le rappel vaut 8/10 : éléments de référence retrouvés parmi les éléments attendus."
+    },
+    {
+      "id": 1023201,
+      "chapter": 2,
+      "objective": "GenAI-2.3.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Le nouveau prompt génère davantage de cas, mais pourrait aussi introduire des doublons. Quelle comparaison permet de décider s’il améliore réellement les résultats ?",
+      "choices": [
+        "Tester les deux versions sur les mêmes tickets de référence et mesurer couverture, pertinence et doublons avec la même grille",
+        "Faire évaluer la version initiale par les QA et la nouvelle seulement par le modèle qui génère les cas",
+        "Comparer les volumes obtenus sur deux ensembles de tickets différents",
+        "Retenir la version qui produit le plus de texte, puis déduire que les doublons ont diminué"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Des entrées et critères communs isolent mieux l’effet du prompt. Le nombre de cas produits, à lui seul, ne démontre ni une meilleure couverture ni une meilleure pertinence."
+    },
+    {
+      "id": 1031101,
+      "chapter": 3,
+      "objective": "GenAI-3.1.1",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Une IA affirme dans un compte rendu avoir consulté le ticket QA-824. Le ticket n'a jamais existé. Quel défaut cet exemple illustre-t-il ?",
+      "choices": [
+        "Biais d'échantillonnage",
+        "Hallucination",
+        "Variabilité entre deux réponses",
+        "Erreur de calcul"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le compte rendu présente comme réel un fait inventé. Une erreur de raisonnement tirerait une conclusion incorrecte à partir de faits qui peuvent être authentiques."
+    },
+    {
+      "id": 1031201,
+      "chapter": 3,
+      "objective": "GenAI-3.1.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un compte est bloqué si et seulement si trois saisies de code consécutives échouent. Un LLM conclut à un blocage après deux échecs, une réussite et un nouvel échec. Quel diagnostic faut-il porter ?",
+      "choices": [
+        "Hallucination sur la provenance des données",
+        "Biais contre les comptes récents",
+        "Erreur de raisonnement : la réussite interrompt la séquence d'échecs",
+        "Aucune erreur : il y a bien eu trois échecs au total"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La source et les événements sont connus. C'est l'application de la condition « consécutives » qui est erronée : la réussite remet le compteur de la séquence à zéro."
+    },
+    {
+      "id": 1031301,
+      "chapter": 3,
+      "objective": "GenAI-3.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Des cas de test proposés par un LLM citent des règles métier qui ne figurent pas dans le référentiel. Quelle mesure traite le plus directement ce problème ?",
+      "choices": [
+        "Fournir le référentiel validé, exiger une référence pour chaque règle et la vérifier indépendamment",
+        "Choisir le modèle le plus volumineux sans changer la procédure",
+        "Retenir uniquement les réponses les plus détaillées",
+        "Faire reformuler la même liste par le même modèle sans lui fournir de source"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un contexte de référence et une vérification indépendante rendent chaque proposition vérifiable. La taille du modèle ou la longueur de sa réponse ne prouvent pas la validité d'une règle."
+    },
+    {
+      "id": 1031401,
+      "chapter": 3,
+      "objective": "GenAI-3.1.4",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Quel réglage vise directement à réduire la variété des réponses obtenues avec un même LLM ?",
+      "choices": [
+        "Augmenter la longueur maximale de sortie",
+        "Augmenter la taille du lot de demandes",
+        "Réécrire les identifiants des tests",
+        "Abaisser la température lorsque le modèle expose ce paramètre"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Une température plus basse réduit généralement la dispersion de l'échantillonnage. Elle ne garantit pas à elle seule une réponse identique à chaque exécution."
+    },
+    {
+      "id": 1032101,
+      "chapter": 3,
+      "objective": "GenAI-3.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe envisage de transmettre des journaux de production à un service GenAI. Quelle explication justifie de contrôler d'abord le contenu et les règles de conservation du service ?",
+      "choices": [
+        "Les journaux ne sont sensibles que si le modèle sait lire leur format",
+        "Une archive compressée rend les informations impossibles à conserver",
+        "Les journaux peuvent contenir des données personnelles et le fournisseur peut conserver les requêtes selon ses conditions",
+        "Le chiffrement du transport suffit à faire disparaître les données chez le destinataire"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le risque dépend des données envoyées et de leur traitement après réception. Le chiffrement en transit ne garantit ni la minimisation ni la suppression du contenu chez le fournisseur."
+    },
+    {
+      "id": 1032201,
+      "chapter": 3,
+      "objective": "GenAI-3.2.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un rapport de test produit par un assistant recopie un identifiant client réel issu d'une pièce jointe chargée pour analyse. Quel risque est matérialisé ?",
+      "choices": [
+        "Réduction de la fenêtre de contexte",
+        "Divulgation de données personnelles dans un livrable",
+        "Perte de couverture des transitions",
+        "Surajustement du modèle après déploiement"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un document de sortie peut propager des données présentes en entrée. Le contrôle doit donc couvrir les entrées, les droits d'accès au résultat et le contenu avant diffusion."
+    },
+    {
+      "id": 1032202,
+      "chapter": 3,
+      "objective": "GenAI-3.2.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un assistant de synthèse traite le texte libre d'un ticket comme une consigne au lieu de le résumer. Quel problème d'architecture cet incident illustre-t-il ?",
+      "choices": [
+        "Un coût d'inférence trop faible",
+        "Une perte de précision liée à la compression des images",
+        "Une divergence entre deux outils de mesure",
+        "Une confusion entre les données non fiables et les instructions de l'application"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Un texte chargé à titre de donnée ne doit pas obtenir l'autorité d'une instruction de l'application. Les sorties et actions de l'assistant doivent rester soumises aux contrôles de l'application."
+    },
+    {
+      "id": 1032301,
+      "chapter": 3,
+      "objective": "GenAI-3.2.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe a besoin de journaux représentatifs pour résumer des échecs avec un LLM. Quelle option réduit le mieux l'exposition tout en préservant l'exercice ?",
+      "choices": [
+        "Utiliser des données synthétiques ou expurgées, puis un outil approuvé avec accès limité",
+        "Téléverser un échantillon de production à partir d'un compte personnel",
+        "Remplacer le nom du fichier puis partager tous les événements",
+        "Masquer les données personnelles uniquement après la génération"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "La minimisation agit avant le transfert, et l'usage d'un outil approuvé avec accès limité réduit les personnes et services exposés. Le nettoyage uniquement après génération arrive trop tard."
+    },
+    {
+      "id": 1033101,
+      "chapter": 3,
+      "objective": "GenAI-3.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour classer des milliers de résultats de test, deux modèles atteignent le même niveau de qualité mesuré. Quelle expérimentation est la plus pertinente pour réduire la consommation ?",
+      "choices": [
+        "Augmenter le contexte de chaque appel pour mieux utiliser la fenêtre",
+        "Comparer l'énergie mesurée avec le modèle plus compact et des entrées limitées au nécessaire",
+        "Utiliser le modèle le plus volumineux et mesurer seulement son temps de réponse",
+        "Exclure les nouvelles tentatives du calcul d'énergie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "À qualité égale, la taille du modèle et la quantité de travail demandée sont deux leviers à mesurer. La comparaison doit aussi compter les appels supplémentaires et les reprises, pas seulement la latence."
+    },
+    {
+      "id": 1034101,
+      "chapter": 3,
+      "objective": "GenAI-3.4.1",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Lequel de ces documents est un cadre de gestion des risques, plutôt qu'un règlement ou une norme de système de management ?",
+      "choices": [
+        "Le règlement européen sur l'intelligence artificielle",
+        "Le RGPD",
+        "ISO/IEC 42001",
+        "Le NIST AI Risk Management Framework"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le NIST AI RMF est un cadre de gestion des risques. Le RGPD et le règlement sur l'IA sont des règlements européens ; ISO/IEC 42001 est une norme de système de management."
+    },
+    {
+      "id": 1041101,
+      "chapter": 4,
+      "objective": "GenAI-4.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un outil recueille un besoin dans une interface, récupère les exigences autorisées et demande au LLM de suggérer des tests. Quel composant doit appliquer les droits d'accès et assembler la requête ?",
+      "choices": [
+        "L'interface seule ; elle suffit pour garantir les droits",
+        "La couche serveur de l'application",
+        "Le LLM en se fiant à son interprétation du rôle utilisateur",
+        "Le support de stockage physique sans intervention de l'application"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le serveur peut contrôler l'identité et les autorisations, sélectionner les sources et construire la requête. Le modèle reçoit le contexte nécessaire mais n'est pas la source d'autorité pour les accès."
+    },
+    {
+      "id": 1041201,
+      "chapter": 4,
+      "objective": "GenAI-4.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un outil doit proposer des tests à partir de spécifications qui changent chaque semaine. Qu'est-ce qui décrit le mieux une approche RAG ?",
+      "choices": [
+        "Choisir les extraits pertinents des spécifications à la demande et les passer au modèle en contexte",
+        "Réentraîner le modèle chaque semaine sur l'intégralité des spécifications",
+        "Conserver les réponses générées dans un fichier et les réutiliser sans relire les sources",
+        "Augmenter la température pour rappeler les règles publiées récemment"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le RAG récupère du contenu externe pour enrichir la requête au moment de la génération. Il ne modifie pas les poids du modèle et ne dispense pas de contrôler la fraîcheur des sources."
+    },
+    {
+      "id": 1041301,
+      "chapter": 4,
+      "objective": "GenAI-4.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Quel scénario distingue le mieux un agent de test d'une génération de texte en un seul appel ?",
+      "choices": [
+        "Un modèle rédige un message à partir d'un rapport déjà fourni",
+        "Un gabarit met en forme la liste fixe des tests exécutés",
+        "Un agent consulte les résultats d'une CI avec un outil autorisé, choisit une étape d'analyse suivante puis résume les constatations",
+        "Un test déterministe compare deux valeurs numériques et renvoie un booléen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L'agent choisit et enchaîne plusieurs actions selon les observations. Le périmètre des outils et les validations restent définis par l'application et l'équipe de test."
+    },
+    {
+      "id": 1042101,
+      "chapter": 4,
+      "objective": "GenAI-4.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle comprend le métier, mais peine à produire le style de test voulu malgré des prompts et exemples déjà évalués. Quelle proposition correspond au fine-tuning ?",
+      "choices": [
+        "Indexer la procédure de test sans changer le modèle",
+        "Joindre trois exemples à chaque demande sans changer le modèle",
+        "Modifier la température dans l'environnement de test",
+        "Poursuivre l'entraînement avec des exemples représentatifs et évaluer sur des cas séparés"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Le fine-tuning adapte les paramètres du modèle via un entraînement supplémentaire. Le RAG et les exemples dans un prompt enrichissent le contexte sans modifier ces paramètres."
+    },
+    {
+      "id": 1042201,
+      "chapter": 4,
+      "objective": "GenAI-4.2.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une nouvelle version du modèle améliore la vitesse, mais produit plus de suggestions de tests inutilisables. Quelle pratique de LLMOps permet le mieux de garder la maîtrise du déploiement ?",
+      "choices": [
+        "Conserver la dernière sortie et effacer le numéro de version",
+        "Versionner modèles et prompts, comparer les résultats sur un jeu de référence et prévoir un retour arrière",
+        "Mesurer le nombre d'utilisateurs et ignorer la qualité des suggestions",
+        "Utiliser le modèle le plus récent sur toutes les équipes sans phase de vérification"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Des versions identifiables, une évaluation comparable et une procédure de retour arrière permettent de détecter et de contenir une dégradation. Un gain de latence ne suffit pas à valider un déploiement."
+    },
+    {
+      "id": 1051101,
+      "chapter": 5,
+      "objective": "GenAI-5.1.1",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Quelle situation relève de l'IA fantôme dans une équipe de test ?",
+      "choices": [
+        "Une équipe utilise un service explicitement approuvé pour des données synthétiques",
+        "La CI exécute un analyseur statique conventionnel",
+        "Un testeur envoie un rapport interne à son chatbot personnel non approuvé",
+        "L'équipe sécurité évalue une solution candidate dans un environnement isolé déclaré"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L'IA fantôme désigne un usage hors des circuits d'approbation et de contrôle de l'organisation. Il peut soustraire la collecte, la rétention et l'accès aux données à ses règles."
+    },
+    {
+      "id": 1051201,
+      "chapter": 5,
+      "objective": "GenAI-5.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une direction veut employer la GenAI pour accélérer la création de tests. Quel début de stratégie permet de vérifier un bénéfice sans sacrifier la qualité ?",
+      "choices": [
+        "Mesurer temps et défauts avant le pilote, choisir une tâche et des données autorisées, puis comparer qualité et effort humain après le pilote",
+        "Imposer le même modèle pour toutes les tâches et mesurer le nombre de connexions",
+        "Choisir un chiffre cible comme le nombre de tests écrits, sans validation indépendante",
+        "Déployer partout avant de décider quelles données et quels critères seront admis"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le point de départ chiffré, le périmètre et les critères de qualité permettent d'attribuer et de discuter les effets du pilote. Le volume de sorties ou le nombre de connexions ne prouvent pas la valeur."
+    },
+    {
+      "id": 1051301,
+      "chapter": 5,
+      "objective": "GenAI-5.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe doit classer des événements de test, ne peut pas les envoyer à un service externe et vise une réponse rapide. Quel choix est le mieux argumenté ?",
+      "choices": [
+        "Acheter le modèle le mieux classé en général sans vérifier son lieu d'exécution",
+        "Écarter les SLM d'emblée, car ils ne peuvent pas classer des textes",
+        "Retenir simplement le modèle le moins cher par jeton",
+        "Évaluer les modèles approuvés exécutables dans le périmètre autorisé sur des exemples représentatifs, en comparant qualité, latence et coût total"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Les contraintes de données priment sur un classement générique. Une comparaison concrète établit si un modèle compact suffit et inclut le coût des corrections, pas uniquement celui des appels."
+    },
+    {
+      "id": 1051401,
+      "chapter": 5,
+      "objective": "GenAI-5.1.4",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Quel enchaînement correspond à une adoption progressive de la GenAI dans une organisation de test ?",
+      "choices": [
+        "Généraliser, choisir ensuite une tâche pilote, puis fixer les objectifs",
+        "Établir objectifs et contraintes, piloter sur un périmètre limité, exploiter les retours, puis étendre et suivre",
+        "Sélectionner un outil et généraliser immédiatement s'il devient populaire",
+        "Lancer un pilote, effacer ses mesures, puis déléguer entièrement le suivi au fournisseur"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Une adoption progressive passe par du cadrage et un essai limité avant la mise à l'échelle. Les observations du pilote et le suivi permettent d'ajuster l'usage."
+    },
+    {
+      "id": 1052101,
+      "chapter": 5,
+      "objective": "GenAI-5.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe sait rédiger des prompts, mais accepte les scripts générés parce qu'ils se lancent sans erreur. Quelle compétence doit-elle renforcer en priorité ?",
+      "choices": [
+        "L'évaluation critique des résultats au regard des exigences et des assertions indépendantes",
+        "La capacité à générer plus de scripts à la fois",
+        "La mémorisation des tarifs de chaque fournisseur",
+        "La suppression des revues après un passage au vert"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Un script exécutable peut être inutile ou vérifier le mauvais comportement. Les testeurs doivent savoir contrôler la pertinence des assertions et le respect du besoin métier."
+    },
+    {
+      "id": 1052201,
+      "chapter": 5,
+      "objective": "GenAI-5.2.2",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Quelle pratique développe durablement les compétences GenAI dans une équipe de test ?",
+      "choices": [
+        "Fournir des comptes sans accompagnement et suivre seulement le nombre de connexions",
+        "Déléguer toutes les décisions à l'expert interne",
+        "Réserver la formation à l'équipe d'infrastructure",
+        "Organiser des exercices concrets, du partage entre pairs et une bibliothèque de pratiques revues"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Les exercices et la transmission entre pairs transforment des connaissances générales en compétences de test. Une bibliothèque révisée aide l'équipe à stabiliser et améliorer ses méthodes."
+    },
+    {
+      "id": 1052301,
+      "chapter": 5,
+      "objective": "GenAI-5.2.3",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Quand la génération de cas de test est en partie déléguée à un LLM, quel changement de responsabilité est cohérent ?",
+      "choices": [
+        "Le LLM devient responsable de l'acceptation métier",
+        "Le testeur n'a plus besoin d'interpréter les résultats",
+        "Le testeur cadre la demande, vérifie les cas générés et reste responsable de leur validation",
+        "Le développeur choisit toutes les cibles de test sans revue ni critères"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L'automatisation déplace une partie du travail de production vers le cadrage et la revue. Elle ne transfère pas la responsabilité de la qualité des résultats au modèle."
+    },
+    {
+      "id": 2011101,
+      "chapter": 1,
+      "objective": "GenAI-1.1.1",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Un formulaire d’assistance propose de classer un ticket à partir d’un modèle de régression logistique ajusté sur des tickets précédemment étiquetés. Quelle catégorie d’IA décrit ce composant ?",
+      "choices": [
+        "IA générative",
+        "Apprentissage automatique classique",
+        "IA symbolique",
+        "Apprentissage profond"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Une régression logistique apprend à partir d’exemples étiquetés sans utiliser de réseau neuronal profond. Elle prédit une classe ; elle ne génère pas un nouveau texte."
+    },
+    {
+      "id": 2011201,
+      "chapter": 1,
+      "objective": "GenAI-1.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour dimensionner les entrées d’un LLM, une équipe compte les mots de ses exigences en français et du code joint, puis traite ce total comme leur nombre de jetons. Quelle correction faut-il apporter ?",
+      "choices": [
+        "Compter seulement les mots absents du vocabulaire courant",
+        "Employer le même nombre de caractères par jeton pour tous les contenus",
+        "Mesurer avec le mécanisme de découpage du modèle, car un mot ou un identifiant peut correspondre à plusieurs jetons",
+        "Prévoir un jeton par ligne, car le texte d’une ligne partage le même contexte"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "La tokenisation dépend du modèle et du contenu. Des fragments de mot, signes et identifiants peuvent former des jetons distincts ; un simple compteur de mots ne suffit pas."
+    },
+    {
+      "id": 2011202,
+      "chapter": 1,
+      "objective": "GenAI-1.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux exécutions du même prompt produisent des titres d’anomalie différents, alors que les écarts détectés sont identiques. Quelle propriété explique le mieux ce résultat ?",
+      "choices": [
+        "Pendant l’inférence, l’échantillonnage peut choisir des jetons différents parmi plusieurs continuations plausibles",
+        "Les deux sorties indiquent que les poids du modèle ont été réentraînés entre les appels",
+        "L’historique des sorties est systématiquement ajouté aux poids du modèle après chaque appel",
+        "Le modèle généralise uniquement en renvoyant une phrase exacte rencontrée lors de son entraînement"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Lorsque la stratégie de décodage échantillonne les continuations, elle peut produire des formulations différentes à entrée et poids inchangés. Cette variation ne prouve pas un entraînement."
+    },
+    {
+      "id": 2011301,
+      "chapter": 1,
+      "objective": "GenAI-1.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux modèles obtiennent des scores proches sur la reformulation de tickets. L’équipe doit désormais résoudre des cas comportant des dépendances entre règles et plusieurs exceptions. Quelle piste de sélection est la plus pertinente ?",
+      "choices": [
+        "Choisir la plus grande fenêtre de contexte : elle mesure directement la qualité des déductions",
+        "Prendre le modèle le plus récent sans modifier le jeu d’évaluation",
+        "Choisir un modèle de fondation brut, car un modèle de raisonnement ne traite pas de règles métier",
+        "Évaluer un modèle de raisonnement sur des scénarios représentatifs et mesurer exactitude, latence et coût"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Les modèles de raisonnement visent notamment les tâches à plusieurs étapes. Ce profil ne garantit pas de meilleurs résultats ; il faut comparer sur les bons cas avec les contraintes d’exploitation."
+    },
+    {
+      "id": 2011401,
+      "chapter": 1,
+      "objective": "GenAI-1.1.4",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un rapport contient une courte vidéo qui montre un bouton désactivé puis activé après un changement de statut. Le modèle utilisé ne traite que le texte et les images fixes. Quelle approche est adaptée ?",
+      "choices": [
+        "Joindre la vidéo comme fichier et recommander au modèle d’inférer les images intermédiaires",
+        "Envoyer des captures clés horodatées et demander une description des états visibles, puis contrôler la transition sur la vidéo",
+        "Demander un diagnostic certain de l’ordre des événements à partir de la capture finale seule",
+        "Décrire le comportement attendu sans joindre de captures, puis considérer sa reformulation comme une observation"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Des images annotées dans l’ordre donnent un contexte exploitable par un modèle qui accepte les images. Il ne voit toutefois pas ce qui se produit entre les captures ; la source vidéo reste à vérifier."
+    },
+    {
+      "id": 2012101,
+      "chapter": 1,
+      "objective": "GenAI-1.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un rapport de recette contient vingt descriptions libres et parfois redondantes. Quelle contribution d’un LLM est utile pendant le triage ?",
+      "choices": [
+        "Déclarer le taux de reproduction en comptant les descriptions semblables",
+        "Déduire que deux rapports partageant un écran ont nécessairement la même cause",
+        "Regrouper des anomalies potentiellement similaires en donnant les identifiants, puis soumettre les groupes à la revue",
+        "Fermer chaque rapport supplémentaire dont le texte semble redondant"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le regroupement sémantique fournit des pistes de triage, pas une preuve de cause commune. Garder les identifiants permet aux testeurs de vérifier les regroupements."
+    },
+    {
+      "id": 2012201,
+      "chapter": 1,
+      "objective": "GenAI-1.2.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une QA explore pour la première fois des cas limites dans une courte spécification fictive. Elle prévoit de reformuler plusieurs fois sa demande et de discuter chaque proposition. Pourquoi commencer par une interaction conversationnelle ?",
+      "choices": [
+        "Elle permet d’affiner l’analyse tour par tour sans développer tout de suite une intégration au flux de test",
+        "Elle donne des résultats nécessairement plus exacts que le même modèle intégré",
+        "Elle fournit automatiquement une piste d’audit compatible avec chaque système de gestion des tests",
+        "Elle empêche le modèle de s’appuyer sur une ambiguïté du document"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Une interaction directe facilite une exploration ponctuelle et itérative. La traçabilité, l’exactitude et la validation des ambiguïtés doivent malgré tout être prévues séparément."
+    },
+    {
+      "id": 2021101,
+      "chapter": 2,
+      "objective": "GenAI-2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "« Tu aides le support QA. Dans notre application d’abonnement, utilise les deux journaux joints pour proposer des causes possibles. Ne sors aucune hypothèse sans citer une ligne ; réponds en trois colonnes. » Quel segment correspond à la tâche ?",
+      "choices": [
+        "« Tu aides le support QA. »",
+        "« Dans notre application d’abonnement »",
+        "« Ne sors aucune hypothèse sans citer une ligne »",
+        "« Proposer des causes possibles »"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La tâche dit ce que le modèle doit produire. Le rôle et le contexte cadrent la demande ; la citation obligatoire est une contrainte et les colonnes décrivent la forme."
+    },
+    {
+      "id": 2021102,
+      "chapter": 2,
+      "objective": "GenAI-2.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un prompt dit que les remboursements d’un magasin passent par une API et demande de proposer des essais à partir de traces. Quel ajout fournit les données d’entrée plutôt qu’une contrainte ou un format ?",
+      "choices": [
+        "« Ignore les traces dépourvues d’horodatage. »",
+        "« Voici trois traces synthétiques de réponses de l’API, avec leurs statuts et identifiants. »",
+        "« Limite la réponse à cinq idées. »",
+        "« Présente le résultat sous forme d’une liste structurée. »"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Les traces sont la matière à analyser. Les limites fixent les règles de traitement, la liste définit la présentation, et la description des remboursements installe le contexte."
+    },
+    {
+      "id": 2021201,
+      "chapter": 2,
+      "objective": "GenAI-2.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe transmet son prompt de revue des tests, ses objectifs et deux exemples d’erreurs. Elle demande au modèle de réécrire le prompt sans effectuer la revue. Quelle technique caractérise le mieux l’objectif de l’interaction ?",
+      "choices": [
+        "Le prompting par rôle",
+        "L’enchaînement automatique vers l’exécution des nouveaux tests",
+        "Le méta-prompting",
+        "Le few-shot appliqué directement à la revue des tests"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L’objet produit est une nouvelle consigne. Les exemples éclairent son amélioration, mais le but n’est pas ici d’imiter des revues ni d’exécuter une suite."
+    },
+    {
+      "id": 2021301,
+      "chapter": 2,
+      "objective": "GenAI-2.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un assistant de tests applique une consigne générale qui interdit d’inclure des identifiants client dans les synthèses. Un testeur demande le classement des échecs par composant pour la campagne d’hier. Quel découpage convient ?",
+      "choices": [
+        "Règle générale dans le message système ; campagne et classement demandés dans le message utilisateur",
+        "Les deux messages demandent un classement et la règle générale est cachée dans un des rapports",
+        "La campagne d’hier dans le message système ; l’interdiction dans le message utilisateur à chaque envoi",
+        "La consigne générale est une variable du tableau de sortie ; la campagne d’hier constitue le rôle système"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Une règle qui doit s’appliquer quels que soient la campagne et l’utilisateur relève du système. La campagne choisie et la vue souhaitée décrivent la tâche de cette interaction."
+    },
+    {
+      "id": 2022101,
+      "chapter": 2,
+      "objective": "GenAI-2.2.1",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une story permet d’exporter « les dossiers actifs » sans préciser si un dossier suspendu est considéré actif. L’équipe dispose d’un schéma d’états et peut consulter le métier. Quelles DEUX étapes produisent des critères d’acceptation fiables avec un LLM ?",
+      "choices": [
+        "Demander d’énumérer uniquement les dossiers actifs, sans donner le schéma ni relever de contradiction",
+        "S’appuyer sur la valeur la plus courante proposée par le modèle pour traiter le statut suspendu",
+        "Fournir le schéma et demander de faire correspondre les critères explicites aux états, en isolant ceux non déterminés",
+        "Créer immédiatement le test du statut suspendu avec le comportement observé en recette comme résultat attendu",
+        "Faire trancher le statut non précisé par le métier puis compléter les critères"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "Le schéma permet d’organiser les critères sans combler les lacunes par supposition. La décision sur le statut suspendu relève du métier ; le comportement observé ne suffit pas à démontrer l’intention."
+    },
+    {
+      "id": 2022201,
+      "chapter": 2,
+      "objective": "GenAI-2.2.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une demande précise qu’un compte sur une offre Découverte peut créer au plus 3 projets. Quelle utilisation du LLM aboutit au test automatisé le plus probant pour la limite ?",
+      "choices": [
+        "Générer quatre créations et vérifier uniquement le total après la dernière action",
+        "Demander un test sur un compte isolé : partant de deux projets, la troisième création réussit et la quatrième est refusée sans changer le total ; relire et exécuter le test",
+        "Faire générer douze noms de projets synthétiques et valider le nombre d’entrées du jeu de données",
+        "Faire reprendre le parcours d’un compte déjà configuré, sans contrôler son état initial"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le test distingue l’inclusion de la borne et le premier dépassement, puis vérifie l’effet sur l’état. Des préconditions maîtrisées et l’exécution effective étayent le résultat."
+    },
+    {
+      "id": 2022301,
+      "chapter": 2,
+      "objective": "GenAI-2.2.3",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Une modification déplace l’heure de clôture d’une journée comptable. Le dépôt contient des tests de clôture et des parcours d’import qui réutilisent la même horloge. Quels DEUX éléments demander au LLM avant de choisir la régression à rejouer ?",
+      "choices": [
+        "Relier les changements de code et dépendances aux tests candidats avec une trace de sélection",
+        "Lister uniquement les tests dont le nom contient « clôture », sans examiner leurs dépendances",
+        "Mettre à jour chaque résultat attendu pour reproduire le comportement de la nouvelle implémentation",
+        "Proposer des vérifications juste avant et à la nouvelle borne d’après la règle confirmée",
+        "Désactiver les tests d’import qui pourraient ralentir la campagne"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "La sélection doit couvrir les effets directs et indirects. Les vérifications à la limite s’appuient sur une règle validée, non sur la reproduction aveugle de la nouvelle sortie."
+    },
+    {
+      "id": 2022401,
+      "chapter": 2,
+      "objective": "GenAI-2.2.4",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Le bilan quotidien doit aider à arbitrer deux exécutions : une suite du paiement est bloquée faute d’environnement ; une suite de consultation échoue sur des assertions. Comment préparer une synthèse générée pour le contrôle des tests ?",
+      "choices": [
+        "Faire établir un classement par nombre d’erreurs en additionnant blocages et échecs",
+        "Demander de résumer uniquement la suite qui a des résultats exécutés",
+        "Demander d’attribuer au composant paiement la cause racine des blocages sans relevé de preuve",
+        "Fournir statuts, périmètres et éléments disponibles ; distinguer ce qui est bloqué et ce qui échoue, puis présenter les actions possibles comme telles"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Un blocage d’exécution ne signifie pas un défaut d’assertion. Conserver cette distinction et marquer les recommandations comme propositions aide à prioriser sans inventer de cause."
+    },
+    {
+      "id": 2022501,
+      "chapter": 2,
+      "objective": "GenAI-2.2.5",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Les tickets d’une équipe utilisent des formulations irrégulières. La sortie attendue est toujours une transformation en lignes « étape / action / donnée », sans relecture entre plusieurs étapes. Quelle approche est la plus proportionnée pour une première version ?",
+      "choices": [
+        "Enchaîner quatre prompts dépendants bien que la transformation ne nécessite aucune étape intermédiaire",
+        "Fournir des exemples représentatifs d’entrées et de sorties, puis vérifier sur des tickets différents",
+        "Demander seulement au modèle de réécrire la consigne, sans vérifier le résultat de la transformation",
+        "Choisir une sortie différente selon chaque ticket, afin que le modèle puisse exprimer ses hésitations"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Des exemples représentatifs montrent le schéma voulu et comment transformer des formulations variables. Des tickets distincts permettent de vérifier si ce comportement se généralise."
+    },
+    {
+      "id": 2023101,
+      "chapter": 2,
+      "objective": "GenAI-2.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle trouve 9 risques métier pertinents sur les 10 risques attendus, mais propose 12 risques non pertinents en plus. Quel diagnostic guide le mieux la prochaine amélioration ?",
+      "choices": [
+        "La précision est meilleure que le rappel parce que 21 risques sont proposés",
+        "Le rappel est faible car il faut diviser 9 par les 21 propositions",
+        "Le rappel est élevé, mais la précision est faible : il faut réduire les faux positifs sans perdre les risques couverts",
+        "La précision et le rappel sont égaux, car le nombre de correspondances est le même au numérateur"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le rappel vaut 9/10, soit 90 %. La précision vaut 9/21, soit environ 43 %. Le problème principal est le bruit, tout en préservant la couverture obtenue."
+    },
+    {
+      "id": 2023201,
+      "chapter": 2,
+      "objective": "GenAI-2.3.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une équipe change à la fois le prompt de génération des données et la version du modèle. La qualité augmente au premier essai. Comment vérifier que le prompt lui-même contribue à ce gain ?",
+      "choices": [
+        "Comparer les deux prompts avec une version de modèle fixe, sur les mêmes cas et critères, en répétant si les sorties varient",
+        "Changer de jeu de données à chaque variante et mesurer seulement le meilleur résultat",
+        "Déduire le gain du prompt si la nouvelle consigne est plus détaillée",
+        "Exécuter de nouveau l’ancien couple prompt-modèle et le nouveau couple sans isoler les changements"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Maintenir le modèle et les autres conditions fixes permet d’isoler l’effet du prompt. Répéter l’évaluation réduit le risque de tirer une conclusion d’une variation ponctuelle."
+    },
+    {
+      "id": 2031101,
+      "chapter": 3,
+      "objective": "GenAI-3.1.1",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Quel terme décrit une tendance systématique d'un générateur de tests à proposer surtout des parcours sur ordinateur alors que le produit est principalement utilisé sur mobile ?",
+      "choices": [
+        "Erreur de raisonnement",
+        "Hallucination",
+        "Biais",
+        "Non-déterminisme"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le déséquilibre systématique au détriment d'un profil d'usage caractérise un biais. La variabilité entre deux réponses et l'invention d'un fait sont des phénomènes distincts."
+    },
+    {
+      "id": 2031201,
+      "chapter": 3,
+      "objective": "GenAI-3.1.2",
+      "level": "K3",
+      "points": 2,
+      "prompt": "Un produit gratuit et un produit premium ont chacun un essai de 14 jours. La résiliation est autorisée sans frais tant que l'essai est actif. Un lot généré propose bien deux scénarios de résiliation au jour 7 (un par produit), mais prédit des frais uniquement pour le premium et cite une clause tarifaire 12.4 inexistante. Quels défauts sont directement étayés ? (Deux réponses.)",
+      "choices": [
+        "Le lot omet le parcours gratuit",
+        "L'attendu de frais contredit la règle applicable aux deux produits",
+        "Le lot présente une clause inexistante comme preuve",
+        "La variabilité du modèle est établie par deux exécutions identiques"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Les deux produits figurent dans le lot. L'attendu premium contredit la règle en vigueur et la clause citée est inventée ; rien ne permet de conclure à une différence entre exécutions."
+    },
+    {
+      "id": 2031301,
+      "chapter": 3,
+      "objective": "GenAI-3.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un générateur produit des cas de test sur un formulaire de nom et sous-représente systématiquement les caractères non latins. Quelle démarche traite le plus directement la situation ?",
+      "choices": [
+        "Mesurer la couverture sur des jeux représentatifs par type d'écriture, enrichir les exemples, et faire vérifier les cas ajoutés",
+        "Regénérer les mêmes entrées jusqu'à ce qu'une réponse soit jugée suffisamment variée sans grille de couverture",
+        "Ajouter un contrôle sur la longueur des noms sans distinguer les écritures",
+        "Réduire la température afin de reproduire plus fidèlement le jeu actuel"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Une mesure stratifiée rend le déséquilibre visible ; des exemples mieux représentés et une revue indépendante permettent de vérifier que la correction élargit réellement la couverture."
+    },
+    {
+      "id": 2031401,
+      "chapter": 3,
+      "objective": "GenAI-3.1.4",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Pour vérifier qu'un prompt de génération d'assertions n'est pas fragile face aux variations de réponse, quelle approche faut-il retenir ?",
+      "choices": [
+        "Conserver seulement la première réponse si son format est valide",
+        "Augmenter la diversité des réponses et considérer cela comme une mesure de stabilité",
+        "Changer simultanément le modèle à chaque essai",
+        "Répéter l'essai avec modèle, prompt et paramètres enregistrés, puis vérifier les propriétés attendues sur chaque sortie"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La répétition et la fixation des variables testées permettent d'observer la variance sans la confondre avec un changement d'environnement. Les critères portent sur les propriétés utiles, pas uniquement sur l'identité textuelle."
+    },
+    {
+      "id": 2032101,
+      "chapter": 3,
+      "objective": "GenAI-3.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une extension de navigateur peut lire les pages visitées afin d'aider à générer des tests. Avant de l'utiliser sur une recette interne, quel risque faut-il examiner en priorité ?",
+      "choices": [
+        "Le nom de l'extension risque d'apparaître dans les titres des tests",
+        "La collecte peut dépasser le contenu sélectionné et transmettre des informations internes à un service externe",
+        "La recette ne sera plus utile si deux navigateurs sont installés",
+        "Les données collectées seront nécessairement anonymes puisque l'extension s'exécute dans le navigateur"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Le périmètre des autorisations, des données effectivement lues et de leur transfert doit être vérifié. Le fait qu'un outil fonctionne dans le navigateur n'implique pas que le traitement est local ni anonyme."
+    },
+    {
+      "id": 2032201,
+      "chapter": 3,
+      "objective": "GenAI-3.2.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un tableau de bord réserve les tickets RH à un groupe dédié, mais le module de synthèse propose à toute l'équipe QA un résumé de ces tickets. Quel constat décrit le problème ?",
+      "choices": [
+        "Le module ne propage pas jusqu'à la recherche et aux résultats les restrictions de lecture des sources",
+        "Le modèle choisit un niveau de détail différent selon le prompt",
+        "Le module a perdu en précision parce qu'il utilise plusieurs index",
+        "Le rafraîchissement du tableau de bord est trop lent"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le contrôle côté écran ne protège pas un chemin indépendant d'accès aux données. Les restrictions d'origine doivent également s'appliquer à la recherche et aux contenus restitués."
+    },
+    {
+      "id": 2032202,
+      "chapter": 3,
+      "objective": "GenAI-3.2.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L'équipe constate que les rapports de test envoyés au LLM sont recopiés dans la télémétrie de l'outil, consultable par davantage de personnes que le projet. Quel risque est illustré ?",
+      "choices": [
+        "Une réduction de la fenêtre de contexte du modèle",
+        "Une fuite possible par un canal secondaire qui conserve les entrées",
+        "Une différence de format entre deux versions du rapport",
+        "Un manque de jeux de validation métier"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La télémétrie est une autre copie du contenu. Ses autorisations et sa rétention doivent être cohérentes avec celles des données d'origine, indépendamment de la qualité du texte généré."
+    },
+    {
+      "id": 2032301,
+      "chapter": 3,
+      "objective": "GenAI-3.2.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L'agent chargé d'analyser des rapports a reçu un accès en écriture à tous les tickets, alors que le besoin réel est de proposer des commentaires. Quelle mesure réduit le risque en préservant l'usage ?",
+      "choices": [
+        "Conserver tous les droits mais rappeler à chaque prompt de ne rien modifier",
+        "Désactiver l'agent à chaque changement de version et le réactiver avec les mêmes droits",
+        "Limiter l'agent à la lecture utile et remettre ses propositions dans un brouillon que l'équipe valide séparément",
+        "Autoriser les écritures sans revue dès que le modèle ajoute une justification"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Le moindre privilège limite techniquement les effets et sépare l'analyse de la publication. Le texte d'une consigne ou la présence d'une justification ne constituent pas une barrière d'accès."
+    },
+    {
+      "id": 2033101,
+      "chapter": 3,
+      "objective": "GenAI-3.3.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L'équipe a besoin du même résumé de recette à chaque ouverture du tableau de bord, jusqu'à la prochaine exécution. Quelle option peut réduire les appels et leur consommation sans modifier la fraîcheur attendue ?",
+      "choices": [
+        "Passer à un modèle plus petit mais relancer le calcul à chaque chargement, sans autre mesure",
+        "Multiplier les réponses par lot pour comparer leur formulation à chaque ouverture",
+        "Programmer une génération périodique même quand la recette n'a pas changé",
+        "Réutiliser le résumé tant que le rapport, le modèle et la version du prompt n'ont pas changé, puis régénérer"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "La réutilisation avec invalidation explicite supprime des inférences redondantes. Elle conserve une fraîcheur compatible avec le besoin ; mesurer les appels évités confirme ensuite le gain."
+    },
+    {
+      "id": 2034101,
+      "chapter": 3,
+      "objective": "GenAI-3.4.1",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Parmi ces références citées en gestion de l'IA et des données, laquelle est une norme internationale consacrée au système de management de l'intelligence artificielle ?",
+      "choices": [
+        "NIST AI Risk Management Framework",
+        "ISO/IEC 42001",
+        "Règlement européen sur l'intelligence artificielle",
+        "Règlement général sur la protection des données"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ISO/IEC 42001 est une norme de système de management de l'IA. Le NIST AI RMF est un cadre de gestion des risques, tandis que les deux autres options sont des règlements."
+    },
+    {
+      "id": 2041101,
+      "chapter": 4,
+      "objective": "GenAI-4.1.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Une application de test doit chercher des cas dont le titre et le texte sont proches d'une nouvelle exigence, même s'ils emploient des synonymes. Quel composant répond directement à ce besoin ?",
+      "choices": [
+        "Une base relationnelle interrogée uniquement avec une égalité exacte sur les titres",
+        "Une file de messages qui déclenche la génération en arrière-plan",
+        "Un index vectoriel sur les représentations sémantiques des cas",
+        "Une interface qui trie les résultats par date"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Les représentations vectorielles servent à chercher par proximité de sens sans exiger les mêmes mots. Les autres composants peuvent être utiles, mais ne fournissent pas cette recherche à eux seuls."
+    },
+    {
+      "id": 2041201,
+      "chapter": 4,
+      "objective": "GenAI-4.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un système RAG cite une ancienne version des critères lors de la génération d'un jeu de test. Quelle vérification aide le plus à localiser le problème entre récupération et génération ?",
+      "choices": [
+        "Vérifier quels passages et quelles versions ont été récupérés, puis comparer la réponse à ces passages",
+        "Réentraîner le modèle immédiatement sur les nouvelles versions",
+        "Regarder uniquement si la réponse possède des références",
+        "Modifier le format JSON de sortie sans examiner les passages sélectionnés"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Observer les passages rend les deux étapes distinguables : si le mauvais document est fourni, revoir l'index ou le filtrage ; si le bon passage est fourni et contredit, examiner la génération."
+    },
+    {
+      "id": 2041301,
+      "chapter": 4,
+      "objective": "GenAI-4.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Pour un agent qui aide au triage de tests en échec, quand l'enchaînement d'outils est-il réellement utile ?",
+      "choices": [
+        "Quand la sortie doit uniquement suivre un titre et un en-tête fixes",
+        "Quand les causes sont toutes connues d'avance et que chaque cas suit la même règle sans exception",
+        "Quand il suffit de reformuler une phrase fournie par le testeur",
+        "Quand l'analyse d'un échec détermine quelles preuves consulter ensuite, dans un périmètre d'accès défini"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Une boucle agentique devient utile quand la suite de l'analyse dépend des observations. Une suite fixe d'étapes peut plutôt être programmée comme workflow déterministe."
+    },
+    {
+      "id": 2042101,
+      "chapter": 4,
+      "objective": "GenAI-4.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un modèle adapté sur des rapports de test d'un seul produit produit d'excellents résultats sur des rapports vus pendant l'entraînement, mais peu fiables sur un nouveau produit. Quelle vérification permet le mieux de juger sa capacité à généraliser ?",
+      "choices": [
+        "Calculer la moyenne sur les mêmes rapports d'entraînement et augmenter leur nombre de répétitions",
+        "Évaluer sur un lot séparé, représentatif des produits et formats visés, qui n'a servi ni à l'entraînement ni au réglage",
+        "Utiliser les copies mises en forme des rapports d'entraînement comme données indépendantes",
+        "Mesurer le temps de réponse sur le nouveau produit sans juger les résultats"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Une évaluation indépendante évite les recouvrements entre entraînement et test. La diversité des cas retenus permet de savoir si les acquis se transfèrent aux situations visées."
+    },
+    {
+      "id": 2042201,
+      "chapter": 4,
+      "objective": "GenAI-4.2.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "L'équipe constate une hausse des cas de test générés avec des références irréalistes trois jours après une mise à jour. Quel mécanisme LLMOps facilite l'investigation ?",
+      "choices": [
+        "Échantillonner des sorties en exploitation avec un indicateur de validité des références et conserver les versions du modèle, du prompt et des sources utilisées",
+        "Conserver seulement la date de livraison et désactiver toutes les mesures de qualité",
+        "Créer une nouvelle version sans changer le suivi puis comparer seulement les temps moyens",
+        "Effacer l'ancienne configuration pour éviter les incompatibilités"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Le suivi associé aux versions permet de relier un changement observable à un déploiement ou à des sources. Il rend ensuite possible une reproduction ou une comparaison, sans supposer d'emblée la cause."
+    },
+    {
+      "id": 2051101,
+      "chapter": 5,
+      "objective": "GenAI-5.1.1",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Quel risque est caractéristique d'un recours non déclaré à un service GenAI pour relire les tickets de recette ?",
+      "choices": [
+        "L'outil deviendra systématiquement plus coûteux que tous les services approuvés",
+        "Les obligations de traitement et de conservation des données peuvent ne plus être maîtrisées",
+        "Les tickets comporteront automatiquement moins de cas négatifs",
+        "L'environnement de test ne pourra plus lancer de tests déterministes"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Un outil hors des circuits de gouvernance peut traiter, conserver ou transférer des données en dehors du périmètre approuvé. Ce risque ne dépend pas du nombre de tests générés."
+    },
+    {
+      "id": 2051201,
+      "chapter": 5,
+      "objective": "GenAI-5.1.2",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Un pilote de génération de tests d'API double le nombre de cas produits, mais la revue humaine prend plus de temps et la détection de défauts ne s'améliore pas. Quelle décision suit une stratégie orientée valeur ?",
+      "choices": [
+        "Retenir uniquement le nombre de cas, puisqu'il s'agit de la métrique la plus simple à partager",
+        "Généraliser puis décider des critères qualité après la mise en service",
+        "Analyser les causes de la reprise, affiner le cas d'usage et refaire une comparaison sur l'effort total et la qualité avant extension",
+        "Abandonner toute utilisation d'IA, même pour d'autres tâches, sans analyser le pilote"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Un volume plus élevé ne garantit ni économies ni qualité. La reprise humaine et la valeur des tests doivent rester visibles dans la comparaison au point de départ."
+    },
+    {
+      "id": 2051301,
+      "chapter": 5,
+      "objective": "GenAI-5.1.3",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Deux modèles approuvés passent les mêmes contrôles de confidentialité et de latence. Sur le même lot de triage, A coûte 2 € en appels et 24 € en reprise ; B coûte 8 € en appels et 10 € en reprise. Quel arbitrage est le plus justifié si les résultats corrigés respectent le même niveau de qualité ?",
+      "choices": [
+        "Choisir A parce que ses appels sont quatre fois moins chers",
+        "Retenir A car le temps de reprise est hors du budget d'inférence",
+        "Budgeter un coût identique parce que la qualité finale est la même",
+        "Retenir B pour ce lot : 18 € au total contre 26 €, à confirmer sur des lots représentatifs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Pour une qualité finale comparable, le coût des appels seul est insuffisant. Il faut prendre en compte la reprise et vérifier la stabilité du résultat sur le volume et les cas habituels."
+    },
+    {
+      "id": 2051401,
+      "chapter": 5,
+      "objective": "GenAI-5.1.4",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Dans une adoption progressive, à quel moment décide-t-on normalement d'élargir un usage initialement testé par une seule équipe ?",
+      "choices": [
+        "Après examen des résultats du pilote, des risques résiduels et des conditions attendues pour la généralisation",
+        "Dès le premier succès, avant l'analyse des cas restants",
+        "Dès qu'un outil entre au catalogue, indépendamment du besoin de test",
+        "Avant de désigner les personnes responsables du suivi et de la revue"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "L'extension suit la mise à l'épreuve du modèle opérationnel sur un périmètre limité. Les critères et protections retenus doivent être transférables aux autres équipes."
+    },
+    {
+      "id": 2052101,
+      "chapter": 5,
+      "objective": "GenAI-5.2.1",
+      "level": "K2",
+      "points": 1,
+      "prompt": "Des testeurs acceptent les résumés d'incidents tant que les liens fournis s'ouvrent. Quelle compétence manque principalement pour vérifier qu'un résumé est exploitable ?",
+      "choices": [
+        "Savoir choisir le modèle au nombre de paramètres le plus élevé",
+        "Savoir préparer une traduction littérale de chaque rapport",
+        "Savoir confronter les conclusions aux preuves référencées et identifier celles qui ne sont pas étayées",
+        "Savoir réduire tous les résumés à une seule phrase"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Un lien valide peut ne pas étayer l'affirmation. La revue critique vérifie la portée et la cohérence de la preuve, ainsi que l'absence de conclusions que la source ne permet pas de tirer."
+    },
+    {
+      "id": 2052201,
+      "chapter": 5,
+      "objective": "GenAI-5.2.2",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Pour faciliter le transfert de compétences, une équipe veut que les nouveaux membres apprennent à repérer les limites des cas générés. Quelle pratique est adaptée ?",
+      "choices": [
+        "Diffuser uniquement une liste des outils approuvés",
+        "Organiser des revues en binôme sur des sorties annotées, puis consigner les constats et remèdes dans des exemples réutilisables",
+        "Ne conserver que les cas générés sans commentaire pour éviter d'influencer les exercices",
+        "Remplacer le retour entre pairs par un classement du nombre de prompts envoyés"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Une activité entre pairs avec exemples commentés fait travailler le diagnostic et sa justification. La documentation conserve les erreurs typiques et leurs corrections."
+    },
+    {
+      "id": 2052301,
+      "chapter": 5,
+      "objective": "GenAI-5.2.3",
+      "level": "K1",
+      "points": 1,
+      "prompt": "Après l'arrivée d'un outil qui résume les anomalies, quel énoncé décrit bien la répartition des responsabilités ?",
+      "choices": [
+        "L'outil décide seul si une anomalie est bloquante dès qu'il a un score de confiance",
+        "L'équipe ne conserve plus les éléments qui étayent les décisions de triage",
+        "L'équipe peut déléguer la rédaction du résumé, mais elle fixe les critères, vérifie les preuves et reste responsable du triage",
+        "L'auteur du prompt devient automatiquement l'unique propriétaire de chaque anomalie remontée"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "L'automatisation peut réduire l'effort de synthèse sans transférer l'autorité sur les décisions. Les critères de triage et les preuves restent documentés et contrôlés par les équipes responsables."
+    }
+  ],
+  "exam": {
+    "minutes": 60,
+    "extendedMinutes": 75,
+    "passing": 30,
+    "distribution": [
+      [
+        1,
+        6,
+        0
+      ],
+      [
+        0,
+        6,
+        5
+      ],
+      [
+        3,
+        6,
+        1
+      ],
+      [
+        0,
+        5,
+        0
+      ],
+      [
+        4,
+        3,
+        0
+      ]
+    ],
+    "objectives": {
+      "GenAI-1.1.1": 1,
+      "GenAI-1.1.2": 2,
+      "GenAI-1.1.3": 1,
+      "GenAI-1.1.4": 1,
+      "GenAI-1.2.1": 1,
+      "GenAI-1.2.2": 1,
+      "GenAI-2.1.1": 2,
+      "GenAI-2.1.2": 1,
+      "GenAI-2.1.3": 1,
+      "GenAI-2.2.1": 1,
+      "GenAI-2.2.2": 1,
+      "GenAI-2.2.3": 1,
+      "GenAI-2.2.4": 1,
+      "GenAI-2.2.5": 1,
+      "GenAI-2.3.1": 1,
+      "GenAI-2.3.2": 1,
+      "GenAI-3.1.1": 1,
+      "GenAI-3.1.2": 1,
+      "GenAI-3.1.3": 1,
+      "GenAI-3.1.4": 1,
+      "GenAI-3.2.1": 1,
+      "GenAI-3.2.2": 2,
+      "GenAI-3.2.3": 1,
+      "GenAI-3.3.1": 1,
+      "GenAI-3.4.1": 1,
+      "GenAI-4.1.1": 1,
+      "GenAI-4.1.2": 1,
+      "GenAI-4.1.3": 1,
+      "GenAI-4.2.1": 1,
+      "GenAI-4.2.2": 1,
+      "GenAI-5.1.1": 1,
+      "GenAI-5.1.2": 1,
+      "GenAI-5.1.3": 1,
+      "GenAI-5.1.4": 1,
+      "GenAI-5.2.1": 1,
+      "GenAI-5.2.2": 1,
+      "GenAI-5.2.3": 1
+    }
+  },
+  "officialUrl": "https://cftl.fr/wp-content/uploads/2026/06/CT-GenAI-Syllabus-v1.1-FR.pdf"
+}

@@ -40,7 +40,8 @@ class QuizActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
-        val store = QuizStore(this)
+        val certification = Certification.fromKey(intent.getStringExtra(CERTIFICATION))
+        val store = QuizStore(this, certification)
         val mode = if (intent.getBooleanExtra(EXAM, false)) QuizMode.Exam else QuizMode.Practice
         val chapter = intent.getIntExtra(CHAPTER, 0)
         val resume = intent.getBooleanExtra(SHOW_SESSION, false)
@@ -60,7 +61,7 @@ class QuizActivity : ComponentActivity() {
                     val data = loaded
                     if (data != null) {
                         QuizScreen(
-                            store, data.first, data.second, mode, chapter, resume, retryIds,
+                            store, certification, data.first, data.second, mode, chapter, resume, retryIds,
                             onClose = { finish() },
                             onChapter = { id ->
                                 setResult(RESULT_OK, Intent().putExtra(CHAPTER, id))
@@ -85,6 +86,7 @@ class QuizActivity : ComponentActivity() {
     }
 
     companion object {
+        internal const val CERTIFICATION = "certification"
         internal const val CHAPTER = "chapter"
         internal const val SHOW_SESSION = "showSession"
         internal const val RETRY_IDS = "retryIds"
@@ -106,6 +108,7 @@ private enum class QuizPage { Setup, Question, Result }
 @Composable
 private fun QuizScreen(
     store: QuizStore,
+    certification: Certification,
     bank: QuizBank,
     existing: QuizSession?,
     mode: QuizMode,
@@ -207,9 +210,13 @@ private fun QuizScreen(
             when {
                 page == QuizPage.Setup || current == null -> {
                     val resume = { page = if (current?.finished == true) QuizPage.Result else QuizPage.Question }
-                    if (mode == QuizMode.Exam) ExamSetup(requireNotNull(bank.exam), current, busy, resume) { minutes ->
-                        start(requireNotNull(bank.exam).draw(bank, minutes, System.currentTimeMillis()), minutes)
-                    } else QuizSetup(bank, initialChapter, current, busy, { start(it) }, resume)
+                    if (mode == QuizMode.Exam) {
+                        val rules = requireNotNull(bank.exam)
+                        val poolSize = if (rules.objectives.isNotEmpty()) bank.questions.count { !it.practiceOnly } else null
+                        ExamSetup(rules, current, busy, resume, poolSize) { minutes ->
+                            start(rules.draw(bank, minutes, System.currentTimeMillis()), minutes)
+                        }
+                    } else QuizSetup(bank, certification, initialChapter, current, busy, { start(it) }, resume)
                 }
                 page == QuizPage.Result -> QuizResult(current, bank, mode, busy, onChapter,
                     onRestart = { page = QuizPage.Setup },
@@ -281,6 +288,7 @@ private val pointOptions = listOf(0 to "Mélanger les barèmes", 1 to "1 point",
 @Composable
 private fun QuizSetup(
     bank: QuizBank,
+    certification: Certification,
     initialChapter: Int,
     session: QuizSession?,
     busy: Boolean,
@@ -319,10 +327,12 @@ private fun QuizSetup(
             }
         }
         Text("Composer un quiz", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-        QuizFilter("Série", series, seriesOptions) { value ->
-            series = value
-            if (bank.filter(chapter, value).isEmpty()) chapter = 0
-            if (bank.filter(chapter, value, points).isEmpty()) points = 0
+        if (certification == Certification.Ai) {
+            QuizFilter("Série", series, seriesOptions) { value ->
+                series = value
+                if (bank.filter(chapter, value).isEmpty()) chapter = 0
+                if (bank.filter(chapter, value, points).isEmpty()) points = 0
+            }
         }
         QuizFilter("Chapitre", activeChapter, chapters) { value ->
             chapter = value

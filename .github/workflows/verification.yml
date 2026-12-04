@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+# Les deux jobs compilent et fusionnent les archives DEX de l’APK.
+env:
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.workers.max=2"
+
 jobs:
   android:
     name: Lint, SQLite et mutations Kotlin

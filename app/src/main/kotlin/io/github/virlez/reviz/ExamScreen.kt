@@ -16,7 +16,10 @@ import java.util.Locale
 internal fun clockText(seconds: Long): String = String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60)
 
 @Composable
-internal fun ExamSetup(rules: ExamRules, session: QuizSession?, busy: Boolean, resume: () -> Unit, start: (Int) -> Unit) {
+internal fun ExamSetup(
+    rules: ExamRules, session: QuizSession?, busy: Boolean, resume: () -> Unit,
+    questionBankSize: Int?, start: (Int) -> Unit
+) {
     var extended by rememberSaveable { mutableStateOf(false) }
     val minutes = if (extended) rules.extendedMinutes else rules.minutes
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -34,6 +37,9 @@ internal fun ExamSetup(rules: ExamRules, session: QuizSession?, busy: Boolean, r
         }
         Text("Conditions de la simulation", style = MaterialTheme.typography.headlineSmall)
         Text("Le corrigé s’affiche à la remise de l’examen.")
+        if (questionBankSize != null) {
+            Text("Tirage de ${rules.count} questions parmi $questionBankSize selon les quotas par objectif.")
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Questions" to rules.count.toString(), "Durée" to "$minutes min", "Seuil" to "${rules.passing}/${rules.total}").forEach { (label, value) ->
                 ElevatedCard(Modifier.weight(1f)) {
