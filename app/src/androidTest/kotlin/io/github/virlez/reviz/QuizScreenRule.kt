@@ -25,16 +25,14 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.semantics.SemanticsProperties
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertTrue
 import org.junit.rules.TestRule
 
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class QuizScreenRule private constructor(private val compose: ComposeTestRule) : TestRule by compose {
-    // Le dispatcher non confiné de Compose 1.8 peut relancer une frame depuis un thread IO.
-    // Mettre la reprise en file laisse le scheduler de l’horloge de test appliquer la frame sur le thread UI.
-    constructor() : this(createEmptyComposeRule(effectContext = StandardTestDispatcher()))
+    constructor() : this(createEmptyComposeRule())
+
+    fun awaitIdle() { compose.waitForIdle() }
 
     fun select(answer: Int) {
         compose.onNodeWithTag("quiz-answer-$answer").performScrollTo().performClick()

@@ -7,6 +7,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.lifecycle.lifecycleScope
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -48,17 +49,17 @@ class QuizActivity : ComponentActivity() {
         val retryIds = intent.getStringExtra(RETRY_IDS)?.let {
             runCatching { JSONArray(it) }.getOrNull()?.let { ids -> List(ids.length()) { ids.optInt(it) } }
         }.orEmpty()
+        val loaded = mutableStateOf<Pair<QuizBank, QuizSession?>?>(null)
+        val loadFailed = mutableStateOf(false)
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { store.load(mode) } }
+            loaded.value = result.getOrNull()
+            loadFailed.value = result.isFailure
+        }
         setContent {
             MaterialTheme(colorScheme = quizColors) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    var loaded by remember { mutableStateOf<Pair<QuizBank, QuizSession?>?>(null) }
-                    var loadFailed by remember { mutableStateOf(false) }
-                    LaunchedEffect(store) {
-                        val result = withContext(Dispatchers.IO) { runCatching { store.load(mode) } }
-                        loaded = result.getOrNull()
-                        loadFailed = result.isFailure
-                    }
-                    val data = loaded
+                    val data = loaded.value
                     if (data != null) {
                         QuizScreen(
                             store, certification, data.first, data.second, mode, chapter, resume, retryIds,
@@ -74,7 +75,7 @@ class QuizActivity : ComponentActivity() {
                         )
                     } else {
                         Box(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp), contentAlignment = Alignment.Center) {
-                            if (loadFailed) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            if (loadFailed.value) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text("La session n’a pas pu être chargée.")
                                 TextButton(onClick = { finish() }) { Text("Retour") }
                             } else CircularProgressIndicator()
@@ -144,7 +145,7 @@ private fun QuizScreen(
         } else next
         val destination = if (savedSession.expired && target == QuizPage.Question) QuizPage.Result else target
         busy = true
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             val saved = withContext(Dispatchers.IO) { store.save(bank, savedSession, checkedAnswer, mode, timestamp) }
             saveFailed = !saved
             busy = false

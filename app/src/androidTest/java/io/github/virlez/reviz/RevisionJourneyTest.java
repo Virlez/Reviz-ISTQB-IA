@@ -140,13 +140,17 @@ public class RevisionJourneyTest {
         screen.scrollAndClick("Démarrer l’examen");
         screen.expect("Question 1 sur 40");
         device.pressBack();
+        screen.expect("Session en cours");
         device.pressBack();
+        screen.expect("Révise l’ISTQB® Tester avec l’IA générative.");
         screen.click("CT-AI v2.0");
         screen.expect("Révise l’ISTQB® Test d’IA.");
         screen.click("Examen");
         screen.expect("29/44");
         device.pressBack();
         screen.click("CT-GenAI v1.1");
+        screen.expect("Révise l’ISTQB® Tester avec l’IA générative.");
+        screen.awaitIdle();
         close();
         launch();
         screen.expect("Révise l’ISTQB® Tester avec l’IA générative.");

@@ -141,9 +141,11 @@ private fun LibraryScreen(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(refresh, revision) {
-        val result = withContext(Dispatchers.IO) { runCatching { store.shelf() } }
-        result.getOrNull()?.let { shelf = it }
-        failed = result.isFailure
+        withContext(Dispatchers.Main.immediate) {
+            val result = withContext(Dispatchers.IO) { runCatching { store.shelf() } }
+            result.getOrNull()?.let { shelf = it }
+            failed = result.isFailure
+        }
     }
     val activeExam = shelf?.exam?.takeUnless { it.finished }
     LaunchedEffect(activeExam?.deadline, refresh) {
@@ -211,7 +213,7 @@ private fun LibraryScreen(
                                 mark = {
                                     if (!readWriting) {
                                         readWriting = true
-                                        scope.launch {
+                                        scope.launch(Dispatchers.Main.immediate) {
                                             readWriteFailed = !withContext(Dispatchers.IO) { store.setRead(chapter.id, chapter.id !in content.read) }
                                             readWriting = false
                                             revision++
