@@ -7,13 +7,14 @@ on:
 permissions:
   contents: read
 
+# Les deux jobs compilent et fusionnent les archives DEX de l’APK.
+env:
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.workers.max=2"
+
 jobs:
   android:
     name: Lint, SQLite et mutations Kotlin
     runs-on: ubuntu-latest
-    env:
-      # Le job groupe lint, Robolectric et D8 dans le même build.
-      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.workers.max=2"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
