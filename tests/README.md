@@ -12,6 +12,10 @@
 
 Les partitions d’équivalence distinguent réponses exactes, incorrectes et incomplètes, ainsi que données de progression valides et invalides. Les tests de limites portent sur le délai exact de l’examen et les expressions invalides. Les tests de transition vérifient le démarrage, la reprise et la clôture des sessions.
 
+## Vérifications sur GitHub
+
+Il y a un seul workflow par version d’une PR. Un nouveau commit annule la vérification devenue obsolète. Le lancement manuel reste indépendant. Les deux vérifications gardent leur rôle : la première exécute le lint, les tests JVM et les mutations ; celle sur appareil assemble les APK, les installe et exécute les parcours Compose. La première ne refabrique pas l’APK.
+
 ## Exécution locale
 
 Avec un JDK 17 et le SDK Android 35.
