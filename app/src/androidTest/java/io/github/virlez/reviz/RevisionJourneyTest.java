@@ -111,8 +111,46 @@ public class RevisionJourneyTest {
         screen.expect("1/7");
     }
 
+    @Test public void opensGenAiRevisionAndKeepsBothCertificationSessionsSeparate() throws Exception {
+        cleanAndLaunch();
+        screen.click("CT-GenAI v1.1");
+        screen.expect("Révise l’ISTQB® Tester avec l’IA générative.");
+        screen.scrollAndExpect("Syllabus officiel v1.1 (FR)", false);
+        screen.scrollAndExpect("Sujet A officiel (EN)", false);
+        screen.scrollAndExpect("Corrigé A officiel (EN)", false);
+        screen.click("Quiz");
+        screen.click("Démarrer le quiz");
+        screen.select(0);
+        screen.awaitSelected(0);
+        device.pressBack();
+        screen.expect("Session en cours");
+        device.pressBack();
+        screen.click("Examen");
+        screen.expect("30/46");
+        screen.expect("60 min");
+        screen.click("Démarrer l’examen");
+        screen.expect("Question 1 sur 40");
+        device.pressBack();
+        device.pressBack();
+        screen.click("CT-AI v2.0");
+        screen.expect("Révise l’ISTQB® Test d’IA.");
+        screen.click("Examen");
+        screen.expect("29/44");
+        device.pressBack();
+        screen.click("CT-GenAI v1.1");
+        close();
+        launch();
+        screen.expect("Révise l’ISTQB® Tester avec l’IA générative.");
+        screen.click("Quiz");
+        screen.click("Reprendre");
+        screen.awaitSelected(0);
+    }
+
     private void cleanAndLaunch() {
-        instrumentation.getTargetContext().deleteDatabase("reviz.db");
+        var context = instrumentation.getTargetContext();
+        context.deleteDatabase("reviz.db");
+        context.deleteDatabase("reviz-ct-genai.db");
+        context.getSharedPreferences("reviz_preferences", android.content.Context.MODE_PRIVATE).edit().clear().commit();
         launch();
     }
 

@@ -12,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -36,6 +37,8 @@ import java.util.Date
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
+    private val settings by lazy { getSharedPreferences("reviz_preferences", MODE_PRIVATE) }
+    private var certification by mutableStateOf(Certification.Ai)
     private var refresh by mutableIntStateOf(0)
     private var requestedChapter by mutableIntStateOf(0)
     private val session = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -47,13 +50,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
-        val store = QuizStore(this)
+        certification = Certification.fromKey(settings.getString("certification", null))
         setContent {
             MaterialTheme(colorScheme = quizColors) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    LibraryScreen(store, refresh, requestedChapter, { requestedChapter = 0 },
-                        openQuiz = { launchSession(chapter = it) }, openExam = { launchSession(exam = true) },
-                        openSyllabus = ::openSyllabus)
+                    val selected = certification
+                    key(selected) {
+                        val store = remember { QuizStore(this, selected) }
+                        LibraryScreen(store, selected, ::selectCertification, refresh, requestedChapter, { requestedChapter = 0 },
+                            openQuiz = { launchSession(chapter = it) }, openExam = { launchSession(exam = true) },
+                            openSyllabus = ::openSyllabus)
+                    }
                 }
             }
         }
@@ -64,8 +71,15 @@ class MainActivity : ComponentActivity() {
         refresh++
     }
 
+    private fun selectCertification(selected: Certification) {
+        requestedChapter = 0
+        certification = selected
+        settings.edit().putString("certification", selected.storageKey).apply()
+    }
+
     private fun launchSession(chapter: Int = 0, exam: Boolean = false, retry: String? = null) {
         session.launch(Intent(this, QuizActivity::class.java).apply {
+            putExtra(QuizActivity.CERTIFICATION, certification.storageKey)
             putExtra(QuizActivity.CHAPTER, chapter)
             putExtra(QuizActivity.EXAM, exam)
             putExtra(QuizActivity.RETRY_IDS, retry)
@@ -92,6 +106,8 @@ private enum class LibraryPage { Home, Chapters, Chapter, Progress }
 @Composable
 private fun LibraryScreen(
     store: QuizStore,
+    certification: Certification,
+    selectCertification: (Certification) -> Unit,
     refresh: Int,
     requestedChapter: Int,
     clearRequest: () -> Unit,
@@ -142,11 +158,14 @@ private fun LibraryScreen(
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         val content = shelf
         if (content == null) {
-            Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                if (failed) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Le contenu de révision n’a pas pu être chargé.")
-                    Button(onClick = { revision++ }) { Text("Réessayer") }
-                } else CircularProgressIndicator()
+            Column(Modifier.widthIn(max = 700.dp).fillMaxSize()) {
+                CertificationSelector(certification, selectCertification)
+                Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+                    if (failed) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Le contenu de révision n’a pas pu être chargé.")
+                        Button(onClick = { revision++ }) { Text("Réessayer") }
+                    } else CircularProgressIndicator()
+                }
             }
         } else Column(Modifier.widthIn(max = 700.dp).fillMaxSize()) {
             Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(horizontal = 12.dp),
@@ -158,6 +177,7 @@ private fun LibraryScreen(
                     Text("Ma progression")
                 }
             }
+            CertificationSelector(certification, selectCertification)
             HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
             if (failed || readWriteFailed) Text(
                 if (readWriteFailed) "La lecture n’a pas pu être enregistrée." else "La progression n’a pas pu être rechargée.",
@@ -166,13 +186,13 @@ private fun LibraryScreen(
             Box(Modifier.weight(1f)) {
                 key(page, chapterId) {
                     when (page) {
-                        LibraryPage.Home -> HomeScreen(content, { page = LibraryPage.Chapters }, ::openChapter,
+                        LibraryPage.Home -> HomeScreen(content, certification, { page = LibraryPage.Chapters }, ::openChapter,
                             { openQuiz(0) }, openExam, openSyllabus)
                         LibraryPage.Chapters -> ChaptersScreen(content, query, { query = it }, ::openChapter)
                         LibraryPage.Chapter -> {
                             val chapter = content.bank.chapters.firstOrNull { it.id == chapterId }
                             if (chapter == null) Text("Cette fiche est indisponible.", Modifier.padding(20.dp))
-                            else ChapterScreen(chapter, chapter.id in content.read, readWriting,
+                            else ChapterScreen(chapter, certification, chapter.id in content.read, readWriting,
                                 mark = {
                                     if (!readWriting) {
                                         readWriting = true
@@ -183,7 +203,11 @@ private fun LibraryScreen(
                                         }
                                     }
                                 },
-                                quiz = { openQuiz(chapter.id) }, official = { openSyllabus(content.officialUrl) }
+                                quiz = { openQuiz(chapter.id) }, official = {
+                                    val page = chapter.pages.substringBefore('–').toIntOrNull()
+                                    val anchor = if (certification == Certification.GenAi && page != null) "#page=$page" else ""
+                                    openSyllabus(content.officialUrl + anchor)
+                                }
                             )
                         }
                         LibraryPage.Progress -> ProgressScreen(content)
@@ -205,20 +229,32 @@ private fun LibraryScreen(
 }
 
 @Composable
+private fun CertificationSelector(certification: Certification, select: (Certification) -> Unit) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (option in Certification.entries) {
+            FilterChip(selected = certification == option, onClick = {
+                if (certification != option) select(option)
+            }, label = { Text(option.title) })
+        }
+    }
+}
+
+@Composable
 private fun NavIcon(glyph: String) {
     Text(glyph, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.titleMedium)
 }
 
 @Composable
 private fun HomeScreen(
-    shelf: StudyShelf, showChapters: () -> Unit, showChapter: (Int) -> Unit,
+    shelf: StudyShelf, certification: Certification, showChapters: () -> Unit, showChapter: (Int) -> Unit,
     quiz: () -> Unit, exam: () -> Unit, official: (String) -> Unit
 ) = LibraryColumn {
     ElevatedCard(Modifier.fillMaxWidth()) {
         Image(painterResource(R.drawable.study_orb), null, Modifier.fillMaxWidth().height(120.dp), contentScale = ContentScale.Crop)
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Certification CT-AI v2.0", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
-            Title("Révise l’ISTQB® Test d’IA.")
+            Text("Certification ${certification.title}", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+            Title(certification.homeTitle)
             Text("Retrouve l’essentiel du syllabus et entraîne-toi avec des questions type examen.")
             val next = shelf.bank.chapters.firstOrNull { it.id !in shelf.read }
             Button(onClick = { if (next == null) showChapters() else showChapter(next.id) }) {
@@ -235,7 +271,21 @@ private fun HomeScreen(
     ModeCard("Quiz d’entraînement", "${shelf.bank.questions.size} questions avec corrigés", quiz)
     val rules = requireNotNull(shelf.bank.exam)
     ModeCard("Examen blanc", "${rules.count} questions · ${rules.minutes} min · Seuil ${rules.passing}/${rules.total}", exam)
-    TextButton(onClick = { official(shelf.officialUrl) }) { Text("Ressources officielles ISTQB®") }
+    if (certification == Certification.GenAi) {
+        LibraryCard {
+            Text("Ressources officielles", style = MaterialTheme.typography.titleLarge)
+            Text("Réviz. est un support indépendant. Les quiz intégrés sont originaux.")
+            TextButton(onClick = { official(shelf.officialUrl) }) { Text("Syllabus officiel v1.1 (FR)") }
+            TextButton(onClick = { official("https://istqb.org/?download_id=6309&sdm_process_download=1") }) {
+                Text("Sujet A officiel (EN)")
+            }
+            TextButton(onClick = { official("https://istqb.org/?download_id=6301&sdm_process_download=1") }) {
+                Text("Corrigé A officiel (EN)")
+            }
+        }
+    } else {
+        TextButton(onClick = { official(shelf.officialUrl) }) { Text("Ressources officielles ISTQB®") }
+    }
 }
 
 @Composable
@@ -255,9 +305,9 @@ private fun ChaptersScreen(shelf: StudyShelf, query: String, search: (String) ->
 }
 
 @Composable
-private fun ChapterScreen(chapter: QuizChapter, read: Boolean, readWriting: Boolean,
+private fun ChapterScreen(chapter: QuizChapter, certification: Certification, read: Boolean, readWriting: Boolean,
     mark: () -> Unit, quiz: () -> Unit, official: () -> Unit) = LibraryColumn {
-    Text("Chapitre ${chapter.id} · Syllabus v2.0", color = MaterialTheme.colorScheme.primary)
+    Text("Chapitre ${chapter.id} · Syllabus v${certification.version}", color = MaterialTheme.colorScheme.primary)
     Title(chapter.title)
     Text(chapter.introduction)
     Text("Fiches express", style = MaterialTheme.typography.titleLarge)
@@ -278,7 +328,10 @@ private fun ChapterScreen(chapter: QuizChapter, read: Boolean, readWriting: Bool
         Text(if (read) "Chapitre lu" else "Marquer comme lu")
     }
     Button(onClick = quiz, modifier = Modifier.fillMaxWidth()) { Text("Réviser ce chapitre") }
-    TextButton(onClick = official) { Text("Syllabus officiel CT-AI · Pages ${chapter.pages}") }
+    TextButton(onClick = official) {
+        val pages = chapter.pages.takeIf { it.isNotBlank() }?.let { " · Pages $it" }.orEmpty()
+        Text("Syllabus officiel ${certification.label}$pages")
+    }
 }
 
 @Composable
@@ -299,8 +352,10 @@ private fun ExpressCard(card: StudyCard, initiallyOpen: Boolean) {
             StudyVisual(card.visual)
             Text("En pratique", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             Text(card.example)
-            Text("Piège fréquent", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.error)
-            Text(card.pitfall)
+            if (card.pitfall.isNotBlank()) {
+                Text("Piège fréquent", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.error)
+                Text(card.pitfall)
+            }
         }
     }
 }

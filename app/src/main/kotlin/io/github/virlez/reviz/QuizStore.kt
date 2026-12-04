@@ -30,7 +30,7 @@ internal data class StudyShelf(
         .replace(Regex("\\p{M}+"), "").lowercase()
 }
 
-internal class QuizStore(context: Context) {
+internal class QuizStore(context: Context, private val certification: Certification = Certification.Ai) {
     private val context = context.applicationContext
 
     fun load(mode: QuizMode = QuizMode.Practice): Pair<QuizBank, QuizSession?> {
@@ -38,7 +38,7 @@ internal class QuizStore(context: Context) {
         return shelf.bank to if (mode == QuizMode.Practice) shelf.practice else shelf.exam
     }
 
-    fun shelf(now: Long = System.currentTimeMillis()): StudyShelf = StudyDatabase(context).use { database ->
+    fun shelf(now: Long = System.currentTimeMillis()): StudyShelf = StudyDatabase(context, certification).use { database ->
         val content = JSONObject(database.content())
         val chapters = content.getJSONArray("chapters").items { getJSONObject(it) }.map { chapter ->
             QuizChapter(
@@ -49,7 +49,7 @@ internal class QuizStore(context: Context) {
                 },
                 chapter.getJSONArray("revisionCards").items { getJSONObject(it) }.map {
                     StudyCard(it.getString("section"), it.getString("title"), it.getJSONArray("points").items { getString(it) },
-                        it.getString("example"), it.getString("pitfall"), it.optString("visual"))
+                        it.getString("example"), it.optString("pitfall"), it.optString("visual"))
                 }
             )
         }
@@ -64,7 +64,10 @@ internal class QuizStore(context: Context) {
         val rules = content.getJSONObject("exam")
         val bank = QuizBank(chapters, questions, ExamRules(
             rules.getInt("minutes"), rules.getInt("extendedMinutes"), rules.getInt("passing"),
-            rules.getJSONArray("distribution").items { getJSONArray(it).items { getInt(it) } }
+            rules.getJSONArray("distribution").items { getJSONArray(it).items { getInt(it) } },
+            rules.optJSONObject("objectives")?.let { objectives ->
+                objectives.keys().asSequence().associateWith { objectives.getInt(it) }
+            }.orEmpty()
         ))
         var snapshot = JSONObject(database.load())
         var exam = snapshot.optJSONObject(QuizMode.Exam.key)?.toSession(bank)
@@ -89,7 +92,7 @@ internal class QuizStore(context: Context) {
         )
     }
 
-    fun setRead(chapter: Int, read: Boolean): Boolean = StudyDatabase(context).use { database ->
+    fun setRead(chapter: Int, read: Boolean): Boolean = StudyDatabase(context, certification).use { database ->
         database.editProgress { snapshot ->
             val chapters = snapshot.optJSONArray("read")?.items { getInt(it) }.orEmpty().toSet()
             snapshot.put("read", JSONArray(if (read) chapters + chapter else chapters - chapter))
@@ -99,7 +102,7 @@ internal class QuizStore(context: Context) {
     fun save(
         bank: QuizBank, candidate: QuizSession, checkedAnswer: Int? = null,
         mode: QuizMode = QuizMode.Practice, now: Long = System.currentTimeMillis()
-    ): Boolean = StudyDatabase(context).use { database ->
+    ): Boolean = StudyDatabase(context, certification).use { database ->
         database.editProgress { snapshot ->
             val previous = snapshot.optJSONObject(mode.key)
             val savedExam = if (mode == QuizMode.Exam) previous?.toSession(bank) else null
