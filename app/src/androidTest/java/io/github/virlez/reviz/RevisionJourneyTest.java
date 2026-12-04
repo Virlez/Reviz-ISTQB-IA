@@ -7,9 +7,15 @@ import android.content.Intent;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.UiDevice;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Rule;
 import org.junit.Test;
+
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.Assert.assertTrue;
 
 public class RevisionJourneyTest {
     @Rule public final QuizScreenRule screen = new QuizScreenRule();
@@ -147,6 +153,62 @@ public class RevisionJourneyTest {
         screen.click("Quiz");
         screen.click("Reprendre");
         screen.awaitSelected(0);
+    }
+
+    @Test public void fitsBothGuidesAndNavigationOnACompactDisplayWithLargeText() throws Exception {
+        String previousFont = device.executeShellCommand("settings get system font_scale").trim();
+        try {
+            device.executeShellCommand("wm size 320x760");
+            device.executeShellCommand("wm density 160");
+            device.executeShellCommand("settings put system font_scale 1.5");
+            cleanAndLaunch();
+            screen.expect("Révise l’ISTQB® Test d’IA.");
+            var config = activity.getResources().getConfiguration();
+            assertTrue("La largeur compacte n’est pas appliquée : " + config.screenWidthDp, config.screenWidthDp <= 320);
+            assertTrue("Le texte agrandi n’est pas appliqué : " + config.fontScale, config.fontScale >= 1.49f);
+            screen.assertCompactNavigation();
+            readCompactGuide("study-guide-ai-v2.json", config.screenWidthDp);
+
+            screen.scrollAndClick("CT-GenAI v1.1");
+            screen.expect("Révise l’ISTQB® Tester avec l’IA générative.");
+            screen.assertCompactNavigation();
+            readCompactGuide("study-guide-genai-v1-1.json", config.screenWidthDp);
+        } finally {
+            close();
+            device.executeShellCommand("wm size reset");
+            device.executeShellCommand("wm density reset");
+            if (previousFont.matches("[0-9]+(\\.[0-9]+)?")) {
+                device.executeShellCommand("settings put system font_scale " + previousFont);
+            } else {
+                device.executeShellCommand("settings delete system font_scale");
+            }
+        }
+    }
+
+    private void readCompactGuide(String asset, int viewport) throws Exception {
+        JSONObject data;
+        try (var stream = instrumentation.getTargetContext().getAssets().open(asset)) {
+            data = new JSONObject(new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        JSONArray chapters = data.getJSONArray("chapters");
+        JSONObject chapter = chapters.getJSONObject(0);
+        JSONArray sections = chapter.getJSONArray("sections");
+        int section = 0;
+        while (section < sections.length() && !sections.getJSONObject(section).has("diagram")) section++;
+        assertTrue("Ce chapitre doit proposer un schéma", section < sections.length());
+        JSONArray nodes = sections.getJSONObject(section).getJSONObject("diagram").getJSONArray("nodes");
+
+        screen.click("Fiches");
+        screen.scrollTagClick("study-chapter-" + chapter.getInt("id"));
+        screen.scrollTagClick("guide-section-" + section);
+        screen.assertTouchTarget("guide-section-" + section);
+        screen.assertTagReadable("guide-paragraph-0", viewport);
+        screen.assertTagReadable("guide-diagram-title", viewport);
+        for (int i = 0; i < nodes.length(); i++) screen.assertTagReadable("guide-diagram-detail-" + i, viewport);
+        screen.assertTagReadable("guide-diagram-caption", viewport);
+        screen.assertTagHidden("guide-recall-answer-0");
+        screen.scrollTagClick("guide-recall-toggle-0");
+        screen.assertTagReadable("guide-recall-answer-0", viewport);
     }
 
     private void cleanAndLaunch() {

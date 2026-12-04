@@ -42,8 +42,11 @@ class StudyDatabase @JvmOverloads internal constructor(
 
     private fun installStudyContent(database: SQLiteDatabase) {
         try {
-            val seed = readSeed()
+            val seed = readAsset(certification.seedFile)
+            val guide = readAsset(certification.guideFile)
             val chapters = seed.getJSONArray("chapters")
+            val chapterIds = List(chapters.length()) { chapters.getJSONObject(it).getInt("id") }.toSet()
+            check(parseStudyGuides(guide).keys == chapterIds) { "Le guide doit couvrir tout le parcours." }
             for (index in 0 until chapters.length()) {
                 val chapter = chapters.getJSONObject(index)
                 val row = ContentValues().apply {
@@ -67,6 +70,7 @@ class StudyDatabase @JvmOverloads internal constructor(
 
             writeSetting(database, "officialUrl", seed.getString("officialUrl"))
             writeSetting(database, "exam", seed.getJSONObject("exam").toString())
+            writeSetting(database, "studyGuide", guide.toString())
         } catch (exception: Exception) {
             when (exception) {
                 is IOException, is JSONException ->
@@ -86,6 +90,9 @@ class StudyDatabase @JvmOverloads internal constructor(
             put("exam", JSONObject(readSetting(database, "exam")))
         }.toString()
     }
+
+    internal fun guide(): Map<Int, StudyGuide> =
+        parseStudyGuides(JSONObject(readSetting(readableDatabase, "studyGuide")))
 
     fun load(): String {
         return readableDatabase.rawQuery("SELECT snapshot FROM study_state WHERE id = 1", null).use { cursor ->
@@ -129,8 +136,8 @@ class StudyDatabase @JvmOverloads internal constructor(
         }
     }
 
-    private fun readSeed(): JSONObject =
-        appContext.assets.open(certification.seedFile).bufferedReader(Charsets.UTF_8).use { reader ->
+    private fun readAsset(name: String): JSONObject =
+        appContext.assets.open(name).bufferedReader(Charsets.UTF_8).use { reader ->
             JSONObject(reader.readText())
         }
 

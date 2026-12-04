@@ -1,0 +1,1218 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "sections": [
+        {
+          "title": "Code explicite ou comportement appris ?",
+          "paragraphs": [
+            "Dans un programme conventionnel, une personne écrit la logique à exécuter. Dans un système utilisant le machine learning, on définit plutôt une cible et des données, puis on ajuste un modèle. Un système réel peut combiner les deux : le modèle propose une catégorie, tandis que le code impose des contraintes et gère le résultat.",
+            "Toutes les IA ne sont pas probabilistes ni fondées sur le ML. Un système expert peut appliquer des règles symboliques explicites. À l’inverse, un programme classique peut comporter du hasard. Pour comprendre le système à tester, demande d’où vient sa règle de décision et à quel moment elle peut changer."
+          ],
+          "points": [
+            "Une règle explicite se vérifie en comparant la sortie aux conditions programmées.",
+            "Un modèle appris se vérifie sur des données de référence et des populations représentatives.",
+            "Le modèle n’est qu’un composant : vérifier aussi ses entrées, ses seuils, ses mécanismes de repli et les actions prises par l’application."
+          ],
+          "example": "Dans un service de tickets, un modèle propose une catégorie. Une règle de l’application force toujours la revue humaine si la confiance est sous le seuil. On peut tester cette règle de façon déterministe même si le classement est probabiliste.",
+          "pitfall": "Ne pas déduire qu’une sortie est correcte parce que le système la répète, ni qu’un programme aléatoire est forcément une IA.",
+          "refs": [
+            "AI-1.1.1",
+            "§1.1.1"
+          ],
+          "diagram": {
+            "title": "Deux façons de construire une décision",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Conventionnel",
+                "detail": "Le code décrit la règle de décision."
+              },
+              {
+                "label": "Machine learning",
+                "detail": "Les données et l’entraînement façonnent la fonction de décision."
+              },
+              {
+                "label": "Hybride",
+                "detail": "L’application ajoute des garde-fous autour du modèle."
+              }
+            ],
+            "caption": "La provenance de la décision détermine en partie les preuves de test à préparer."
+          }
+        },
+        {
+          "title": "Portée, technologies et IA générative",
+          "paragraphs": [
+            "La portée et la technologie répondent à deux questions différentes. Une IA étroite est conçue pour un domaine ou des familles de tâches ; une IA générale aurait une capacité à transférer ses compétences entre des domaines variés, à un niveau comparable à celui d’un humain ; une super-IA dépasserait largement les capacités humaines. Générer du texte sur des sujets variés ne démontre ni l’une ni l’autre.",
+            "Le raisonnement symbolique exploite des représentations et des règles explicites. Le ML déduit des régularités à partir d’exemples ; le deep learning est une famille de ML qui s’appuie sur des réseaux neuronaux à plusieurs couches. Les approches hybrides peuvent associer règles et modèles appris. L’IA générative produit des contenus nouveaux à partir de régularités apprises, par exemple texte, images ou son, là où un système discriminatif cherche surtout à distinguer ou prédire des catégories."
+          ],
+          "points": [
+            "Un LLM traite du texte en jetons et prédit des suites compatibles avec son contexte. Une sortie fluide n’est pas une preuve de vérité.",
+            "Un modèle multimodal accepte ou produit plusieurs types de contenus, selon les modalités prises en charge.",
+            "Les révisions humaines doivent notamment repérer faits inventés, biais, instabilité et usage de données inappropriées."
+          ],
+          "example": "Un classificateur attribue la catégorie « facturation » à un ticket. Un modèle génératif propose un résumé de ce ticket. La qualité de la catégorie et la fidélité du résumé demandent deux évaluations différentes.",
+          "pitfall": "Ne pas ranger « génératif », « apprentissage profond » et « général » sur une même échelle : ils décrivent respectivement un usage, une technique et une portée.",
+          "refs": [
+            "AI-1.1.2",
+            "AI-1.1.3",
+            "AI-1.1.4",
+            "§1.1.2 à §1.1.4"
+          ],
+          "diagram": {
+            "title": "Trois questions pour identifier une IA",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Portée",
+                "detail": "Quel éventail de tâches peut-elle traiter ?"
+              },
+              {
+                "label": "Technique",
+                "detail": "Comment prend-elle ses décisions ?"
+              },
+              {
+                "label": "Sortie",
+                "detail": "Classe, prédit-elle une valeur ou génère-t-elle du contenu ?"
+              }
+            ],
+            "caption": "Un même système peut être étroit, utiliser du deep learning et produire du texte."
+          }
+        },
+        {
+          "title": "Choisir le matériel, le lieu et l’outillage",
+          "paragraphs": [
+            "L’entraînement est la phase où les paramètres sont ajustés. L’inférence applique les paramètres obtenus pour prédire. Les besoins matériels ne sont pas nécessairement les mêmes : un entraînement lourd peut utiliser plusieurs accélérateurs, alors qu’une inférence d’un modèle compact peut se faire sur un processeur ordinaire.",
+            "Le choix du lieu est distinct du choix de construire, adapter ou consommer le modèle. Développer sur site donne davantage de contrôle, avec un coût de matériel et de compétences ; le cloud facilite la mise à l’échelle et propose des services gérés ; un modèle peut aussi être hébergé en périphérie, près des entrées. Contrôler transfert et localisation des données, coûts, stabilité de version, capacité, latence, disponibilité et possibilité de retour en arrière.",
+            "Les frameworks fournissent des briques pour préparer les données, implémenter des algorithmes et des réseaux, entraîner et optimiser, mesurer les résultats et parfois exporter ou déployer. Le choix dépend notamment des modèles pris en charge, des compétences, de la portabilité, de l’écosystème et du contexte de test."
+          ],
+          "points": [
+            "CPU : flexible, souvent suffisant pour un modèle léger. GPU : traitement parallèle efficace sur les opérations matricielles. ASIC et systèmes sur puce spécialisés : accélération et efficacité selon les tâches, au prix d’une dépendance matérielle.",
+            "Local : contrôler les données et le déploiement. Cloud : élasticité et services gérés, avec dépendance possible au fournisseur. Périphérie : latence et fonctionnement local améliorés, mais mémoire et puissance limitées.",
+            "Le framework accélère le développement ; il ne valide ni les données ni les critères d’acceptation."
+          ],
+          "example": "Une caméra d’inspection doit alerter même si le réseau est indisponible. L’équipe entraîne dans une infrastructure centralisée, puis teste l’inférence sur l’appareil cible, y compris sans réseau et sous charge.",
+          "pitfall": "Ne pas déduire du bon résultat sur un notebook que la latence et la mémoire seront acceptables sur l’équipement réel.",
+          "refs": [
+            "AI-1.1.5",
+            "AI-1.1.6",
+            "AI-1.1.7",
+            "§1.1.5 à §1.1.7"
+          ],
+          "diagram": {
+            "title": "L’entraînement et l’usage ont des contraintes distinctes",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Entraîner",
+                "detail": "Capacité de calcul et accès aux données."
+              },
+              {
+                "label": "Exporter",
+                "detail": "Versionner le modèle, le prétraitement et la configuration."
+              },
+              {
+                "label": "Exécuter",
+                "detail": "Vérifier latence, mémoire, confidentialité et disponibilité sur la cible."
+              }
+            ],
+            "caption": "Le même modèle peut être entraîné au centre puis utilisé localement."
+          }
+        },
+        {
+          "title": "Réglementation, normes et preuves de test",
+          "paragraphs": [
+            "La réglementation fixe des obligations dans son champ d’application. Une norme fournit des pratiques, des exigences ou un vocabulaire commun ; elle n’est pas automatiquement une loi. Selon le domaine, la catégorie de risque et l’usage, l’équipe détermine quelles preuves préparer et qui les maintient.",
+            "Le syllabus utilise le règlement européen sur l’IA comme exemple de démarche proportionnée au risque ; il cite aussi des normes de qualité et de gestion du cycle de vie. Pour la révision, retiens surtout le lien entre le risque identifié et les preuves : qualité des données, documentation, surveillance humaine, traçabilité, robustesse et suivi après mise en service."
+          ],
+          "points": [
+            "Distinguer système, usage et contexte avant d’identifier les exigences applicables.",
+            "Préparer des preuves qui permettent de rejouer une décision ou une évaluation : versions, données, résultats, écarts et décisions.",
+            "Le respect d’une norme ne dispense pas de vérifier les obligations et les risques réels du produit."
+          ],
+          "example": "Pour un outil de recommandation interne, le dossier d’essai peut montrer les conditions qui déclenchent une revue humaine, la traçabilité des versions et le suivi des erreurs par catégorie.",
+          "pitfall": "Ne pas réduire la conformité à un test unique ou supposer qu’un bon score moyen satisfait toutes les obligations.",
+          "refs": [
+            "AI-1.1.8",
+            "§1.1.8"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "question": "Que peut-on vérifier de façon déterministe dans une application qui utilise un modèle probabiliste ?",
+          "answer": "Par exemple la gestion d’une entrée invalide, le seuil qui déclenche un contrôle humain ou la règle de repli.",
+          "ref": "AI-1.1.1"
+        },
+        {
+          "question": "Un modèle qui rédige des textes dans de nombreux domaines est-il une IA générale ?",
+          "answer": "Pas nécessairement : générer sur de nombreux sujets ne démontre pas une capacité générale de transfert et de résolution de tâches.",
+          "ref": "AI-1.1.2"
+        },
+        {
+          "question": "Cas A : moteur de règles ; cas B : arbre ajusté sur un historique. Quelle différence ?",
+          "answer": "A est symbolique ; B est du ML classique. Pour B, il faut notamment vérifier la représentativité de l’historique.",
+          "ref": "AI-1.1.3"
+        },
+        {
+          "question": "Pourquoi un résumé produit par un LLM reste-t-il à vérifier ?",
+          "answer": "Le modèle produit une continuation plausible ; il ne valide pas automatiquement ses affirmations contre les sources.",
+          "ref": "AI-1.1.4"
+        },
+        {
+          "question": "À quoi sert généralement un GPU en ML ?",
+          "answer": "À accélérer les calculs parallèles, par exemple de nombreuses opérations matricielles pendant l’entraînement.",
+          "ref": "AI-1.1.5"
+        },
+        {
+          "question": "Quel arbitrage pose une inférence en périphérie ?",
+          "answer": "Meilleure autonomie et souvent moins de latence réseau, mais ressources locales et mise à jour plus contraintes.",
+          "ref": "AI-1.1.6"
+        },
+        {
+          "question": "Quelles tâches un framework ML facilite-t-il ?",
+          "answer": "Préparation, construction, entraînement, optimisation, mesure et parfois déploiement ; il ne définit pas la qualité métier.",
+          "ref": "AI-1.1.7"
+        },
+        {
+          "question": "Quelle différence entre réglementation et norme ?",
+          "answer": "Une réglementation peut imposer des obligations ; une norme structure des exigences ou pratiques sans être automatiquement une obligation légale.",
+          "ref": "AI-1.1.8"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "sections": [
+        {
+          "title": "Identifier la qualité que l’on observe",
+          "paragraphs": [
+            "Dans le syllabus, le modèle ISO/IEC 25059 complète le cadre de qualité général pour prendre en compte l’IA. Il sépare notamment la qualité du produit, observable dans les capacités du système, et la qualité d’utilisation, qui concerne les effets lorsqu’on l’emploie. La transparence intervient sur les deux plans.",
+            "Pour classer un cas, repère l’effet principal : le système atteint sa cible, s’adapte, conserve son niveau face à une perturbation, communique son fonctionnement ou permet à un opérateur d’intervenir. Une même fonctionnalité peut satisfaire plusieurs qualités selon le risque évalué."
+          ],
+          "points": [
+            "Exactitude fonctionnelle : proportion et nature des résultats corrects ou incorrects selon la métrique et les seuils fixés. Adaptabilité fonctionnelle : capacité à s’ajuster à une évolution de l’environnement après déploiement.",
+            "Robustesse : maintien de l’exactitude sous variabilité, entrées invalides ou autres perturbations. Transparence : communication des informations pertinentes aux personnes concernées.",
+            "Contrôlabilité : un humain ou un agent externe peut agir sur le système au bon moment. Intervenabilité : cette possibilité sert explicitement à empêcher un dommage.",
+            "Atténuation des risques sociétaux et éthiques : mesurer et réduire les effets négatifs sur les personnes et collectifs, par exemple discrimination, atteinte à la vie privée ou impact environnemental."
+          ],
+          "example": "Une aide au tri affiche le périmètre et les limites du modèle : transparence. Elle autorise le reclassement manuel : contrôlabilité. Un opérateur passe en traitement manuel pour éviter la perte de dossiers : intervenabilité.",
+          "pitfall": "Un système peut être exact sur des données nominales et fragile sous perturbation. De même, expliquer une décision ne donne pas forcément le moyen de la stopper.",
+          "refs": [
+            "AI-2.1.1",
+            "§2.1.1"
+          ],
+          "diagram": {
+            "title": "Reconnaître la caractéristique derrière le comportement",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Exactitude",
+                "detail": "Le résultat est-il suffisamment correct ?"
+              },
+              {
+                "label": "Robustesse",
+                "detail": "Le reste-t-il sous perturbation ?"
+              },
+              {
+                "label": "Contrôlabilité",
+                "detail": "Une personne peut-elle modifier le déroulement ?"
+              },
+              {
+                "label": "Intervenabilité",
+                "detail": "Peut-elle agir à temps pour empêcher un dommage ?"
+              }
+            ],
+            "caption": "La finalité de l’action aide à départager contrôlabilité et intervenabilité."
+          }
+        },
+        {
+          "title": "Tester la sûreté quand le comportement varie",
+          "paragraphs": [
+            "La sûreté s’intéresse aux dommages possibles pour les personnes, les biens ou l’environnement. Un système peut échouer auprès d’un cas rare malgré une performance moyenne élevée. Un objectif métier vague, des décisions en partie apprises et une explicabilité limitée rendent plus délicat le lien entre danger, exigence, mise en œuvre et preuve.",
+            "Le non-déterminisme complique la répétition exacte d’un scénario. L’auto-apprentissage peut changer les résultats après déploiement. Les normes peuvent évoluer et la preuve de sûreté doit rester pertinente. On teste les conditions de danger et la réponse du système, pas seulement la qualité du modèle dans un lot nominal."
+          ],
+          "points": [
+            "Identifier le scénario dangereux, son contexte, ses conséquences et les limites d’usage prévues.",
+            "Vérifier le mécanisme de repli, le passage de contrôle à une personne et la durée d’intervention disponible.",
+            "Conserver le lien entre risques, versions, résultats et critères de réévaluation lors d’un changement."
+          ],
+          "example": "Un système d’inspection ne doit pas valider automatiquement une pièce si l’image est inexploitable. Les essais associent éclairage réduit, mesure des erreurs et contrôle du passage vers une inspection humaine.",
+          "pitfall": "Ne pas confondre sûreté et cybersécurité : la première cible les dommages accidentels, la seconde protège contre des atteintes aux systèmes et aux données ; elles peuvent se recouper.",
+          "refs": [
+            "AI-2.1.2",
+            "§2.1.2"
+          ],
+          "diagram": {
+            "title": "Du danger à la preuve",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Danger",
+                "detail": "Identifier le dommage et les conditions qui y mènent."
+              },
+              {
+                "label": "Barrière",
+                "detail": "Prévoir seuil, repli ou reprise par l’opérateur."
+              },
+              {
+                "label": "Scénario",
+                "detail": "Déclencher la condition et observer la réaction."
+              },
+              {
+                "label": "Preuve",
+                "detail": "Conserver le résultat, sa version et ses limites."
+              }
+            ],
+            "caption": "Un mécanisme de repli se teste de bout en bout."
+          }
+        },
+        {
+          "title": "Rédiger des critères d’acceptation vérifiables",
+          "paragraphs": [
+            "Transformer « le système doit être fiable » en conditions observables : version testée, jeux de données ou scénarios, population couverte, mesure, seuil et comportement attendu en dehors du domaine. Les seuils se justifient par le risque et le coût des erreurs ; ils ne sont pas universels."
+          ],
+          "points": [
+            "Pour l’exactitude, fixer par exemple un rappel minimal si manquer un cas est plus grave que produire une alerte de trop.",
+            "Pour la robustesse, préciser les perturbations réalistes et la dégradation tolérable.",
+            "Pour l’adaptabilité, identifier le changement de contexte, le délai de retour au niveau visé et les règles qui ne doivent pas régresser.",
+            "Pour la transparence et l’intervention, vérifier les éléments présentés et les actions que l’opérateur peut effectivement effectuer.",
+            "Pour les risques sociétaux, comparer les résultats entre groupes pertinents et préciser la règle de revue en cas d’écart."
+          ],
+          "example": "Critère fictif : sur le lot de validation figé et étiqueté, au moins 95 % des défauts critiques sont signalés ; en cas d’image inexploitable, aucune pièce n’est validée automatiquement et le statut « revue manuelle » est journalisé.",
+          "pitfall": "Ne pas écrire « précision ≥ 95 % » sans définir la métrique. En classification, la précision n’est pas l’exactitude globale.",
+          "refs": [
+            "AI-2.2.1",
+            "§2.2.1"
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "question": "Le modèle garde son score malgré un éclairage plus faible. Quelle qualité illustre ce résultat ?",
+          "answer": "La robustesse, puisqu’une perturbation est introduite et que le niveau de performance est conservé.",
+          "ref": "AI-2.1.1"
+        },
+        {
+          "question": "Une commande d’arrêt et la documentation du périmètre démontrent-elles la même qualité ?",
+          "answer": "Non. La documentation soutient la transparence ; l’arrêt sert à contrôler le système, et à intervenir s’il prévient un dommage.",
+          "ref": "AI-2.1.1"
+        },
+        {
+          "question": "Pourquoi tester à nouveau après une adaptation du modèle ?",
+          "answer": "Le comportement peut avoir changé depuis les essais qui justifiaient l’acceptation, y compris sur des cas précédemment stables.",
+          "ref": "AI-2.1.2"
+        },
+        {
+          "question": "Améliore « L’IA doit être précise ».",
+          "answer": "Choisir une métrique liée au risque, fixer le seuil, préciser le jeu et les groupes couverts et définir l’action si le seuil n’est pas atteint.",
+          "ref": "AI-2.2.1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "sections": [
+        {
+          "title": "Sélectionner le bon type d’apprentissage",
+          "paragraphs": [
+            "En apprentissage supervisé, chaque exemple porte une cible connue : une classe pour la classification, une valeur numérique pour la régression. L’apprentissage non supervisé cherche une structure sans cible fournie, par exemple des groupes. En apprentissage par renforcement, un agent apprend des décisions par interaction, avec une récompense qui signale les conséquences."
+          ],
+          "points": [
+            "Supervisé : contrôler qualité des étiquettes et généralisation sur des données jamais vues.",
+            "Non supervisé : interpréter les groupes avec le métier ; un groupe n’est pas en soi une classe validée.",
+            "Renforcement : évaluer la politique dans des scénarios représentatifs et vérifier que la récompense ne favorise pas un comportement contraire à l’objectif."
+          ],
+          "example": "Prédire la durée d’une livraison à partir d’exemples chiffrés relève de la régression supervisée ; regrouper des tournées semblables sans catégorie fournie relève du non supervisé.",
+          "pitfall": "Le regroupement n’est pas une classification sous prétexte que les deux séparent des éléments.",
+          "refs": [
+            "AI-3.1.1",
+            "§3.1.1"
+          ],
+          "diagram": {
+            "title": "Le signal disponible guide le choix",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Cible connue",
+                "detail": "Supervisé : classe ou valeur."
+              },
+              {
+                "label": "Pas de cible",
+                "detail": "Non supervisé : structure ou groupes."
+              },
+              {
+                "label": "Récompense",
+                "detail": "Renforcement : conséquences des actions."
+              }
+            ],
+            "caption": "Demande quel signal d’apprentissage existe avant de choisir la famille."
+          }
+        },
+        {
+          "title": "Suivre le cycle de vie : du besoin à la surveillance",
+          "paragraphs": [
+            "On pose la question métier et les métriques avant de préparer les données. Le modèle apprend à partir des entrées préparées ; on compare les candidats et leurs réglages sur la validation ; on mesure le candidat choisi sur un jeu indépendant. Le déploiement ajoute des risques de compatibilité et le suivi détecte les écarts entre conditions prévues et réelles.",
+            "Un modèle préentraîné évite de repartir de zéro. L’ajustement fin modifie ses paramètres avec des données spécialisées. Le RAG recherche des documents pertinents au moment de la requête et les met dans le contexte ; il ne modifie pas les paramètres. Selon la solution, le test cible aussi le corpus, l’index, le classement des passages et la fidélité aux sources."
+          ],
+          "points": [
+            "Exercice : entraîner un petit modèle sur des exemples étiquetés, comparer deux réglages sur la validation, puis noter sa performance sur des cas restés à part.",
+            "Pour la production, versionner le modèle, ses données ou leurs références et le prétraitement ; suivre les résultats après déploiement.",
+            "Pour de la connaissance qui change souvent, tester si le RAG retrouve correctement les nouvelles versions et écarte les textes obsolètes."
+          ],
+          "example": "Renvoyer le modèle vers la version en vigueur d’une FAQ (RAG) et lui apprendre une manière constante de formater les réponses (ajustement fin) sont deux leviers distincts, qui peuvent être combinés.",
+          "pitfall": "Un RAG peut produire des affirmations non justifiées même s’il retrouve un bon document ; contrôler la récupération et la réponse séparément.",
+          "refs": [
+            "AI-3.1.2",
+            "AI-3.1.4",
+            "§3.1.2 à §3.1.4"
+          ],
+          "diagram": {
+            "title": "Cycle d’un modèle en production",
+            "kind": "cycle",
+            "nodes": [
+              {
+                "label": "Cadrer et préparer",
+                "detail": "Définir cible, données et métriques."
+              },
+              {
+                "label": "Entraîner et ajuster",
+                "detail": "Ajuster les paramètres puis sélectionner sur la validation."
+              },
+              {
+                "label": "Tester puis déployer",
+                "detail": "Évaluer à part avant mise en service."
+              },
+              {
+                "label": "Surveiller",
+                "detail": "Observer les écarts et déclencher, si nécessaire, un nouveau cycle."
+              }
+            ],
+            "caption": "Une nouvelle version du modèle doit fournir de nouvelles preuves."
+          }
+        },
+        {
+          "title": "Préparer et séparer les données",
+          "paragraphs": [
+            "La préparation peut inclure collecte, nettoyage, dédoublonnage, étiquetage, traitement des valeurs manquantes, encodage, mise à l’échelle, sélection ou extraction de caractéristiques et contrôle de représentativité. Le traitement doit rester cohérent entre entraînement, essais et production. Une transformation apprise, par exemple une mise à l’échelle ajustée par moyenne et écart-type, s’ajuste sur l’entraînement avant d’être appliquée aux autres jeux.",
+            "L’entraînement règle les paramètres appris ; la validation sert à comparer des modèles, régler des hyperparamètres et choisir des seuils ; le test indépendant mesure le résultat final hors sélection. Des doublons, des dossiers d’une même personne ou un mélange passé-futur peuvent donner au modèle ou à la sélection des informations qui ne devraient pas exister en usage réel."
+          ],
+          "points": [
+            "Auditer formats, bornes, valeurs manquantes, doublons, répartition des classes et cohérence des étiquettes.",
+            "Stratification, séparation chronologique ou séparation par groupe : choisir selon la production et le risque de fuite.",
+            "Exercice : nettoyer un petit lot, le diviser avant d’ajuster le prétraitement, puis repérer un doublon de dossier entre les jeux."
+          ],
+          "example": "Pour prédire les retours du mois prochain, le jeu de test ne contient que des dossiers postérieurs aux périodes d’entraînement et de validation, sans données arrivées après le moment de prédiction.",
+          "pitfall": "Choisir le « meilleur » modèle en regardant son score sur le jeu de test transforme ce jeu en jeu de validation.",
+          "refs": [
+            "AI-3.2.1",
+            "AI-3.2.3",
+            "§3.2.1 à §3.2.3"
+          ],
+          "diagram": {
+            "title": "Trois jeux, trois usages",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Entraînement",
+                "detail": "Ajuster les paramètres."
+              },
+              {
+                "label": "Validation",
+                "detail": "Choisir le modèle et régler les hyperparamètres."
+              },
+              {
+                "label": "Test indépendant",
+                "detail": "Estimer la performance hors sélection."
+              }
+            ],
+            "caption": "La séparation limite l’optimisme dû à des informations partagées."
+          }
+        },
+        {
+          "title": "Calculer et interpréter les scores de classification",
+          "paragraphs": [
+            "Commence par désigner la classe positive. Vrai positif (VP) : positif réel détecté ; faux positif (FP) : négatif annoncé positif ; faux négatif (FN) : positif manqué ; vrai négatif (VN) : négatif correctement écarté. Lis les libellés de la matrice : certaines conventions inversent lignes et colonnes.",
+            "Le choix du score dépend du risque métier. Un rappel élevé bénéficie à une détection critique ; une précision élevée évite le bruit. Sur une classe rare, l’exactitude globale peut rester forte alors que le modèle ignore la classe qui compte. Un changement de seuil peut améliorer une mesure et dégrader l’autre."
+          ],
+          "points": [
+            "Exactitude = (VP + VN) / (VP + FP + FN + VN), proportion totale correcte.",
+            "Précision = VP / (VP + FP), parmi les cas annoncés positifs.",
+            "Rappel = VP / (VP + FN), parmi les cas réellement positifs.",
+            "F1 = 2 × précision × rappel / (précision + rappel) = 2 × VP / (2 × VP + FP + FN), moyenne harmonique.",
+            "Exercice : comparer deux modèles sur le même lot et refaire les calculs par groupe. Si un dénominateur est nul, expliciter la convention de rapport."
+          ],
+          "example": "Avec VP = 18, FP = 6, FN = 2 et VN = 74 : exactitude = 92 %, précision = 75 %, rappel = 90 %, F1 ≈ 81,8 %. Le modèle manque 2 des 20 positifs, et 6 des 24 alertes sont injustifiées.",
+          "pitfall": "Précision et rappel ont le même numérateur mais pas le même dénominateur : positives annoncées contre positives réelles.",
+          "refs": [
+            "AI-3.3.1",
+            "§3.3.1 à §3.3.3"
+          ],
+          "diagram": {
+            "title": "Lire les quatre cases avant de calculer",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "VP · détecté",
+                "detail": "Réel +, prédit +."
+              },
+              {
+                "label": "FP · fausse alerte",
+                "detail": "Réel −, prédit +."
+              },
+              {
+                "label": "FN · manqué",
+                "detail": "Réel +, prédit −."
+              },
+              {
+                "label": "VN · bien écarté",
+                "detail": "Réel −, prédit −."
+              }
+            ],
+            "caption": "Pour la précision, additionne les prédits positifs ; pour le rappel, additionne les réels positifs."
+          }
+        },
+        {
+          "title": "Réseaux profonds et couverture des activations",
+          "paragraphs": [
+            "Les couches d’entrée reçoivent les caractéristiques ; les couches cachées transforment leurs activations ; la couche de sortie produit par exemple des scores de classes. Un neurone de type perceptron combine des entrées pondérées et un biais, puis applique une activation. Pendant l’entraînement, une fonction de perte mesure l’écart et la rétropropagation permet de calculer comment mettre à jour les poids. En inférence, les poids ne sont normalement pas recalculés.",
+            "Une couverture structurelle examine quelles zones du réseau les essais font travailler. La couverture des neurones observe les sorties qui dépassent un seuil ; la kMNC découpe la plage d’activation de référence en k intervalles et regarde ceux visités ; la couverture des limites (NBC) s’intéresse aux activations au-delà des minimums ou maximums de référence. Ces mesures n’évaluent pas directement la vérité des réponses."
+          ],
+          "points": [
+            "Exercice perceptron : avec entrées 1 et 0, poids 0,7 et −0,2, biais −0,4, la somme pondérée vaut 0,3 ; une activation seuil à 0 renvoie la classe positive.",
+            "Couverture des neurones : quelles unités franchissent le seuil ? kMNC : quelles sous-plages ordinaires ont été explorées ? NBC : les essais sollicitent-ils la zone au-delà des bornes ?",
+            "La couverture complète d’un indicateur interne ne remplace ni les cas métier critiques ni les métriques de performance."
+          ],
+          "example": "Un neurone a une plage de référence 0 à 1. Avec quatre intervalles et des activations 0,12 et 0,65, deux intervalles sur quatre sont visités. Une activation 1,20 relève en plus de la couverture de limite supérieure.",
+          "pitfall": "Une activation inhabituelle ne prouve pas une anomalie : elle indique un comportement à examiner et à rapprocher du résultat fonctionnel.",
+          "refs": [
+            "AI-3.4.1",
+            "AI-3.4.3",
+            "§3.4.1 à §3.4.3"
+          ],
+          "diagram": {
+            "title": "Ce que les essais observent dans le réseau",
+            "kind": "layers",
+            "nodes": [
+              {
+                "label": "Entrée",
+                "detail": "Caractéristiques normalisées ou encodées."
+              },
+              {
+                "label": "Couches cachées",
+                "detail": "Neurones : somme pondérée, biais et activation."
+              },
+              {
+                "label": "Sortie",
+                "detail": "Score, valeur ou classe selon la tâche."
+              },
+              {
+                "label": "Couverture",
+                "detail": "Comparer activations, intervalles et limites à une référence."
+              }
+            ],
+            "caption": "La couverture renseigne sur les activations, pas sur la justesse métier."
+          }
+        }
+      ],
+      "recall": [
+        {
+          "question": "Prédire un montant à partir d’exemples étiquetés : quel type ?",
+          "answer": "De la régression supervisée : la cible est numérique.",
+          "ref": "AI-3.1.1"
+        },
+        {
+          "question": "Que doit contenir l’évaluation avant mise en production ?",
+          "answer": "Le candidat choisi, sa configuration versionnée, des critères définis d’avance et un test indépendant hors sélection.",
+          "ref": "AI-3.1.2"
+        },
+        {
+          "question": "Quel levier change les poids : RAG ou ajustement fin ?",
+          "answer": "L’ajustement fin change les paramètres ; le RAG ajoute au contexte des documents au moment de l’inférence.",
+          "ref": "AI-3.1.4"
+        },
+        {
+          "question": "Sur quel jeu estimer des paramètres de normalisation ?",
+          "answer": "Sur l’entraînement. Appliquer ensuite la transformation obtenue à la validation, au test et à la production.",
+          "ref": "AI-3.2.1"
+        },
+        {
+          "question": "Quel jeu utiliser pour choisir le seuil de classification ?",
+          "answer": "La validation, pas le test indépendant, qui doit évaluer le choix final.",
+          "ref": "AI-3.2.3"
+        },
+        {
+          "question": "VP = 8, FP = 2, FN = 4, VN = 86 : calcule les quatre scores.",
+          "answer": "Exactitude 94 % ; précision 80 % ; rappel ≈ 66,7 % ; F1 ≈ 72,7 % (16/22).",
+          "ref": "AI-3.3.1"
+        },
+        {
+          "question": "À quoi sert la rétropropagation ?",
+          "answer": "À calculer l’effet de la perte sur les paramètres, pour que l’optimiseur puisse les ajuster.",
+          "ref": "AI-3.4.1"
+        },
+        {
+          "question": "Un neurone s’active au-delà de son maximum de référence : quel indicateur le prend en compte ?",
+          "answer": "La couverture des limites (NBC), qui examine les activations hors de la plage de référence.",
+          "ref": "AI-3.4.3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "sections": [
+        {
+          "title": "Modèle figé ou adaptatif : qu’est-ce qui a changé ?",
+          "paragraphs": [
+            "Un système figé ne modifie pas son modèle entre deux mises à jour explicites. Cela facilite le diagnostic et la reproduction, mais la génération et le contexte peuvent quand même introduire de la variabilité.",
+            "Un système adaptatif fait évoluer son comportement avec les données ou le retour du terrain. Il faut relier chaque résultat à l’état du modèle, aux données, au moment et aux conditions d’exécution."
+          ],
+          "points": [
+            "Figé : versionner le modèle et la configuration pour rejouer la comparaison.",
+            "Adaptatif : enregistrer les changements, surveiller les métriques par période et prévoir des limites ou un retour arrière."
+          ],
+          "example": "Un routeur de tickets figé peut rejouer la même version pour examiner un faux classement. S’il apprend des corrections quotidiennes, conserver aussi la date et l’état réellement évalué.",
+          "pitfall": "Figé ne signifie ni infaillible ni forcément déterministe.",
+          "refs": [
+            "AI-4.1.1"
+          ],
+          "diagram": {
+            "title": "Deux modes de mise à jour",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Figé",
+                "detail": "État constant jusqu’à une nouvelle version"
+              },
+              {
+                "label": "Adaptatif",
+                "detail": "État pouvant évoluer en exploitation"
+              }
+            ],
+            "caption": "La reproductibilité dépend aussi des entrées, de la configuration et de l’environnement."
+          }
+        },
+        {
+          "title": "Échantillonnage, résultats variables et oracles",
+          "paragraphs": [
+            "Quand la qualité varie selon les données ou les exécutions, un seul cas ne permet pas de déduire la fiabilité du système. Choisir les populations à couvrir, un effectif pertinent et des seuils avant le test.",
+            "L’oracle indique comment juger l’attendu. Si plusieurs sorties sont valides, une rubrique, une référence experte, un jeu étiqueté ou une relation métamorphique peut remplacer l’égalité exacte."
+          ],
+          "points": [
+            "Rapporter la taille du jeu, le résultat agrégé et les résultats des sous-groupes importants.",
+            "Utiliser un intervalle de confiance si pertinent ; évaluer les cas rares séparément.",
+            "Pour un LLM juge, calibrer sur des cas notés par des humains et surveiller les désaccords."
+          ],
+          "example": "Pour des résumés, noter fidélité, omissions critiques et présence de faits inventés. Comparer plusieurs exécutions à une grille stable, et non à une phrase mot pour mot.",
+          "pitfall": "Une moyenne élevée peut cacher un segment défaillant ; l’accord d’un deuxième modèle n’établit pas à lui seul la vérité.",
+          "refs": [
+            "AI-4.1.2",
+            "AI-4.1.3"
+          ],
+          "diagram": {
+            "title": "Évaluer un comportement variable",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Échantillon",
+                "detail": "Entrées et segments représentatifs"
+              },
+              {
+                "label": "Oracle",
+                "detail": "Règle ou jugement défini avant le test"
+              },
+              {
+                "label": "Répétition",
+                "detail": "Plusieurs observations si nécessaire"
+              },
+              {
+                "label": "Décision",
+                "detail": "Seuils, segments et incertitude"
+              }
+            ],
+            "caption": "On juge des critères observables, pas seulement la ressemblance textuelle."
+          }
+        },
+        {
+          "title": "Tester un système génératif, y compris ses garde-fous",
+          "paragraphs": [
+            "Séparer les capacités du modèle de la qualité du système livré : préparation du contexte, interface, sources, contrôles et restitution. Les contrôles peuvent viser la pertinence, la fidélité aux sources, la cohérence, la résistance aux entrées inattendues et la protection des données.",
+            "Le red teaming est une exploration autorisée des limites d’un système. Définir un périmètre, des critères d’arrêt, des données fictives et des comportements à vérifier ; enregistrer les écarts et ajouter des régressions après correction."
+          ],
+          "points": [
+            "Constituer un jeu de référence qui mêle usages attendus, entrées ambiguës, cas rares et cas limites.",
+            "Mesurer des critères séparés et vérifier les résultats ambigus avec des personnes compétentes.",
+            "Pour une action sensible, vérifier que l’application applique ses protections indépendamment du modèle."
+          ],
+          "example": "Pour un assistant de support fictif, vérifier en préproduction que l’analyse de tickets synthétiques ne divulgue pas de données ou ne déclenche pas d’action non approuvée. Le verdict compare le comportement observé à la règle définie.",
+          "pitfall": "Un échange réussi ne valide pas toute la chaîne ; une promesse du modèle ne remplace pas un contrôle indépendant.",
+          "refs": [
+            "AI-4.2.1",
+            "AI-4.2.2"
+          ],
+          "diagram": {
+            "title": "Encadrer l’exploration",
+            "kind": "cycle",
+            "nodes": [
+              {
+                "label": "Cadrer",
+                "detail": "Autorisation, périmètre et critères d’arrêt"
+              },
+              {
+                "label": "Observer",
+                "detail": "Entrées fictives et effets vérifiés"
+              },
+              {
+                "label": "Qualifier",
+                "detail": "Preuves, gravité et limites connues"
+              },
+              {
+                "label": "Vérifier",
+                "detail": "Correction testée, non-régression conservée"
+              }
+            ],
+            "caption": "Le but est de renforcer les protections dans un environnement autorisé."
+          }
+        },
+        {
+          "title": "Niveaux de test et priorisation par le risque",
+          "paragraphs": [
+            "Le ML ajoute deux niveaux spécifiques : tests des données d’entrée et tests du modèle. Les niveaux classiques restent nécessaires pour vérifier le logiciel qui l’intègre et les échanges entre systèmes.",
+            "Relier les risques du développement, des données et du modèle aux tests les plus directs ; tenir compte de la probabilité et de l’impact, puis réviser les priorités avec les observations."
+          ],
+          "points": [
+            "Composant : prétraitement, logique ou affichage ; intégration des composants : passage des données, formats et appels au modèle.",
+            "Système : flux complet et qualités opérationnelles ; intégration des systèmes : connexions aux systèmes voisins ; acceptation : aptitude à l’usage convenu.",
+            "Un défaut rare à fort impact doit rester visible dans les scénarios, même si son poids dans la moyenne est faible."
+          ],
+          "example": "Pour un triage de tickets, vérifier séparément les étiquettes, la capacité du modèle à retrouver les cas urgents, puis la transmission de cette priorité jusqu’au système de notifications.",
+          "pitfall": "Il ne suffit pas d’obtenir une bonne métrique hors ligne : une conversion d’unité ou un mauvais raccordement peut casser le parcours en production.",
+          "refs": [
+            "AI-4.3.1",
+            "AI-4.3.2"
+          ],
+          "diagram": {
+            "title": "Quel test pour quel risque ?",
+            "kind": "layers",
+            "nodes": [
+              {
+                "label": "Données",
+                "detail": "Représentativité, étiquettes, transformations"
+              },
+              {
+                "label": "Modèle",
+                "detail": "Prédictions, robustesse, qualité par groupe"
+              },
+              {
+                "label": "Système",
+                "detail": "Interface, flux métier, critères d’acceptation"
+              }
+            ],
+            "caption": "Les couches sont complémentaires, pas interchangeables."
+          }
+        }
+      ],
+      "recall": [
+        {
+          "question": "Un système figé donne deux sorties différentes : cela prouve-t-il qu’il a appris ?",
+          "answer": "Non. Le modèle peut être inchangé ; examiner la génération, le contexte et la configuration.",
+          "ref": "AI-4.1.1"
+        },
+        {
+          "question": "Pourquoi ne pas généraliser à partir de cinq bonnes réponses ?",
+          "answer": "Le jeu est trop limité pour caractériser la qualité sur les populations et conditions d’usage.",
+          "ref": "AI-4.1.2"
+        },
+        {
+          "question": "Comment juger un résumé sans référence textuelle unique ?",
+          "answer": "Avec des critères de fidélité et de complétude, des preuves et une revue calibrée.",
+          "ref": "AI-4.1.3"
+        },
+        {
+          "question": "Pourquoi tester le produit au-delà du LLM ?",
+          "answer": "Le contexte, les sources et l’application peuvent introduire des écarts absents du modèle seul.",
+          "ref": "AI-4.2.1"
+        },
+        {
+          "question": "Que définir avant une exploration de limites ?",
+          "answer": "Autorisation, environnement, périmètre, données fictives, critères d’arrêt et effets attendus.",
+          "ref": "AI-4.2.2"
+        },
+        {
+          "question": "Quels niveaux spécialisés s’ajoutent aux niveaux usuels ?",
+          "answer": "Tests des données d’entrée et tests du modèle.",
+          "ref": "AI-4.3.1"
+        },
+        {
+          "question": "Un modèle correct reçoit une donnée dans la mauvaise unité. Quel test prioriser ?",
+          "answer": "Un test d’intégration de la chaîne de données utilisant un cas avec une unité contrôlée.",
+          "ref": "AI-4.3.2"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "sections": [
+        {
+          "title": "Cartographier les risques d’entrée et mesurer les biais",
+          "paragraphs": [
+            "Le jeu peut être techniquement valide tout en étant inadapté à l’usage. Chercher les sources manquantes, déséquilibres, fuites entre partitions, incohérences d’étiquettes et ruptures de pipeline.",
+            "Pour rechercher un biais, identifier les groupes pertinents à l’usage, mesurer leur représentation et comparer les résultats ou les taux d’erreur par groupe lorsque les données et le cadre l’autorisent."
+          ],
+          "points": [
+            "Vérifier les tailles de groupes, la population de comparaison et l’incertitude avant de conclure.",
+            "Vérifier aussi les combinaisons de groupes et les variables substitutives ; retirer une colonne ne supprime pas automatiquement son signal indirect.",
+            "Une analyse d’impact discriminatoire peut alerter sur des écarts de taux, sans établir à elle seule une cause."
+          ],
+          "example": "Un corpus de voix contient surtout des enregistrements pris au calme. Comparer par environnement et par groupe d’usage, puis examiner si l’écart se traduit en erreurs différentes.",
+          "pitfall": "Déséquilibre, biais et effet discriminatoire ne sont pas synonymes : vérifier le contexte et les conséquences.",
+          "refs": [
+            "AI-5.1.1",
+            "AI-5.1.2"
+          ],
+          "diagram": {
+            "title": "Relier signal et contrôle",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Risque",
+                "detail": "Un groupe, une source ou un cas limite absent"
+              },
+              {
+                "label": "Indicateur",
+                "detail": "Taille, distribution et erreurs par segment"
+              },
+              {
+                "label": "Constat",
+                "detail": "Écart, incertitude et conséquence métier"
+              },
+              {
+                "label": "Action",
+                "detail": "Corriger et recontrôler sur un jeu indépendant"
+              }
+            ],
+            "caption": "Les agrégats seuls ne suffisent pas à vérifier l’équité."
+          }
+        },
+        {
+          "title": "Tester la chaîne et la représentativité",
+          "paragraphs": [
+            "Le pipeline collecte, transforme et distribue les données. Tester les transformations seules, puis leurs raccordements et le flux de bout en bout ; vérifier aussi les qualités opérationnelles pertinentes.",
+            "La représentativité exprime la proximité entre le jeu et les usages à évaluer. Partir d’un contexte de référence, inspecter les distributions, relations, valeurs atypiques et cas limites, puis comparer les segments séparément."
+          ],
+          "points": [
+            "Tester parsing, unités, agrégations et formats, ainsi que l’égalité des transformations utilisées pour entraîner et prédire.",
+            "Contrôler l’absence de chevauchement entre partitions : des doublons ou enregistrements apparentés peuvent fausser l’évaluation.",
+            "Inspecter classes rares, périodes, appareils et contextes ; une comparaison statistique complète l’analyse métier."
+          ],
+          "example": "Pour détecter des retours colis, évaluer sur plusieurs périodes et canaux. Un lot énorme composé uniquement de ventes sur application peut manquer le retrait en magasin.",
+          "pitfall": "Un grand échantillon n’est pas automatiquement représentatif ; un jeu stratifié peut améliorer l’observation des cas rares sans reproduire leurs fréquences brutes.",
+          "refs": [
+            "AI-5.1.3",
+            "AI-5.1.4"
+          ],
+          "diagram": {
+            "title": "Une vérification à chaque raccord",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Collecte",
+                "detail": "Sources, doublons et fraîcheur"
+              },
+              {
+                "label": "Transformation",
+                "detail": "Schémas, unités et valeurs"
+              },
+              {
+                "label": "Partitions",
+                "detail": "Séparation et couverture"
+              },
+              {
+                "label": "Service",
+                "detail": "Même interprétation des caractéristiques"
+              }
+            ],
+            "caption": "Rejouer au moins un flux de bout en bout avec des données de référence."
+          }
+        },
+        {
+          "title": "Contraintes sur les jeux et exactitude des étiquettes",
+          "paragraphs": [
+            "Une contrainte traduit une règle vérifiable : type, présence, intervalle, catégories, relation entre attributs, unicité ou agrégat. Les tests doivent couvrir des valeurs valides, invalides et limites.",
+            "Une étiquette n’est pas fiable simplement parce qu’elle existe. Comparer des annotations indépendantes, vérifier un échantillon contre des experts ou une référence et résoudre les divergences au moyen de consignes revues."
+          ],
+          "points": [
+            "Champ : quantité entière ≥ 1. Ligne : date de reprise ≥ date de prêt. Jeu : identifiant unique. Lots : mêmes conventions de codage.",
+            "Tester les bornes, valeurs vides et combinaisons incohérentes, puis définir ce qui est rejeté, signalé ou mis en quarantaine.",
+            "Échantillonner des classes rares et des désaccords ; un taux d’accord élevé n’exclut pas une règle d’annotation erronée."
+          ],
+          "example": "Pour des prêts de matériel, injecter trois enregistrements fictifs : quantité zéro, reprise avant départ, ID déjà présent. Vérifier trois règles distinctes et examiner en parallèle un échantillon d’étiquettes « endommagé ».",
+          "pitfall": "Une validation de schéma ne prouve ni la vérité de l’étiquette ni l’absence de biais.",
+          "refs": [
+            "AI-5.1.5",
+            "AI-5.1.6"
+          ],
+          "diagram": {
+            "title": "Quatre périmètres de contrainte",
+            "kind": "layers",
+            "nodes": [
+              {
+                "label": "Valeur",
+                "detail": "Présence, type, borne"
+              },
+              {
+                "label": "Ligne",
+                "detail": "Relation entre attributs"
+              },
+              {
+                "label": "Jeu",
+                "detail": "Unicité, distributions, seuils"
+              },
+              {
+                "label": "Lots",
+                "detail": "Compatibilité et absence de recouvrement"
+              }
+            ],
+            "caption": "Écrire des contre-exemples pour chaque périmètre."
+          }
+        }
+      ],
+      "recall": [
+        {
+          "question": "Quel test pour une fuite entre entraînement et test ?",
+          "answer": "Détecter doublons et groupes apparentés de part et d’autre de la frontière.",
+          "ref": "AI-5.1.1"
+        },
+        {
+          "question": "Retirer une caractéristique sensible supprime-t-il toujours un biais ?",
+          "answer": "Non, d’autres caractéristiques peuvent transmettre le même signal.",
+          "ref": "AI-5.1.2"
+        },
+        {
+          "question": "Quelle différence entre transformation unitaire et test du pipeline ?",
+          "answer": "L’un valide une fonction ; l’autre vérifie aussi le passage de données entre étapes et le résultat global.",
+          "ref": "AI-5.1.3"
+        },
+        {
+          "question": "Le jeu est volumineux mais ne compte aucun cas hors centre-ville. Pourquoi cela pose problème ?",
+          "answer": "Le contexte opérationnel hors centre-ville n’est pas couvert par le jeu.",
+          "ref": "AI-5.1.4"
+        },
+        {
+          "question": "Testez la règle quantité ≥ 1 et date de fin ≥ date de début.",
+          "answer": "Essayer 0 et 1 pour la borne puis une date de fin la veille et le même jour pour la relation.",
+          "ref": "AI-5.1.5"
+        },
+        {
+          "question": "Deux annotateurs appliquent une instruction ambiguë avec 95 % d’accord. Peut-on certifier les étiquettes ?",
+          "answer": "Non. Contrôler la vérité métier indépendamment de l’accord entre annotateurs.",
+          "ref": "AI-5.1.6"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "sections": [
+        {
+          "title": "Revue du modèle et test de performance fonctionnelle",
+          "paragraphs": [
+            "Associer chaque risque à une preuve : un score insuffisant à un test quantitatif, un périmètre d’emploi inconnu à une revue de la documentation, et une confusion entre versions à une traçabilité vérifiable.",
+            "La documentation du modèle facilite la revue : usages prévus et exclus, données, versions, méthode d’évaluation, résultats et limites. Vérifier ce qui est annoncé contre des mesures et des cas observables."
+          ],
+          "points": [
+            "Pour une classification : définir classes positives, seuil de décision, matrice de confusion et métriques adaptées aux conséquences des erreurs.",
+            "Pour une régression : choisir une mesure d’erreur compatible avec les unités et les risques ; rapporter résultats par sous-groupe et conditions d’évaluation.",
+            "Comparer sur un jeu indépendant, figer le protocole et vérifier le seuil de réussite fixé avant l’exécution."
+          ],
+          "example": "Pour signaler les colis perdus, un rappel élevé réduit les pertes manquées, mais la précision indique la charge des alertes inutiles. Le seuil retenu dépend des coûts métier.",
+          "pitfall": "La performance fonctionnelle mesure la qualité des prédictions ; elle ne mesure ni latence ni débit.",
+          "refs": [
+            "AI-6.1.1",
+            "AI-6.1.2",
+            "AI-6.1.3"
+          ],
+          "diagram": {
+            "title": "Chaîne de preuve",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Risque",
+                "detail": "Conséquence métier ou qualité insuffisante"
+              },
+              {
+                "label": "Documentation",
+                "detail": "Prétention, données et limites déclarées"
+              },
+              {
+                "label": "Évaluation",
+                "detail": "Jeu indépendant et métriques adaptées"
+              },
+              {
+                "label": "Décision",
+                "detail": "Seuil, segments et limites restantes"
+              }
+            ],
+            "caption": "La documentation est un point de départ, pas une preuve suffisante."
+          }
+        },
+        {
+          "title": "Robustesse, tests adverses et propriétés métamorphiques",
+          "paragraphs": [
+            "Les tests adverses évaluent si des entrées intentionnellement choisies peuvent fragiliser les prédictions. Ils se distinguent des tests de variabilité naturelle, mais se jugent au regard du même usage prévu et de l’impact des écarts.",
+            "Les tests métamorphiques utilisent une relation attendue entre sorties quand on transforme l’entrée selon une propriété métier. Ils sont utiles lorsqu’une sortie exacte est difficile à déterminer."
+          ],
+          "points": [
+            "Pour la robustesse, utiliser un environnement autorisé, des jeux isolés et des seuils définis ; documenter les limites observées sans déborder du périmètre.",
+            "Pour une relation métamorphique : définir la propriété, sélectionner un cas source, créer un cas dérivé, exécuter les deux et contrôler la relation.",
+            "La propriété peut être une invariance ou une évolution attendue. Justifier la transformation et préciser sa plage valide."
+          ],
+          "example": "Un service prédit le temps de préparation d’une commande à partir de la liste de ses articles. Permuter cette liste ne change pas la commande ; la prédiction doit rester identique ou dans une tolérance documentée.",
+          "pitfall": "Une relation non justifiée peut faire échouer un comportement valide. Une relation vérifiée n’établit pas l’exactitude des deux sorties absolues.",
+          "refs": [
+            "AI-6.1.4",
+            "AI-6.1.5"
+          ],
+          "diagram": {
+            "title": "Construire le cas dérivé",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Source",
+                "detail": "Commande A suivie de B"
+              },
+              {
+                "label": "Transformation",
+                "detail": "Permuter : B puis A"
+              },
+              {
+                "label": "Prédictions",
+                "detail": "Mesurer le résultat des deux entrées"
+              },
+              {
+                "label": "Relation",
+                "detail": "Comparer selon la tolérance métier"
+              }
+            ],
+            "caption": "On vérifie un lien entre résultats même sans oracle exact."
+          }
+        },
+        {
+          "title": "Dérive et diagnostic de l’ajustement",
+          "paragraphs": [
+            "Une dérive correspond à une évolution entre référence et usage actuel. Elle peut concerner la distribution des entrées ou la relation entre les entrées et les résultats métier ; distinguer un changement statistique d’une baisse de qualité prouvée.",
+            "Sans labels à jour, les distributions en entrée et en sortie donnent des signaux indirects ; avec des labels récents, mesurer aussi l’évolution de la performance fonctionnelle."
+          ],
+          "points": [
+            "Surajustement : bons résultats sur entraînement, nettement moins bons sur des données indépendantes comparables.",
+            "Sous-ajustement : performances faibles sur entraînement et données indépendantes ; vérifier capacité du modèle, caractéristiques et optimisation.",
+            "Après une alerte, vérifier la saisonnalité et les changements de collecte, puis décider d’un suivi, d’une correction ou d’une réévaluation."
+          ],
+          "example": "Un classificateur entraîné sur des photos nettes affiche 98 % sur entraînement et 71 % sur un lot indépendant similaire : examiner surajustement et fuite. Si son trafic évolue ensuite vers des images de nuit, vérifier séparément la dérive du contexte.",
+          "pitfall": "Une dérive détectée ne prouve pas une dégradation fonctionnelle ; un écart entraînement/test peut aussi signaler des jeux non comparables.",
+          "refs": [
+            "AI-6.1.7",
+            "AI-6.1.8"
+          ],
+          "diagram": {
+            "title": "Lire entraînement et évaluation",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Surajusté",
+                "detail": "Entraînement fort, généralisation faible"
+              },
+              {
+                "label": "Sous-ajusté",
+                "detail": "Les deux jeux donnent des résultats faibles"
+              },
+              {
+                "label": "Bien ajusté",
+                "detail": "Résultats stables et conformes aux seuils"
+              }
+            ],
+            "caption": "Toujours contrôler la comparabilité des jeux et l’absence de fuite."
+          }
+        },
+        {
+          "title": "Test A/B ou test dos-à-dos ?",
+          "paragraphs": [
+            "En A/B, deux variantes sont attribuées à des groupes comparables ; les utilisateurs n’ont normalement qu’une variante attribuée. Mesurer un indicateur défini à l’avance et tenir compte de l’incertitude avant de conclure.",
+            "Le test dos-à-dos envoie les mêmes entrées à deux versions ou implémentations et examine les divergences. Définir une référence acceptable ou prévoir une adjudication indépendante."
+          ],
+          "points": [
+            "A/B : choix de la métrique, répartition adaptée, durée et conditions d’arrêt avant mesure ; éviter les biais de population.",
+            "Dos-à-dos : mêmes entrées, mêmes règles de comparaison, tolérances explicites et investigation des écarts.",
+            "L’accord des deux modèles ne prouve pas que le verdict commun est correct."
+          ],
+          "example": "Comparer deux classeurs sur un jeu identique de 1 000 tickets isole des divergences dos-à-dos. Pour comparer l’effet sur le délai de résolution, mesurer un A/B sur des groupes comparables dans un déploiement approuvé.",
+          "pitfall": "Deux variantes exposées aux mêmes entrées ne constituent pas automatiquement un A/B.",
+          "refs": [
+            "AI-6.1.9",
+            "AI-6.1.10"
+          ],
+          "diagram": {
+            "title": "Deux formes de comparaison",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "A/B",
+                "detail": "Groupes comparables, effet observé"
+              },
+              {
+                "label": "Dos-à-dos",
+                "detail": "Même entrée, sorties comparées"
+              }
+            ],
+            "caption": "Choisir selon la question : impact réel ou divergence de comportement ?"
+          }
+        }
+      ],
+      "recall": [
+        {
+          "question": "Quel test pour un défaut de généralisation lié à une hypothèse non documentée ?",
+          "answer": "Revue des usages déclarés, puis évaluation sur la population ou le contexte concerné.",
+          "ref": "AI-6.1.1"
+        },
+        {
+          "question": "Une fiche modèle suffit-elle à valider un score annoncé ?",
+          "answer": "Non : vérifier la méthode, les données et le score avec des résultats traçables.",
+          "ref": "AI-6.1.2"
+        },
+        {
+          "question": "Que mesurer si rater un cas positif coûte le plus cher ?",
+          "answer": "Le rappel est particulièrement pertinent, mais il faut aussi surveiller l’impact des faux positifs.",
+          "ref": "AI-6.1.3"
+        },
+        {
+          "question": "Quel but poursuit un test adverse autorisé ?",
+          "answer": "Évaluer les limites de robustesse et leur impact sous des conditions ciblées et contrôlées.",
+          "ref": "AI-6.1.4"
+        },
+        {
+          "question": "Quel cas dérivé convient pour une prédiction censée ignorer l’ordre des articles ?",
+          "answer": "Réordonner les mêmes articles, puis vérifier l’invariance des résultats dans la tolérance admise.",
+          "ref": "AI-6.1.5"
+        },
+        {
+          "question": "Les données de production évoluent et les labels sont en retard. Que peut-on vérifier ?",
+          "answer": "Les distributions constituent un signal ; la baisse de qualité doit être confirmée sur des résultats métier de référence.",
+          "ref": "AI-6.1.7"
+        },
+        {
+          "question": "Une performance est basse à la fois sur entraînement et sur test. Hypothèse prioritaire ?",
+          "answer": "Le sous-ajustement, à vérifier avec la qualité des jeux et la méthode d’entraînement.",
+          "ref": "AI-6.1.8"
+        },
+        {
+          "question": "Comment comparer l’effet métier de deux versions auprès de groupes équivalents ?",
+          "answer": "Lancer un A/B avec répartition et indicateur définis à l’avance.",
+          "ref": "AI-6.1.9"
+        },
+        {
+          "question": "Deux modèles donnent-ils pour les mêmes entrées les mêmes prédictions ? Quel test employer ?",
+          "answer": "Un test dos-à-dos, avec seuil de différence et analyse des écarts.",
+          "ref": "AI-6.1.10"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "sections": [
+        {
+          "title": "Relier risques du développement et contrôles",
+          "paragraphs": [
+            "Le développement d’un système ML comporte des choix d’algorithme, de framework, de paramètres et de méthode d’évaluation. Vérifier la pertinence de ces choix vis-à-vis du contexte, plutôt que de valider seulement un résultat favorable.",
+            "Les défauts peuvent provenir du code de préparation ou d’entraînement, d’une dépendance, d’une méthode d’évaluation biaisée, ou d’une différence entre entraînement et service. Relier chaque constat à un contrôle ou une mesure distincte."
+          ],
+          "points": [
+            "Revoir la définition du besoin, les données admises, les métriques et le découpage des jeux avant expérimentation.",
+            "Versionner code, données, configuration et dépendances ; vérifier transformations, interfaces et reproductibilité dans la mesure du possible.",
+            "Comparer algorithmes et réglages avec un protocole commun, puis réserver un jeu indépendant pour l’évaluation finale."
+          ],
+          "example": "Une équipe utilise un découpage aléatoire sur des mesures horaires pour prévoir la semaine suivante. Un découpage chronologique et la vérification des variables disponibles à l’instant de prédiction réduisent le risque de fuite temporelle.",
+          "pitfall": "Chercher le meilleur score sur le jeu final en fait un jeu de réglage, même si on le nomme « test ».",
+          "refs": [
+            "AI-7.1.1"
+          ],
+          "diagram": {
+            "title": "Maîtriser les risques du développement",
+            "kind": "flow",
+            "nodes": [
+              {
+                "label": "Choix",
+                "detail": "Problème, algorithme et mesure"
+              },
+              {
+                "label": "Contrôle",
+                "detail": "Code, dépendances et transformations"
+              },
+              {
+                "label": "Évaluation",
+                "detail": "Protocole indépendant et reproductible"
+              },
+              {
+                "label": "Trace",
+                "detail": "Versions et preuves pour diagnostic"
+              }
+            ],
+            "caption": "Une mesure hors protocole comparable ne justifie pas un choix de modèle."
+          }
+        },
+        {
+          "title": "Déploiement : du test d’installation à l’exposition contrôlée",
+          "paragraphs": [
+            "Déployer implique de vérifier que la prédiction et le service restent conformes dans l’environnement cible, y compris après conversion du modèle ou changement de matériel.",
+            "Un canari expose la nouvelle version à une faible part du trafic réel et permet une extension graduelle. En mode fantôme, la nouvelle version traite un trafic copié sans que ses décisions affectent les utilisateurs."
+          ],
+          "points": [
+            "Installation : vérifier installation, configuration, désinstallation et dépendances sur les cibles prises en charge. Restauration : vérifier avant le déploiement le retour à l’état stable du modèle ou de toute la chaîne.",
+            "Canari : définir métriques, seuils, durée et retour arrière avant d’exposer une fraction du trafic.",
+            "Fantôme : comparer sorties et métriques sans appliquer les décisions du candidat ; vérifier que la duplication respecte les contraintes de données.",
+            "Conversion : contrôler qualité et écarts numériques avant/après ; multi-appareils : tester cibles réellement supportées ; API : vérifier contrat, erreurs et qualités de service attendues."
+          ],
+          "example": "Un modèle de lecture d’étiquettes passe sur mobile dans un format converti. Comparer les prédictions sur un lot connu, vérifier le comportement sur plusieurs appareils et respecter le contrat d’appel.",
+          "pitfall": "Le mode fantôme n’évalue pas l’effet utilisateur des nouvelles décisions ; la conversion ne se valide pas par le seul démarrage de l’application.",
+          "refs": [
+            "AI-7.1.2"
+          ],
+          "diagram": {
+            "title": "La version candidate agit-elle ?",
+            "kind": "compare",
+            "nodes": [
+              {
+                "label": "Canari",
+                "detail": "Décisions réelles sur un trafic réduit"
+              },
+              {
+                "label": "Fantôme",
+                "detail": "Travail en parallèle sans décision visible"
+              },
+              {
+                "label": "Conversion ou API",
+                "detail": "Vérification technique de parité ou de contrat"
+              }
+            ],
+            "caption": "Associer le type de déploiement au risque que l’on veut observer."
+          }
+        }
+      ],
+      "recall": [
+        {
+          "question": "Quel contrôle pour vérifier une prévision qui utilise seulement le passé disponible au moment réel ?",
+          "answer": "Partition chronologique et revue des caractéristiques afin d’exclure celles qui utilisent des informations futures.",
+          "ref": "AI-7.1.1"
+        },
+        {
+          "question": "Le candidat traite les mêmes requêtes sans que ses prédictions soient utilisées. Quel mode ?",
+          "answer": "Mode fantôme. Un canari appliquerait réellement certaines décisions du candidat.",
+          "ref": "AI-7.1.2"
+        },
+        {
+          "question": "Comment vérifier une conversion de format avant déploiement ?",
+          "answer": "Comparer prédictions et métriques sur des données représentatives, avec des tolérances explicites.",
+          "ref": "AI-7.1.2"
+        }
+      ]
+    }
+  ]
+}

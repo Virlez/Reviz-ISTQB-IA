@@ -11,6 +11,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -22,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -216,13 +218,17 @@ private fun LibraryScreen(
             }
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface, windowInsets = WindowInsets(0)) {
                 NavigationBarItem(selected = page == LibraryPage.Home, onClick = { page = LibraryPage.Home },
-                    icon = { NavIcon("⌂") }, label = { Text("Accueil") })
+                    modifier = Modifier.testTag("nav-item-home"),
+                    icon = { NavIcon(R.drawable.nav_home, "nav-icon-home") }, label = { Text("Accueil") })
                 NavigationBarItem(selected = page == LibraryPage.Chapters || page == LibraryPage.Chapter,
-                    onClick = { page = LibraryPage.Chapters }, icon = { NavIcon("▤") }, label = { Text("Fiches") })
+                    onClick = { page = LibraryPage.Chapters }, modifier = Modifier.testTag("nav-item-cards"),
+                    icon = { NavIcon(R.drawable.nav_cards, "nav-icon-cards") }, label = { Text("Fiches") })
                 NavigationBarItem(selected = false, onClick = { openQuiz(0) },
-                    icon = { NavIcon("ϟ") }, label = { Text("Quiz") })
+                    modifier = Modifier.testTag("nav-item-quiz"),
+                    icon = { NavIcon(R.drawable.nav_quiz, "nav-icon-quiz") }, label = { Text("Quiz") })
                 NavigationBarItem(selected = false, onClick = openExam,
-                    icon = { NavIcon("◴") }, label = { Text("Examen") })
+                    modifier = Modifier.testTag("nav-item-exam"),
+                    icon = { NavIcon(R.drawable.nav_exam, "nav-icon-exam") }, label = { Text("Examen") })
             }
         }
     }
@@ -241,8 +247,8 @@ private fun CertificationSelector(certification: Certification, select: (Certifi
 }
 
 @Composable
-private fun NavIcon(glyph: String) {
-    Text(glyph, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.titleMedium)
+private fun NavIcon(@DrawableRes drawable: Int, tag: String) {
+    Icon(painterResource(drawable), contentDescription = null, modifier = Modifier.size(24.dp).testTag(tag))
 }
 
 @Composable
@@ -267,10 +273,10 @@ private fun HomeScreen(
         }
     }
     val count = shelf.bank.chapters.sumOf { it.cards.size }
-    ModeCard("Fiches de révision", "$count fiches express et ${shelf.bank.chapters.size} synthèses", showChapters)
-    ModeCard("Quiz d’entraînement", "${shelf.bank.questions.size} questions avec corrigés", quiz)
+    ModeCard("Fiches de révision", "${shelf.bank.chapters.size} chapitres détaillés et $count fiches express", open = showChapters)
+    ModeCard("Quiz d’entraînement", "${shelf.bank.questions.size} questions avec corrigés", open = quiz)
     val rules = requireNotNull(shelf.bank.exam)
-    ModeCard("Examen blanc", "${rules.count} questions · ${rules.minutes} min · Seuil ${rules.passing}/${rules.total}", exam)
+    ModeCard("Examen blanc", "${rules.count} questions · ${rules.minutes} min · Seuil ${rules.passing}/${rules.total}", open = exam)
     if (certification == Certification.GenAi) {
         LibraryCard {
             Text("Ressources officielles", style = MaterialTheme.typography.titleLarge)
@@ -305,7 +311,8 @@ private fun ChaptersScreen(shelf: StudyShelf, query: String, search: (String) ->
     val matches = remember(shelf, query) { shelf.findChapters(query) }
     if (matches.isEmpty()) Text("Aucune fiche ne correspond à cette recherche.")
     matches.forEach { chapter ->
-        ModeCard(chapter.title, "Chapitre ${chapter.id}${if (chapter.id in shelf.read) " · Lu" else ""}\n${chapter.description}") {
+        ModeCard(chapter.title, "Chapitre ${chapter.id}${if (chapter.id in shelf.read) " · Lu" else ""}\n${chapter.description}",
+            modifier = Modifier.testTag("study-chapter-${chapter.id}")) {
             open(chapter.id)
         }
     }
@@ -317,6 +324,7 @@ private fun ChapterScreen(chapter: QuizChapter, certification: Certification, re
     Text("Chapitre ${chapter.id} · Syllabus v${certification.version}", color = MaterialTheme.colorScheme.primary)
     Title(chapter.title)
     Text(chapter.introduction)
+    chapter.guide?.let { ChapterStudyGuide(it) }
     Text("Fiches express", style = MaterialTheme.typography.titleLarge)
     chapter.cards.forEachIndexed { index, card -> key(card.section, card.title) { ExpressCard(card, index == 0) } }
     Text("Synthèse du chapitre", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
@@ -400,8 +408,8 @@ private fun MetricRow(label: String, value: String) {
 }
 
 @Composable
-private fun ModeCard(title: String, subtitle: String, open: () -> Unit) {
-    ElevatedCard(onClick = open, modifier = Modifier.fillMaxWidth()) {
+private fun ModeCard(title: String, subtitle: String, modifier: Modifier = Modifier, open: () -> Unit) {
+    ElevatedCard(onClick = open, modifier = modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant)

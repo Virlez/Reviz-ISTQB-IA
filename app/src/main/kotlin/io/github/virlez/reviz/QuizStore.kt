@@ -15,14 +15,20 @@ internal data class StudyShelf(
     val practice: QuizSession?,
     val exam: QuizSession?
 ) {
-    fun findChapters(query: String): List<QuizChapter> {
-        val words = fold(query.trim()).split(Regex("\\s+")).filter { it.isNotEmpty() }
-        return bank.chapters.filter { chapter ->
+    private val searchableChapters by lazy {
+        bank.chapters.associate { chapter ->
             val content = listOf(chapter.title, chapter.description, chapter.introduction, chapter.takeaway) +
                 chapter.topics.flatMap { listOf(it.section, it.title) + it.paragraphs } +
-                chapter.cards.flatMap { listOf(it.section, it.title, it.example, it.pitfall) + it.points }
-            val searchable = fold(content.joinToString(" "))
-            words.all { it in searchable }
+                chapter.cards.flatMap { listOf(it.section, it.title, it.example, it.pitfall) + it.points } +
+                chapter.guide?.searchableText().orEmpty()
+            chapter.id to fold(content.joinToString(" "))
+        }
+    }
+
+    fun findChapters(query: String): List<QuizChapter> {
+        val words = fold(query.trim()).split(Regex("\\s+")).filter { it.isNotEmpty() }
+        return if (words.isEmpty()) bank.chapters else bank.chapters.filter { chapter ->
+            words.all { it in searchableChapters.getValue(chapter.id) }
         }
     }
 
@@ -34,12 +40,14 @@ internal class QuizStore(context: Context, private val certification: Certificat
     private val context = context.applicationContext
 
     fun load(mode: QuizMode = QuizMode.Practice): Pair<QuizBank, QuizSession?> {
-        val shelf = shelf()
+        val shelf = shelf(includeGuide = false)
         return shelf.bank to if (mode == QuizMode.Practice) shelf.practice else shelf.exam
     }
 
-    fun shelf(now: Long = System.currentTimeMillis()): StudyShelf = StudyDatabase(context, certification).use { database ->
+    fun shelf(now: Long = System.currentTimeMillis(), includeGuide: Boolean = true): StudyShelf =
+        StudyDatabase(context, certification).use { database ->
         val content = JSONObject(database.content())
+        val guides = if (includeGuide) database.guide() else emptyMap()
         val chapters = content.getJSONArray("chapters").items { getJSONObject(it) }.map { chapter ->
             QuizChapter(
                 chapter.getInt("id"), chapter.getString("short"), chapter.getString("title"), chapter.getString("description"),
@@ -50,7 +58,8 @@ internal class QuizStore(context: Context, private val certification: Certificat
                 chapter.getJSONArray("revisionCards").items { getJSONObject(it) }.map {
                     StudyCard(it.getString("section"), it.getString("title"), it.getJSONArray("points").items { getString(it) },
                         it.getString("example"), it.optString("pitfall"), it.optString("visual"))
-                }
+                },
+                guide = guides[chapter.getInt("id")]
             )
         }
         val questions = content.getJSONArray("questions").items { getJSONObject(it) }.map {

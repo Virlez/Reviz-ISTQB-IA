@@ -7,10 +7,11 @@ internal enum class Certification(
     val homeTitle: String,
     val databaseName: String,
     val databaseVersion: Int,
-    val seedFile: String
+    val seedFile: String,
+    val guideFile: String
 ) {
-    Ai("ct-ai", "CT-AI", "2.0", "Révise l’ISTQB® Test d’IA.", "reviz.db", 7, "study-content.json"),
-    GenAi("ct-genai", "CT-GenAI", "1.1", "Révise l’ISTQB® Tester avec l’IA générative.", "reviz-ct-genai.db", 8, "study-content-genai.json");
+    Ai("ct-ai", "CT-AI", "2.0", "Révise l’ISTQB® Test d’IA.", "reviz.db", 8, "study-content.json", "study-guide-ai-v2.json"),
+    GenAi("ct-genai", "CT-GenAI", "1.1", "Révise l’ISTQB® Tester avec l’IA générative.", "reviz-ct-genai.db", 9, "study-content-genai.json", "study-guide-genai-v1-1.json");
 
     val title get() = "$label v$version"
 
