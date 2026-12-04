@@ -18,7 +18,7 @@ internal fun clockText(seconds: Long): String = String.format(Locale.ROOT, "%d:%
 @Composable
 internal fun ExamSetup(
     rules: ExamRules, session: QuizSession?, busy: Boolean, resume: () -> Unit,
-    fixedQuestionBank: Boolean, start: (Int) -> Unit
+    questionBankSize: Int?, start: (Int) -> Unit
 ) {
     var extended by rememberSaveable { mutableStateOf(false) }
     val minutes = if (extended) rules.extendedMinutes else rules.minutes
@@ -37,7 +37,9 @@ internal fun ExamSetup(
         }
         Text("Conditions de la simulation", style = MaterialTheme.typography.headlineSmall)
         Text("Le corrigé s’affiche à la remise de l’examen.")
-        if (fixedQuestionBank) Text("La banque contient 40 questions originales : leur ordre varie, pas leur sélection.")
+        if (questionBankSize != null) {
+            Text("Tirage de ${rules.count} questions parmi $questionBankSize selon les quotas par objectif.")
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Questions" to rules.count.toString(), "Durée" to "$minutes min", "Seuil" to "${rules.passing}/${rules.total}").forEach { (label, value) ->
                 ElevatedCard(Modifier.weight(1f)) {

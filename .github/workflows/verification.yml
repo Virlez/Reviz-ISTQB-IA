@@ -11,6 +11,9 @@ jobs:
   android:
     name: Lint, SQLite et mutations Kotlin
     runs-on: ubuntu-latest
+    env:
+      # Le job groupe lint, Robolectric et D8 dans le même build.
+      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx2g -Dorg.gradle.workers.max=2"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

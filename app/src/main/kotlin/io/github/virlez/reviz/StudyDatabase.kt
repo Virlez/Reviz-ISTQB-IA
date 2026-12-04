@@ -15,7 +15,7 @@ class StudyDatabase @JvmOverloads internal constructor(
     context: Context,
     private val certification: Certification = Certification.Ai
 ) :
-    SQLiteOpenHelper(context, certification.databaseName, null, DATABASE_VERSION) {
+    SQLiteOpenHelper(context, certification.databaseName, null, certification.databaseVersion) {
     private val appContext = context.applicationContext
 
     override fun onConfigure(database: SQLiteDatabase) {
@@ -33,7 +33,7 @@ class StudyDatabase @JvmOverloads internal constructor(
     }
 
     override fun onUpgrade(database: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        if (oldVersion >= 1 && oldVersion < newVersion && newVersion == DATABASE_VERSION) {
+        if (oldVersion >= 1 && oldVersion < newVersion && newVersion == certification.databaseVersion) {
             installStudyContent(database)
             return
         }
@@ -136,7 +136,6 @@ class StudyDatabase @JvmOverloads internal constructor(
 
     private companion object {
         const val TAG = "RevizDatabase"
-        const val DATABASE_VERSION = 7
 
         fun writeContentRow(database: SQLiteDatabase, table: String, row: ContentValues) {
             if (database.update(table, row, "id = ?", arrayOf(row.getAsString("id"))) == 0) {

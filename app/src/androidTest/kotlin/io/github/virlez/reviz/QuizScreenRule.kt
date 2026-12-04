@@ -2,11 +2,11 @@ package io.github.virlez.reviz
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -30,8 +30,9 @@ class QuizScreenRule private constructor(private val compose: ComposeTestRule) :
 
     fun awaitSelected(answer: Int) {
         val tag = hasTestTag("quiz-answer-$answer")
-        compose.waitUntilAtLeastOneExists(tag and isOn(), timeoutMillis = 25_000)
-        compose.onNode(tag).assertIsOn()
+        val chosen = tag and (isOn() or isSelected())
+        compose.waitUntilAtLeastOneExists(chosen, timeoutMillis = 25_000)
+        compose.onNode(chosen).assertExists()
     }
 
     fun expect(text: String) {

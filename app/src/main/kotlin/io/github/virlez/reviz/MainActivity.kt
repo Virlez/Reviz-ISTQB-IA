@@ -282,6 +282,13 @@ private fun HomeScreen(
             TextButton(onClick = { official("https://istqb.org/?download_id=6301&sdm_process_download=1") }) {
                 Text("Corrigé A officiel (EN)")
             }
+            Text("Sujet d’entraînement distinct de l’ASTQB et AT*SQA", style = MaterialTheme.typography.titleSmall)
+            TextButton(onClick = { official("https://astqb.org/assets/documents/ASTQB-GenAI_Sample-Questions.pdf") }) {
+                Text("Sujet ASTQB/AT*SQA (EN)")
+            }
+            TextButton(onClick = { official("https://astqb.org/assets/documents/ASTQB-GenAI_Sample-Answers.pdf") }) {
+                Text("Corrigé ASTQB/AT*SQA (EN)")
+            }
         }
     } else {
         TextButton(onClick = { official(shelf.officialUrl) }) { Text("Ressources officielles ISTQB®") }

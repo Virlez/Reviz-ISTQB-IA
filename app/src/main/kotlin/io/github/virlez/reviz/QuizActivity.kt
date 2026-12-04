@@ -212,7 +212,8 @@ private fun QuizScreen(
                     val resume = { page = if (current?.finished == true) QuizPage.Result else QuizPage.Question }
                     if (mode == QuizMode.Exam) {
                         val rules = requireNotNull(bank.exam)
-                        ExamSetup(rules, current, busy, resume, bank.questions.count { !it.practiceOnly } == rules.count) { minutes ->
+                        val poolSize = if (rules.objectives.isNotEmpty()) bank.questions.count { !it.practiceOnly } else null
+                        ExamSetup(rules, current, busy, resume, poolSize) { minutes ->
                             start(rules.draw(bank, minutes, System.currentTimeMillis()), minutes)
                         }
                     } else QuizSetup(bank, certification, initialChapter, current, busy, { start(it) }, resume)

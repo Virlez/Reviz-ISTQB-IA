@@ -118,8 +118,10 @@ public class RevisionJourneyTest {
         screen.scrollAndExpect("Syllabus officiel v1.1 (FR)", false);
         screen.scrollAndExpect("Sujet A officiel (EN)", false);
         screen.scrollAndExpect("Corrigé A officiel (EN)", false);
+        screen.scrollAndExpect("Sujet ASTQB/AT*SQA (EN)", false);
+        screen.scrollAndExpect("Corrigé ASTQB/AT*SQA (EN)", false);
         screen.click("Quiz");
-        screen.click("Démarrer le quiz");
+        screen.scrollAndClick("Démarrer le quiz");
         screen.select(0);
         screen.awaitSelected(0);
         device.pressBack();
@@ -128,7 +130,8 @@ public class RevisionJourneyTest {
         screen.click("Examen");
         screen.expect("30/46");
         screen.expect("60 min");
-        screen.click("Démarrer l’examen");
+        screen.scrollAndExpect("Tirage de 40 questions parmi 80 selon les quotas par objectif.", false);
+        screen.scrollAndClick("Démarrer l’examen");
         screen.expect("Question 1 sur 40");
         device.pressBack();
         device.pressBack();

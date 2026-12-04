@@ -25,6 +25,7 @@ class GenAiCertificationTest {
         val shelf = QuizStore(context, Certification.GenAi).shelf()
         val bank = shelf.bank
         assertEquals((1..5).toList(), bank.chapters.map { it.id })
+        assertEquals(80, bank.questions.size)
         assertEquals(37, bank.questions.map { it.objective }.distinct().size)
         assertEquals(bank.questions.size, bank.byId.size)
         assertEquals(setOf("K1", "K2", "K3"), bank.questions.map { it.level }.toSet())
@@ -39,20 +40,51 @@ class GenAiCertificationTest {
         assertEquals(75, rules.extendedMinutes)
         assertEquals(30, rules.passing)
         assertEquals(46, rules.total)
-        repeat(5) { seed ->
+        assertEquals(rules.objectives.mapValues { (_, count) -> 2 * count },
+            bank.questions.groupingBy { it.objective }.eachCount())
+        val selections = mutableSetOf<Set<Int>>()
+        repeat(30) { seed ->
             val exam = rules.draw(bank, 75, 1_000L, Random(seed))
             val questions = exam.entries.map { bank.byId.getValue(it.id) }
-            assertEquals(40, questions.map { it.id }.distinct().size)
+            val selectedIds = questions.map { it.id }.toSet()
+            assertEquals(40, selectedIds.size)
+            selections += selectedIds
             assertEquals(mapOf(1 to 7, 2 to 11, 3 to 10, 4 to 5, 5 to 7), questions.groupingBy { it.chapter }.eachCount())
             assertEquals(mapOf("K1" to 8, "K2" to 26, "K3" to 6), questions.groupingBy { it.level }.eachCount())
             assertEquals(setOf("GenAI-1.1.2", "GenAI-2.1.1", "GenAI-3.2.2"),
                 questions.groupingBy { it.objective }.eachCount().filterValues { it == 2 }.keys)
             assertEquals(46, exam.score(bank).total)
-            assertEquals(4_501_000L, exam.deadline)
+            assertEquals(4_501_000L, requireNotNull(exam.deadline))
         }
+        assertTrue("La sélection doit varier entre deux examens", selections.size > 1)
+        assertEquals(bank.byId.keys, selections.flatten().toSet())
         val syllabus = requireNotNull(syllabusIntent(shelf.officialUrl))
         assertEquals(Intent.ACTION_VIEW, syllabus.action)
         assertEquals("cftl.fr", syllabus.data?.host)
+    }
+
+    @Test fun upgradesTheFirstGenAiBankWithoutResettingAnExistingSession() {
+        val store = QuizStore(context, Certification.GenAi)
+        val oldQuestionId = 1_011_101
+        val before = store.shelf().bank
+        val question = before.byId.getValue(oldQuestionId)
+        val session = QuizSession.create(listOf(question), Random(0)).toggle(question, question.correct.first())
+        assertTrue(store.setRead(question.chapter, true))
+        assertTrue(store.save(before, session))
+
+        StudyDatabase(context, Certification.GenAi).use { database ->
+            assertEquals(40, database.writableDatabase.delete("questions", "id >= ?", arrayOf("2000000")))
+            database.writableDatabase.version = 7
+        }
+
+        val reopened = QuizStore(context, Certification.GenAi).shelf()
+        assertEquals(80, reopened.bank.questions.size)
+        assertEquals(setOf(question.chapter), reopened.read)
+        assertEquals(session, reopened.practice)
+        assertEquals(question, reopened.bank.byId[oldQuestionId])
+        StudyDatabase(context, Certification.GenAi).use { database ->
+            assertEquals(8, database.readableDatabase.version)
+        }
     }
 
     @Test fun keepsProgressQuizExamAndHistoryInSeparateSqliteDatabases() {

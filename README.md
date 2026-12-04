@@ -13,9 +13,9 @@ Le bouton **Calculatrice** apparaît sur les questions qui demandent un calcul, 
 
 ## Parcours CT-GenAI v1.1
 
-- 5 synthèses de chapitre, des fiches express recherchables et 40 questions originales corrigées, reliées aux 37 objectifs du syllabus.
-- Quiz par chapitre ou barème et examen blanc chronométré : **40 questions, 46 points, seuil de 30**, 60 ou 75 minutes. Avec la banque initiale de 40 questions, l’ordre change, pas la sélection.
-- La révision fonctionne hors connexion. Les ressources officielles s’ouvrent dans le navigateur : [syllabus français v1.1 (CFTL)](https://cftl.fr/wp-content/uploads/2026/06/CT-GenAI-Syllabus-v1.1-FR.pdf), [sujet d’entraînement A v1.1 (EN)](https://istqb.org/?download_id=6309&sdm_process_download=1) et [corrigé officiel A v1.1 (EN)](https://istqb.org/?download_id=6301&sdm_process_download=1). Le barème suit les [tables de structure de l’ISTQB®](https://istqb.org/wp-content/uploads/2026/11/ISTQB_Exam-Structure-Tables_v1.21.pdf#page=30).
+- 5 synthèses de chapitre, des fiches express recherchables et 80 questions originales corrigées, reliées aux 37 objectifs du syllabus.
+- Quiz par chapitre ou barème et examen blanc chronométré : **40 questions, 46 points, seuil de 30**, 60 ou 75 minutes. Chaque examen tire 40 questions différentes dans la banque de 80, avec les quotas par objectif du syllabus.
+- La révision fonctionne hors connexion. Les ressources officielles s’ouvrent dans le navigateur : [syllabus français v1.1 (CFTL)](https://cftl.fr/wp-content/uploads/2026/06/CT-GenAI-Syllabus-v1.1-FR.pdf), [sujet d’entraînement A v1.1 (EN)](https://istqb.org/?download_id=6309&sdm_process_download=1) et [corrigé officiel A v1.1 (EN)](https://istqb.org/?download_id=6301&sdm_process_download=1). Un deuxième sujet v1.1 est disponible auprès de l’ASTQB et AT*SQA : [questions (EN)](https://astqb.org/assets/documents/ASTQB-GenAI_Sample-Questions.pdf) et [corrigé (EN)](https://astqb.org/assets/documents/ASTQB-GenAI_Sample-Answers.pdf). Le barème suit les [tables de structure de l’ISTQB®](https://istqb.org/wp-content/uploads/2026/11/ISTQB_Exam-Structure-Tables_v1.21.pdf#page=30).
 - Les PDF officiels restent chez leurs éditeurs : les synthèses et les exercices intégrés sont propres à Réviz.
 
 ## Installer ou compiler
@@ -34,7 +34,7 @@ Les commandes et les cas couverts sont décrits dans la [stratégie de vérifica
 
 ## Contenu et stockage
 
-L’APK contient l’interface, ses ressources et les données initiales. Android initialise la base SQLite `reviz.db` pour CT-AI et `reviz-ct-genai.db` à la première ouverture du parcours CT-GenAI. Chaque base stocke ses fiches, questions, sessions et progressions. Le parcours CT-AI conserve sa base et son schéma existants. La révision fonctionne hors connexion. La mise à jour depuis les versions 1.0.0 à 1.4.1 importe les nouveaux contenus en conservant la progression et les sessions en cours.
+L’APK contient l’interface, ses ressources et les données initiales. Android initialise la base SQLite `reviz.db` pour CT-AI et `reviz-ct-genai.db` à la première ouverture du parcours CT-GenAI. Chaque base stocke ses fiches, questions, sessions et progressions. Le parcours CT-AI conserve sa base et son schéma existants. La mise à jour de la banque CT-GenAI ajoute les nouvelles questions en conservant les identifiants, les sessions en cours et l’historique. La révision fonctionne hors connexion. La mise à jour depuis les versions 1.0.0 à 1.4.1 importe les nouveaux contenus en conservant la progression et les sessions en cours.
 
 Réviz. 1.6.0 relit les quiz et examens commencés dans les versions précédentes. Les dates d’échéance, les réponses enregistrées, les fiches lues et l’historique restent dans la base SQLite existante.
 
